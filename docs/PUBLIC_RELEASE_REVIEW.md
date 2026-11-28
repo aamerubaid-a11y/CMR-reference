@@ -1,4 +1,4 @@
-# Public release review: 2026.11-eval5 (28 Nov 2026)
+# Public release review: 2026.11-eval6 (28 Nov 2026)
 
 **Decision:** ready for public professional evaluation as an educational reference, provided the owner accepts the
 open regulatory question below. Not validated for independent clinical decision-making.
@@ -10,7 +10,7 @@ open regulatory question below. Not validated for independent clinical decision-
 | Valves | aortic (AR, AS), mitral (MR, MS), tricuspid (TR, TS), pulmonic (PR, PS) calculators; valve grading table; evidence pages | every flow method and selector option, every grade boundary in the test suite, check-inputs alerts, copy |
 | Mapping | T1/T2/ECV calculator; T1 and T2* reference tables | field strength, SCMR Table 89/90 sets, center ranges (save, apply, clear), unmatched state, hematocrit validation |
 | Iron | cardiac and liver T2*/R2* | 1.5 T / 3 T, cardiac grades, liver concentration (numbers only), copy |
-| Aorta | z-score calculator; four reference tables | levels, sex, age < 20, BSA, rounding at ±2 SD and 5th/95th |
+| Aorta | z-score calculator; four reference tables | levels, sex, age < 20, BSA, grading at ±2 SD and 5th/95th on displayed values |
 | App | home, search, favorites, recent, report (build, copy, scan), about, notices, install, offline, update | persistence, reset, stale-copy and stale-summary checks, keyboard order, viewports, themes |
 
 ## Clinical and evidence integrity (checked in this release)
@@ -18,7 +18,7 @@ open regulatory question below. Not validated for independent clinical decision-
 - Prognostic thresholds name what they predict and their source (e.g. AR RF "≥32%: associated with death or HF events", Hashimoto 2022); none is labelled as a severity grade.
 - Adult references only: the "Under 18 y" option was removed in eval4; aortic z-scores are withheld below age 20.
 - Unmatched mapping: ECV and native T1 are "Not interpreted" without a sequence-matched SCMR set or a center range.
-- Rounding: from eval5 no grade is shown where rounding would change it (Khan whole-number bands excepted, owner decision P9).
+- Rounding: grades follow the displayed (rounded) value by the owner's explicit decision (P2, confirmed 28 Nov 2026), including the aorta; displayed value and grade always agree. This is an owner clinical decision, not a requirement of the sources.
 - Withheld interpretations remain withheld (tests assert the withheld wording): HF category, liver iron bands, generic ECV tiers and the others listed in the release notes.
 - Evidence basis: docs/EVIDENCE.md and docs/MARKER_INVENTORY.md. No new evidence discrepancy was found in this pass; expected results in the tests were typed from the sources, not computed with the app.
 

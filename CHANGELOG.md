@@ -1,6 +1,9 @@
 # Changelog
 
-## 2026.11-eval5 (code commit 36cf5e0; build cmr-ref-9260a838b1)
+## 2026.11-eval6 (code commit f4eab49; build cmr-ref-f6b998433d)
+- Owner confirmed grading on the displayed (rounded) value (P2); the eval5 rounding guard is not adopted, and the aorta now also grades its displayed value (P19 → +2.0, within ±2 SD). MIT License added for the project's own code.
+
+## 2026.11-eval6 (code commit f4eab49; build cmr-ref-f6b998433d)
 - No grade or marker is shown where rounding moves a value across a grading limit; the number is kept (screen, report, copy). Supersedes owner decision P2 Option A at boundaries; Khan whole-number bands (P9) unchanged. Public release review added (docs/PUBLIC_RELEASE_REVIEW.md).
 
 ## 2026.11-eval4 (code commit 8372877; build cmr-ref-e89599153d)
