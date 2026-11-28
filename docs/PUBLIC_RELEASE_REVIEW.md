@@ -33,7 +33,7 @@ open regulatory question below. Not validated for independent clinical decision-
 - SCMR 2025 reference values: CC BY 4.0, verified on the article's version-of-record and publisher page; attribution and change notice in About (docs/LICENSING.md).
 - Bundled code and fonts: tesseract.js and OCR model (Apache-2.0), fonts (SIL OFL 1.1); full texts in THIRD_PARTY_NOTICES.txt and About.
 - Other thresholds are cited numerical facts with sources; no third-party table other than SCMR 2025 is reproduced. The Columbia calculator's liver bands are not used.
-- The app's own code has **no licence file**. Visitors may use the site, but reuse of the code is not granted. Owner decision; not a blocker for public access.
+- The app's own code and text: MIT License (`LICENSE`, added 28 Nov 2026), with a scope note excluding third-party material.
 
 ## Questions for qualified advice (not resolved here)
 - **Regulatory status.** The app calculates values and shows thresholds for professionals who can review the basis of each output. Whether it is a medical device or exempt clinical decision support (for example under the FDA's CDS criteria, or EU MDR/UK rules for software) needs qualified regulatory advice. No compliance or exemption is claimed.
