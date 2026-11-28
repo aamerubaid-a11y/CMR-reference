@@ -1,4 +1,4 @@
-# Release checklist and merge / deploy / rollback instructions (2026.11-eval4)
+# Release checklist and merge / deploy / rollback instructions (2026.11-eval6)
 
 Proposed sequence only. Nothing here has been done: no merge, deploy or publish. Use it only after your explicit approval.
 
@@ -10,8 +10,8 @@ Proposed sequence only. Nothing here has been done: no merge, deploy or publish.
 
 ## A/B. Gates
 
-Merge only after your explicit approval. The application files to publish are those of commit `8372877` on
-branch `release/2026.11-eval4` (cache `cmr-ref-e89599153d`); later commits on that branch change documentation,
+Merge only after your explicit approval. The application files to publish are those of commit `f4eab49` on
+branch `release/2026.11-eval6` (cache `cmr-ref-f6b998433d`); later commits on that branch change documentation,
 tests, `README.txt` and the ZIP only.
 
 ## C. Merge (owner)
@@ -19,21 +19,21 @@ tests, `README.txt` and the ZIP only.
 ```
 git fetch origin
 git checkout main && git pull
-git tag pre-eval4-main          # rollback point (currently bd8ae97, eval3)
-git merge --no-ff origin/release/2026.11-eval4 -m "Release 2026.11-eval4 (evaluation release)"
-git push origin main pre-eval4-main
+git tag pre-eval6-main          # rollback point (currently d5aa571, eval4)
+git merge --no-ff origin/release/2026.11-eval6 -m "Release 2026.11-eval6 (evaluation release)"
+git push origin main pre-eval6-main
 ```
-Or open a pull request from `release/2026.11-eval4` into `main` and merge it there.
+Or open a pull request from `release/2026.11-eval6` into `main` and merge it there.
 
 Before merging, confirm the app files at the branch head equal the tested commit:
-`git diff --stat 8372877 origin/release/2026.11-eval4 -- index.html sw.js THIRD_PARTY_NOTICES.txt src/ manifest.webmanifest ocr/ icon-192.png icon-512.png icon-maskable.png apple-touch-icon.png`
+`git diff --stat f4eab49 origin/release/2026.11-eval6 -- index.html sw.js THIRD_PARTY_NOTICES.txt src/ manifest.webmanifest ocr/ icon-192.png icon-512.png icon-maskable.png apple-touch-icon.png`
 must print nothing.
 
 ## D. Deployment verification (after Pages finishes; Actions tab, "pages-build-deployment")
 
-1. `https://aamerubaid-a11y.github.io/CMR-reference/sw.js` line 2 reads `const CACHE='cmr-ref-e89599153d';`.
-2. About shows `2026.11-eval4 (evaluation release; validation incomplete)`.
-3. LV calculator: "Reference population required", nothing selected. Adult male, EDV 100, ESV 47.4 → LVEF 52.6 · Below reference; Copy result contains `2026.11-eval4`.
+1. `https://aamerubaid-a11y.github.io/CMR-reference/sw.js` line 2 reads `const CACHE='cmr-ref-f6b998433d';`.
+2. About shows `2026.11-eval6 (evaluation release; validation incomplete)`.
+3. LV calculator: "Reference population required", Adult male and Adult female only. Adult male, EDV 100, ESV 47.4 → LVEF 52.6 · Below reference; ESV 47.04 → LVEF 53.0 · Within reference; Copy result contains `2026.11-eval6`.
 4. Iron → liver T2* 8 ms at 1.5 T → 3.4 mg/g · 60 µmol/g, "Severity not graded: band source not verified".
 5. Report → scan button present (HTTPS only).
 
@@ -45,7 +45,7 @@ the browser re-checks `sw.js` (GitHub Pages caches for up to 10 minutes), can st
 - About and every copied result show the version.
 - Fix on a device: open the site online, close all its tabs and the installed app, reopen. Still stale: clear the
   site's data (iOS Settings → Safari → Advanced → Website Data; Chrome site settings → Clear data).
-- Desktop: DevTools → Application → Cache Storage lists only `cmr-ref-e89599153d`.
+- Desktop: DevTools → Application → Cache Storage lists only `cmr-ref-f6b998433d`.
 
 ## F. Rollback
 
@@ -54,6 +54,6 @@ git checkout main
 git revert -m 1 <merge-commit>   # preferred: keeps history
 git push origin main
 ```
-Or, if nothing else has been merged since: `git reset --hard pre-eval4-main && git push --force-with-lease origin main`.
-The previous live build (bd8ae97, eval3) uses cache `cmr-ref-bc8b4440f1` and shows 2026.11-eval3 in About; after a
-rollback confirm D.1 shows that name and About shows 2026.11-eval3.
+Or, if nothing else has been merged since: `git reset --hard pre-eval6-main && git push --force-with-lease origin main`.
+The previous live build (d5aa571, eval4) uses cache `cmr-ref-e89599153d` and shows 2026.11-eval4 in About; after a
+rollback confirm D.1 shows that name and About shows 2026.11-eval4.

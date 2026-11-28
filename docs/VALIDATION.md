@@ -1,3 +1,43 @@
+# Validation report: 2026.11-eval6 (branch release/2026.11-eval6)
+
+- **Application commit:** `f4eab49`. `index.html` sha256 `fe708c5f23d2de1f…`, `sw.js` `7bf2feba0b2b208f…` (`cmr-ref-f6b998433d`), `THIRD_PARTY_NOTICES.txt` `28a0ec4d0e87adc6…`, `src/index.html` `fb8d99b803fa2b48…`. Version `2026.11-eval6 (evaluation release; validation incomplete)`.
+- **Change from eval4:** aorta grades its displayed diameter and z (P2 applied to the aorta; P19 case now +2.0 Within ±2 SD); version strings. The eval5 rounding guard was not adopted (owner decision). MIT LICENSE added (not an app file).
+- **Run 28 Nov 2026, Chromium only** (Firefox/WebKit unavailable here). Automated browser execution plus screenshots; no real devices or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 | 222 run, 0 failures (PREC-AO and COPY-aorta now expect the displayed-value grade) |
+| sweep_e2e (32 pages, all controls, copy, clear, new patient, invalid/missing, stale copy, persistence, viewports, zoom, keyboard) | 119 checks, 0 failures |
+| http_console | no console errors, failed or cross-origin requests |
+| sw_offline / sw_update (eval4 → eval6) | pass / pass |
+| owner cases | 23 recorded (`results/owner-cases-eval6.json`) |
+| aorta sweep / transcription | 580/0 / 132 values, 0 mismatches |
+| scan gate | pass |
+| axe-core (20 page states, light/dark) | no violations (not a compliance claim) |
+| original audit suite | 25 pass / 52 fail, same set as eval3 |
+
+---
+
+# Validation report: 2026.11-eval5 (branch release/2026.11-eval5)
+
+- **Application commit:** `36cf5e0`. `index.html` sha256 `328d635736a91e1e…`, `sw.js` `9231f25cc6d17c35…` (`cmr-ref-9260a838b1`), `THIRD_PARTY_NOTICES.txt` `77a22869d991851d…`, `src/index.html` `451ff8a0d3cc5605…`. Version `2026.11-eval5 (evaluation release; validation incomplete)`.
+- **Change tested:** rounding guard (no grade where rounding crosses a limit). Later commits change docs, tests and the ZIP only.
+- **Run 28 Nov 2026, Chromium only** (Firefox/WebKit could not be installed: download blocked here). Automated browser execution plus visual inspection of screenshots; no real devices or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 (`node suite2.js chromium`) | 227 run, 0 failures; 10 expectations changed from "graded on the rounded value" to "Not graded" at the boundary, 5 guard tests added showing grades kept where unrounded and displayed agree |
+| sweep_e2e (32 pages, every control, copy, clear, new patient, invalid/missing, stale copy, persistence, viewports 320–1280, 150% zoom, keyboard) | 119 checks, 0 failures |
+| http_console (every page over http, SW active) | no console errors, failed requests or cross-origin requests |
+| sw_offline / sw_update (eval4 → eval5) | pass / pass (only `cmr-ref-9260a838b1` remains) |
+| owner cases | 23 recorded (`results/owner-cases-eval5.json`) |
+| aorta sweep / transcription | 580/0 / 132 values, 0 mismatches |
+| scan gate (real OCR) | fields filled only after Apply; population not applied |
+| axe-core (20 page states, light and dark) | no violations (not a compliance claim) |
+| original audit suite | 25 pass / 52 fail, same set as eval3 (classified in TEST_DISPOSITION.md) |
+
+---
+
 # Validation report: 2026.11-eval4 (branch release/2026.11-eval3)
 
 eval4 = eval3 with the "Under 18 y" population option removed (owner request, 28 Nov 2026); adult-only note shown.

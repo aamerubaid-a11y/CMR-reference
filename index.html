@@ -374,7 +374,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.11-eval4 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.11-eval6 (evaluation release; validation incomplete)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -884,10 +884,10 @@ function aoResults(){const st=aoState,L=AO[st.lvl],d=parseFloat(st.d),bsa=parseF
  const one=(kind,val,unit)=>{const arr=L[kind][st.sex];const [i,note,na]=groupIdx(L,age,arr.length);if(note)notes.push((kind==='idx'?'Indexed: ':'')+note);
   const g=L.groups[i];
   if(na){rows.push([kind==='idx'?'Indexed':'Absolute',`${fmtA(val)} ${unit}`,'—','—','<span class="pill na">Reference interpretation unavailable</span>']);return}
-  const raw=val;val=Number(fmtA(val));const AT='<span class="pill na">Not graded: at the limit after rounding</span>';
-  if(L.pct){const [med,p5,p95]=arr[i];const side=x=>x<p5?-1:x>p95?1:0;const pos=side(raw)!==side(val)?AT:val<p5?'<span class="pill lo">Below 5th</span>':val>p95?'<span class="pill hi">Above 95th</span>':'<span class="pill ok">5th–95th</span>';
+  val=Number(fmtA(val)); // graded on the displayed value (owner decision P2, confirmed 28 Nov 2026)
+  if(L.pct){const [med,p5,p95]=arr[i];const pos=val<p5?'<span class="pill lo">Below 5th</span>':val>p95?'<span class="pill hi">Above 95th</span>':'<span class="pill ok">5th–95th</span>';
    rows.push([kind==='idx'?'Indexed':'Absolute',`${fmtA(val)} ${unit}`,`${g} · median ${med} (${p5}–${p95})`,'—',pos])}
-  else{const [mn,sd]=arr[i];const z=Q((val-mn)/sd,1),zr=(raw-mn)/sd,zs=x=>x>2+1e-9?1:x<-2-1e-9?-1:0;rows.push([kind==='idx'?'Indexed':'Absolute',`${fmtA(val)} ${unit}`,`${g} · ${mn.toFixed(1)} ± ${sd.toFixed(1)}`,(z>=0?'+':'')+D(z,1),zs(z)!==zs(zr)?AT:zPill(z)])}};
+  else{const [mn,sd]=arr[i];const z=Q((val-mn)/sd,1);rows.push([kind==='idx'?'Indexed':'Absolute',`${fmtA(val)} ${unit}`,`${g} · ${mn.toFixed(1)} ± ${sd.toFixed(1)}`,(z>=0?'+':'')+D(z,1),zPill(z)])}};
  one('abs',d,'mm');
  if(bsa>0&&L.idx)one('idx',d/bsa,'mm/m²');
  h+='<div class="scroll"><table class="res"><thead><tr><th></th><th>Value</th><th>Age group reference</th><th>z</th><th>Status</th></tr></thead><tbody>';

@@ -5,7 +5,7 @@ still open.
 
 ## 1. Your own code
 
-The repository has no LICENSE file, and none has been chosen. That is your decision; I have not picked one.
+The project's own code and text are under the MIT License (`LICENSE`, added 28 Nov 2026 at the owner's request). Its scope note excludes the SCMR 2025 values (CC BY 4.0) and the third-party components below, which keep their own terms.
 This is separate from third-party compliance, below. Choosing a licence for your code does not grant rights in
 anyone else's material.
 
@@ -24,7 +24,7 @@ The app's About section names each component, gives the SCMR attribution, and in
 | Libraries compiled into the core (submodules pinned at tag v5.1.1) | Tesseract (Balearica fork e20b1c6), Leptonica 4af068b, libjpeg 6c0fcb8, libpng a37d483, libtiff b51bb15 (read from a GitHub mirror at the same commit), libwebp 20ef03e, giflib fa37672, zlib 21767c6, openlibm ae2d916 | Apache-2.0; Leptonica BSD-style; IJG; libpng v2; libtiff; BSD-3; MIT-style; zlib; MIT/BSD/ISC | All included, plus the IJG acknowledgement. It was not verified which of these are actually linked into this .wasm, so all are listed |
 | English OCR model (`ocr/lang/eng.traineddata.gz`) | `@tesseract.js-data/eng` 1.0.0, folder 4.0.0_best_int: an integerised copy of tesseract-ocr/tessdata_best, made by naptha/tessdata | **Apache-2.0** (tessdata_best README and LICENSE; naptha/tessdata LICENSE). The npm wrapper says MIT, but the upstream data terms govern | Apache-2.0 attribution included |
 | Fonts embedded in `index.html` | Inter (@fontsource 5.0.18), Barlow Semi Condensed (5.0.13), IBM Plex Mono (5.0.13) | SIL OFL 1.1, with the copyright lines from each package LICENSE | Copyright lines and the OFL text are in About and in the notices file |
-| Icons, inline SVG, app code | Created in this project (repository history) | Owner's (no licence chosen) | — |
+| Icons, inline SVG, app code | Created in this project (repository history) | MIT (`LICENSE`), © 2026 Aamer Ubaid | — |
 
 Remaining caveats for third-party software:
 - No NOTICE files were found in the Apache-2.0 components checked (tesseract.js, tesseract.js-core, the Tesseract fork).
