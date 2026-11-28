@@ -1,9 +1,11 @@
-# Final evaluation release: 2026.11-eval4
+# Final evaluation release: 2026.11-eval5
 
-**Shareable for colleague evaluation** as described in RELEASE_NOTES_2026.11-eval4.md. Branch
-`release/2026.11-eval4`; application commit `8372877`; cache `cmr-ref-e89599153d`; version `2026.11-eval4
-(evaluation release; validation incomplete)`. Verification: VALIDATION.md. eval3 was deployed to GitHub Pages on 28 Nov 2026 (main bd8ae97, owner-approved); eval4 is not deployed.
-Package `CMR-Reference-2026.11-eval4.zip`; its SHA-256 is recorded in RELEASE_NOTES (package section).
+See PUBLIC_RELEASE_REVIEW.md for the public-release decision and open questions.
+
+**Shareable for colleague evaluation** as described in RELEASE_NOTES_2026.11-eval5.md. Branch
+`release/2026.11-eval5`; application commit `36cf5e0`; cache `cmr-ref-9260a838b1`; version `2026.11-eval5
+(evaluation release; validation incomplete)`. Verification: VALIDATION.md. Deployed so far (owner-approved): eval3 (main bd8ae97) and eval4 (main d5aa571), 28 Nov 2026. eval5 is not deployed.
+Package `CMR-Reference-2026.11-eval5.zip`; its SHA-256 is recorded in RELEASE_NOTES (package section).
 
 ---
 

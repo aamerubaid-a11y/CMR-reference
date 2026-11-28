@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.11-eval5 (code commit 36cf5e0; build cmr-ref-9260a838b1)
+- No grade or marker is shown where rounding moves a value across a grading limit; the number is kept (screen, report, copy). Supersedes owner decision P2 Option A at boundaries; Khan whole-number bands (P9) unchanged. Public release review added (docs/PUBLIC_RELEASE_REVIEW.md).
+
 ## 2026.11-eval4 (code commit 8372877; build cmr-ref-e89599153d)
 - Removed the "Under 18 y" population option from the chamber calculators and the Report page (no validated pediatric reference data); an "Adults only (18 y and older)" note is shown instead. No other change.
 
