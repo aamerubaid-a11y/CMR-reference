@@ -374,7 +374,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.11-eval4 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.11-eval5 (evaluation release; validation incomplete)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -693,7 +693,9 @@ function refFor(it,s,key){const M=it.methods[s.method];
 // the same side of every applicable cut-off as the unrounded value. Classification always uses the unrounded value.
 // Fixed display precision (owner decision P2, rc4): a value is rounded once, half away from zero, and the ROUNDED value
 // is what is displayed, copied and classified. Decimal-string rounding avoids binary artefacts (62.45 -> 62.5).
-function Q(x,d){if(typeof x!=='number'||!isFinite(x))return x;const a=Math.abs(x),t=String(a);const r=/e/i.test(t)?Math.round(a*10**d)/10**d:Number(Math.round(Number(t+'e'+d))+'e-'+d);return x<0&&r!==0?-r:r}
+let RAWQ=false;
+function Q(x,d){if(RAWQ)return x;return Qn(x,d)}
+function Qn(x,d){if(typeof x!=='number'||!isFinite(x))return x;const a=Math.abs(x),t=String(a);const r=/e/i.test(t)?Math.round(a*10**d)/10**d:Number(Math.round(Number(t+'e'+d))+'e-'+d);return x<0&&r!==0?-r:r}
 function D(x,dp){return Q(x,dp).toFixed(dp)}
 const DP=k=>(k==='ratio'||k==='raci')?2:1;
 function fmt(x,k){return D(x,DP(k))}
@@ -747,7 +749,8 @@ const KEYFIRST={ventricle:['ef','edvi','esvi','mi','svi','ratio'],atrium:['maxi'
 function keyOrder(it){const all=Object.keys(it.labels),f=(KEYFIRST[it.kind]||[]).filter(k=>all.includes(k));return f.concat(all.filter(k=>!f.includes(k)))}
 let barsOn=false;try{barsOn=localStorage.getItem('cmr-bars')==='1'}catch(e){}
 const BARBTN=()=>`<button class="tlink" data-bars aria-pressed="${barsOn}">${barsOn?'Hide':'Show'} range bars</button>`;
-function resultsHTML(it){const s=getState(it);const r=derive(it,s);const keys=keyOrder(it);
+function resultsHTML(it){return roundGuard(resultsHTML0,it)}
+function resultsHTML0(it){const s=getState(it);const r=derive(it,s);const keys=keyOrder(it);
  const any=Object.keys(r).length;
  let h=`<div class="rhead"><h3>Results</h3>${BARBTN()}</div><p class="rctx" data-ctx="${esc(chamberCtx(it,s))}"><b>Compared with:</b> ${esc(chamberCtx(it,s))}</p>`;
  if(!any) return h+`<p class="empty">Enter volumes${it.kind==='ventricle'?' or mass':''}. Add BSA for indexed values.</p>`;
@@ -800,6 +803,17 @@ function cardCat(t,f){const [a,b]=f==='3'?[12,5.5]:[20,10];return t>a?['ok',`Nor
 // Normal <37 µmol/g (<2.0 mg/g) · mild 37–150 (2.1–8.4) · moderate 151–300 (8.4–16.8) · severe >300 (>16.8)
 const FE_MW=55.845;const umolOf=mg=>mg/FE_MW*1000;
 function livCat(mg){return ['na','Severity not graded: band source not verified']}
+// Rounding guard (2026.11-eval5): every result is built twice, once from displayed (rounded) values and once from
+// unrounded values. Where the grades or markers of a row differ, rounding has moved the value across a limit, so
+// that row shows no grade; the number is still shown. Khan LA bands keep the whole-number grading (owner decision P9).
+function roundGuard(fn,arg){RAWQ=false;const A=fn(arg);let B=A;RAWQ=true;try{B=fn(arg)}catch(e){B=A}finally{RAWQ=false}
+ if(A===B)return A;const da=document.createElement('div'),db=document.createElement('div');da.innerHTML=A;db.innerHTML=B;
+ const key=r=>{const b=r.querySelector('.rl b');return b?b.textContent.trim():''};
+ const sig=r=>[...r.querySelectorAll('.rs .pill')].map(x=>x.className+'|'+x.textContent.trim()).join('¦');
+ const mb=new Map();db.querySelectorAll('.rrow').forEach(r=>{const k=key(r);if(k&&!mb.has(k))mb.set(k,r)});
+ da.querySelectorAll('.rrow').forEach(r=>{const k=key(r),o=mb.get(k),rs=r.querySelector('.rs');if(!k||!rs||!r.querySelector('.rs .pill'))return;
+  if(!o||sig(o)!==sig(r))rs.innerHTML='<span class="pill na">Not graded: rounding moves this value across a grading limit</span><span class="ref">The displayed and the unrounded value fall on different sides of a limit, so no grade or marker is shown. Check the measurement.</span>'});
+ return da.innerHTML}
 function ironResults(){const st=ironState,rows=[];
  const c=parseFloat(st.c);if(c>0){if(!st.cf)rows.push(['Cardiac T2*',`${c} ms`,'—','<span class="pill na">Select the field strength</span>']);else{const [k,l]=cardCat(c,st.cf);rows.push([`Cardiac T2*, ${st.cf} T`,`T2* ${c} ms · R2* ${(1000/c).toFixed(0)} s⁻¹`,st.cf==='1.5'?cardFe(c).toFixed(2)+' mg/g':'— (equation calibrated at 1.5 T)',`<span class="pill ${k}">${l}</span>`])}}
  // Liver iron concentration: Wood 2005 at 1.5 T (LIC mg/g dry weight = 0.0254 × R2* + 0.202). 3 T values are first converted
@@ -944,7 +958,7 @@ function markers(it,k,x,s,r){const ctx=s.ctx||'gen',sex=s.sex,out=[],CUT={lv:{ef
   if(ctx==='pah'&&k==='ef')M(x<37?'hi':x<=54?'lo':'ok',x<37?'High 1-year risk in PAH (<37%)':x<=54?'Intermediate risk in PAH (37–54%)':'Low risk in PAH (>54%)','ASPIRE, Lewis 2020 (PAH)');
   if(ctx==='tof'&&(k==='edvi'||k==='esvi'||k==='ef'))M('na','Repaired-TOF thresholds withheld','Sources differ by purpose (surveillance vs PVR timing); awaiting clinician adjudication')}
  if(it.id==='la-vol'){
-  const xi=Q(x,0);if(k==='maxi'&&s.method==='biplane'&&xi>=KHAN[0])M(xi>KHAN[2]?'hi':xi>KHAN[1]?'hi':'lo',xi>KHAN[2]?'Khan: severe enlargement (>73)':xi>KHAN[1]?'Khan: moderate enlargement (63–73)':'Khan: mild enlargement (52–62)','Khan 2019 (10,890 CMR referrals; biplane, appendage excluded; own normal limit 52). Mild not independently prognostic; moderate set as midpoint by the authors. Whole-number bands: graded on '+xi+' mL/m²');
+  const xi=Qn(x,0);if(k==='maxi'&&s.method==='biplane'&&xi>=KHAN[0])M(xi>KHAN[2]?'hi':xi>KHAN[1]?'hi':'lo',xi>KHAN[2]?'Khan: severe enlargement (>73)':xi>KHAN[1]?'Khan: moderate enlargement (63–73)':'Khan: mild enlargement (52–62)','Khan 2019 (10,890 CMR referrals; biplane, appendage excluded; own normal limit 52). Mild not independently prognostic; moderate set as midpoint by the authors. Whole-number bands: graded on '+xi+' mL/m²');
   if(k==='laci')M(x>25?'lo':'ok',x>25?'Above 25% (MESA risk threshold)':'25% or less','Pezel, MESA (adults without CVD; AF/HF/CV events). LACI = LA volume at LV end-diastole ÷ LVEDV')}
  if(it.id==='ra-vol'){
   if(k==='maxi'&&ctx==='pah'&&s.method==='simpson'&&x>74)M('hi','>74 mL/m²: worse outcome in pre-capillary PH','Bredfelt 2018 (n=75; short-axis stack, appendage included; limit = mean + 2 SD of normals)');
@@ -1111,7 +1125,8 @@ function lrBad(f){const L=LOCAL[f]||{},b=[];for(const [lo,hi,nm] of [['t1lo','t1
 function lrSummary(f){const L=LOCAL[f]||{},p=[];if(lrRange(f,'t1lo','t1hi'))p.push('T1 '+L.t1lo+'–'+L.t1hi);if(lrRange(f,'ecvlo','ecvhi'))p.push('ECV '+L.ecvlo+'–'+L.ecvhi);if(lrRange(f,'t2lo','t2hi'))p.push('T2 '+L.t2lo+'–'+L.t2hi);const bad=lrBad(f);return f+' T · '+(p.length?p.join(' · '):'none entered')+(bad.length?' · not used until min and max are valid (max greater than min): '+bad.join(', '):'')}
 function lrNote(f){const n=parseInt((LOCAL[f]||{}).n);if(!(n>0))return '';
  return n<15?`n = ${n}. The SCMR consensus suggests about 15–20 healthy subjects as a minimum, even for large changes.`:n<50?`n = ${n} can suffice for large changes such as amyloid, iron overload or Fabry disease. Subtle diffuse fibrosis needs 50 or more.`:`n = ${n} reaches the 50-subject level the consensus suggests for subtle changes.`}
-function ecvResults(){const st=ecvState,n=k=>parseFloat(st[k]);const hct=n('hct'),mp=n('mpre'),mq=n('mpost'),bp=n('bpre'),bq=n('bpost'),mn=n('min'),t2=n('t2');
+function ecvResults(){return roundGuard(ecvResults0)}
+function ecvResults0(){const st=ecvState,n=k=>parseFloat(st[k]);const hct=n('hct'),mp=n('mpre'),mq=n('mpost'),bp=n('bpre'),bq=n('bpost'),mn=n('min'),t2=n('t2');
  const fld=st.f;const lrT1=lrRange(fld,'t1lo','t1hi'),lrE=lrRange(fld,'ecvlo','ecvhi'),lrT2=lrRange(fld,'t2lo','t2hi');
  const rr=(l,u,v,body)=>`<div class="rrow"><div class="rl"><b>${l}</b><small>${u}</small></div><div class="rv">${v}</div>${body}</div>`;
  const warn=[];let rows='';const hctOK=hct>=15&&hct<=65;const full=hctOK&&mp>0&&mq>0&&bp>0&&bq>0;let any=false;
@@ -1196,7 +1211,8 @@ const AVP=(c,l)=>`<span class="pill ${c}">${l}</span>`;
 const VCUT={'Planimetric MVA (cine)':[1.65],'Peak velocity (PC)':[1.65,4,5],'Conduit minimal diameter':[18],'RV mass/volume ratio':[0.45],'PR fraction':[20,40],'TR fraction':[20,40,50],'TR volume':[35,45],
  'Effective RVEF (forward flow ÷ RVEDV)':[25],'Forward SV ÷ RVESV':[0.57],'RVEDV/BSA':[100,150],'RVEF (total)':[50,60],'RV/LV EDV ratio':[1.27],'RACI (RA end-diastolic vol ÷ RVEDV)':[0.62],'Liver ECV':[32],
  'Regurgitant fraction':[15,20,30,32,35,40],'Regurgitant volume':[40,55,60,62],'LVEDV/BSA':[100],'LA emptying fraction':[30],'LVESV/BSA':[45],'LVEDV':[246],'LVEF':[55],'Planimetric AVA':[1.0],'AVA/BSA':[0.6],'Mean gradient (PC)':[4.9,40],'SV/BSA':[35,45],'ECV':[27]};
-function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const bsa=n('bsa');const rows=[];
+function avResults(id){return roundGuard(avResults0,id)}
+function avResults0(id){const st=avState[id];const n=k=>parseFloat(st[k]);const bsa=n('bsa');const rows=[];
  const add=(l,u,v,pill,b)=>rows.push(`<div class="rrow"><div class="rl"><b>${l}</b><small>${u}</small></div><div class="rv${/^[\d.\-−]+$/.test(String(v))?'':' txt'}">${v}</div><div class="rs">${pill}<span class="ref">${b}</span></div></div>`);
  if(id==='sten-calc'){
   if(st.v==='ms'){const a=Q(n('mva'),2);if(a>0)add('Planimetric MVA (cine)','cm²',D(a,2),a<1.65?AVP('hi','&lt;1.65: corresponds to cath MVA ≤1.5'):AVP('ok','≥1.65'),'Djavidani 2005 JACC (n=22; sens 89%, spec 75%). CMR reads about 5% larger than cath');
