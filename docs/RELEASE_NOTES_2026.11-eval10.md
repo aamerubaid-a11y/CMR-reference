@@ -1,4 +1,4 @@
-# CMR Reference 2026.11-eval8: release notes
+# CMR Reference 2026.11-eval10: release notes
 
 **Intended use:** an educational reference for physicians and cardiovascular imaging professionals who interpret CMR. It calculates values from measurements the user enters, compares them with published adult reference ranges, and shows published outcome thresholds with their source and study population. It does not interpret images, does not make a diagnosis or treatment recommendation, and is not intended for patients.
 
@@ -6,9 +6,9 @@
 It is not clinically validated, certified or approved for independent clinical reliance, and it is not a medical
 device. Every result names its source; check it before using it in a report.
 
-**Identifiers:** branch `release/2026.11-eval8`, application commit `2fc3c3e`, service-worker cache
-`cmr-ref-53604bcd2e`, version shown in About and copied text `2026.11-eval8 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.11-eval7 (`main` at b1edae3, cache `cmr-ref-aa70726aa2`, deployed 30 Nov 2026 14:15 UTC). eval8 is not deployed.
+**Identifiers:** branch `release/2026.11-eval10`, application commit `6758d45`, service-worker cache
+`cmr-ref-3bba97dfde`, version shown in About and copied text `2026.11-eval10 (evaluation release; validation incomplete)`.
+Live on GitHub Pages now: 2026.11-eval8 (`main` at 9a9f54b, cache `cmr-ref-53604bcd2e`, deployed 30 Nov 2026 15:03 UTC). eval10 is not yet deployed (eval9 was never deployed; its change is included here).
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
@@ -17,6 +17,17 @@ Live on GitHub Pages now: 2026.11-eval7 (`main` at b1edae3, cache `cmr-ref-aa707
   tricuspid stenosis), each label naming its source study and population.
 - Tissue: native T1, T2 and ECV (with SCMR sequence-matched sets or your center's ranges); cardiac and liver iron from T2*.
 - Aortic size z-scores; reference tables; evidence pages; report builder; optional on-device report scan (HTTPS only).
+
+## Changes in eval10
+- Every outcome-linked chamber grade now shows in every context of its calculator, at the owner's request. A grade shown outside the population it was derived in carries "· derived in <population>" on the label and an out-of-population note in its source. Own-population grades are listed first.
+  - LV: Kang LVEDV/BSA grades (DCM/ICM), Hashimoto LVESV/BSA ≥45 (asymptomatic AR), Myerson LVEDV >246 mL (AR).
+  - RV: Hinojar RVEF and RVEDV/BSA tiers (severe TR), Zhang RV/LV ratio ≥1.27 (TR), ASPIRE RVEF tiers (PAH), Altmayer ratio ≥2.30 (PH). Repaired-TOF's own thresholds stay withheld; borrowed grades appear alongside that note.
+  - RA: Bredfelt RA volume >74 (pre-capillary PH; Simpson only), Zhang RACI ≥0.62 (functional TR), Guo reservoir strain tiers (PAH), Xu reservoir strain <23/<18.6 (ARVC).
+  - LA: unchanged (Khan and MESA LACI were already shown in every context).
+  - Not extended: Kim 2026 RA longitudinal strain <6.6% estimates RA pressure rather than an outcome, so it stays in the TR context. Nothing new was added from outside the app's existing verified evidence.
+
+## Changes in eval9 (not deployed separately)
+- LV calculator, General context: LVEDV/BSA also shows the Kang 2026 mild/moderate/severe dilation grades, each labelled "derived in DCM/ICM" (applied outside their derivation population at the owner's request). No general-population RV volume grades exist for CMR; RV is unchanged.
 
 ## Changes in eval8
 - Liver iron severity now follows the proposed classification of Henninger et al, Eur Radiol 2020 (Table 4; CC BY 4.0): none <36 µmol/g, insignificant 36–<75, mild 75–<100, moderate 100–<150, moderate-severe 150–<300, severe ≥300; graded on the displayed whole µmol/g value. Replaces the eval7 ESGAR/SAR 2023 bands.
@@ -37,7 +48,7 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 
 ## Known limitations
 - **Withheld interpretations (numbers still shown):** heart-failure category for LVEF;
-  ECV and native T1 without a sequence-matched SCMR set or a center range; supranormal LVEF, LV size grades outside DCM/ICM, repaired-TOF RV
+  ECV and native T1 without a sequence-matched SCMR set or a center range; supranormal LVEF, repaired-TOF RV
   labels, echo-only tiers, generic ECV tiers and other items listed on each page's "Interpretations used" panel.
 - **Grading uses the displayed (rounded) value** (owner decision P2, confirmed 28 Nov 2026). Values show 1 decimal (2 for ratios); grades and markers follow the displayed number, so the number and its label never disagree (e.g. EF 52.96 shows 53.0, within reference). Khan LA grades use whole numbers (P9). The aorta follows the same rule.
 - Many thresholds rest on single outcome studies in specific populations; several were verified from abstracts only
@@ -48,4 +59,4 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 - Center ranges, favorites and display preferences are stored only in the browser on that device.
 
 ## Package
-`CMR-Reference-2026.11-eval8.zip` SHA-256 `40c9f9d2155665b5815f93a86359c40ac01e56db699d6d23135680497a242514`; application files byte-identical to commit `2fc3c3e`. The copy of these notes inside the ZIP predates this line.
+`CMR-Reference-2026.11-eval10.zip` SHA-256 `e4ede37a9c5603d5279a90b86bc095acf67ee2e7de5bfa7292e151cf2350e62f`; application files byte-identical to commit `6758d45`. The copy of these notes inside the ZIP predates this line.

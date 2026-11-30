@@ -374,7 +374,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.11-eval8 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.11-eval10 (evaluation release; validation incomplete)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -931,31 +931,32 @@ const KANG={m:[100,150,200],f:[90,130,170]}; // Kang 2026 JACC 88:773 Fig 1C: no
 const KHAN=[52,62,73]; // Khan 2019 JCMR 21:4 Table 2: normal <52, mild 52–62, moderate 63–73, severe >73 (biplane, appendage excluded)
 function refFlag(x,ll,ul){if(x>ul)return ['hi','Above reference'];if(x<ll)return ['lo','Below reference'];return ['ok','Within reference']}
 function markers(it,k,x,s,r){const ctx=s.ctx||'gen',sex=s.sex,out=[],CUT={lv:{ef:[40,50],edvi:sex&&KANG[sex]?KANG[sex]:[],esvi:[45],edv:[246]},rv:{ratio:[1.27,2.30],ef:[37,50,54,60],edvi:[100,150]},la:{maxi:KHAN,laci:[25]},ra:{maxi:[74],raci:[0.62],str:[6.6,16.1,18.6,23,36.8]}}[it.id.slice(0,2)]||{},M=(c,l,src)=>out.push({c,l,src,cuts:CUT[k]||[]});
+ const G=(nat,pop,c,l,src)=>{const o=ctx!==nat;out.push({c,l:l+(o?` · derived in ${pop}`:''),src:(o?`Applied outside its derivation population at the owner's request: derived in ${pop}. `:'')+src,cuts:CUT[k]||[],o})};
  if(it.id==='lv-vol'){
   // HF category withheld in 2026.11-eval1: the ESC 2026 wording was verified from a press release only.
-  if(ctx==='cm'&&k==='edvi'&&(sex==='m'||sex==='f')){const [n,mo,se]=KANG[sex];
-   if(x>n)M(x>=se?'hi':x>=mo?'hi':'lo',x>=se?`Kang: severe dilation (≥${se})`:x>=mo?`Kang: moderate dilation (${mo}–${se-1})`:`Kang: mild dilation (${n}–${mo-1})`,`Kang 2026 (DCM/ICM; papillary muscles in blood pool${s.method==='mass'?', unlike your contouring setting':''}). Severe outcome-derived; moderate set halfway by the authors`)}
-  if(ctx==='ar'&&k==='esvi'&&x>=45)M('hi','≥45 mL/m²: higher risk in chronic ≥moderate AR with no or minimal symptoms','Hashimoto 2022 JAMA Cardiol (n=178; death, HF hospitalisation or NYHA progression on medical therapy)');
-  if(ctx==='ar'&&k==='edv'&&x>246)M('hi','>246 mL: progression to surgery in AR','Myerson 2012 (AR; unindexed)')}
+  if(k==='edvi'&&(sex==='m'||sex==='f')){const [n,mo,se]=KANG[sex];
+   if(x>n)G('cm','DCM/ICM',x>=mo?'hi':'lo',x>=se?`Kang: severe dilation (≥${se})`:x>=mo?`Kang: moderate dilation (${mo}–${se-1})`:`Kang: mild dilation (${n}–${mo-1})`,`Kang 2026 (DCM/ICM; papillary muscles in blood pool${s.method==='mass'?', unlike your contouring setting':''}). Severe outcome-derived; moderate set halfway by the authors`)}
+  if(k==='esvi'&&x>=45)G('ar','asymptomatic AR','hi','≥45 mL/m²: higher risk in chronic ≥moderate AR with no or minimal symptoms','Hashimoto 2022 JAMA Cardiol (n=178; death, HF hospitalisation or NYHA progression on medical therapy)');
+  if(k==='edv'&&x>246)G('ar','AR','hi','>246 mL: progression to surgery in AR','Myerson 2012 (AR; unindexed)')}
  if(it.id==='rv-vol'){
   if(k==='ratio'){M(x>=1.27?'lo':'ok',x>=1.27?'Above published normal limit (≥1.27)':'Below 1.27','Normal limit 1.27 from 152 controls (Han et al., as reported by Altmayer 2018). Not an SCMR value. Not valid with biventricular dilation');
-   if(ctx==='pah'&&x>=2.30)M('hi','≥2.30: severe RV dilation in PH','Altmayer 2018 (62 PH patients, 8 deaths). Mild/moderate splits there are arbitrary and are not shown');
-   if(ctx==='tr'&&x>=1.27)M('hi','≥1.27: higher mortality in TR','Zhang 2025 JACC Adv (n=949 TR; aHR 1.47)')}
-  if(ctx==='tr'&&k==='ef')M(x<50?'hi':x<=60?'lo':'ok',x<50?'High risk in severe TR (<50%)':x<=60?'Intermediate risk in severe TR (50–60%)':'Lower risk in severe TR (>60%)','Hinojar 2025 (n=314 severe TR)');
-  if(ctx==='tr'&&k==='edvi')M(x>150?'hi':x>=100?'lo':'ok',x>150?'High risk in severe TR (>150)':x>=100?'Intermediate risk in severe TR (100–150)':'Lower risk in severe TR (<100)','Hinojar 2025');
-  if(ctx==='pah'&&k==='ef')M(x<37?'hi':x<=54?'lo':'ok',x<37?'High 1-year risk in PAH (<37%)':x<=54?'Intermediate risk in PAH (37–54%)':'Low risk in PAH (>54%)','ASPIRE, Lewis 2020 (PAH)');
-  if(ctx==='tof'&&(k==='edvi'||k==='esvi'||k==='ef'))M('na','Repaired-TOF thresholds withheld','Sources differ by purpose (surveillance vs PVR timing); awaiting clinician adjudication')}
+   if(x>=1.27)G('tr','TR','hi','≥1.27: higher mortality in TR','Zhang 2025 JACC Adv (n=949 TR; aHR 1.47)');
+   if(x>=2.30)G('pah','PH','hi','≥2.30: severe RV dilation in PH','Altmayer 2018 (62 PH patients, 8 deaths). Mild/moderate splits there are arbitrary and are not shown')}
+  if(k==='ef'){G('tr','severe TR',x<50?'hi':x<=60?'lo':'ok',x<50?'High risk in severe TR (<50%)':x<=60?'Intermediate risk in severe TR (50–60%)':'Lower risk in severe TR (>60%)','Hinojar 2025 (n=314 severe TR)');
+   G('pah','PAH',x<37?'hi':x<=54?'lo':'ok',x<37?'High 1-year risk in PAH (<37%)':x<=54?'Intermediate risk in PAH (37–54%)':'Low risk in PAH (>54%)','ASPIRE, Lewis 2020 (PAH)')}
+  if(k==='edvi')G('tr','severe TR',x>150?'hi':x>=100?'lo':'ok',x>150?'High risk in severe TR (>150)':x>=100?'Intermediate risk in severe TR (100–150)':'Lower risk in severe TR (<100)','Hinojar 2025');
+  if(ctx==='tof'&&(k==='edvi'||k==='esvi'||k==='ef'))M('na','Repaired-TOF thresholds withheld','Sources differ by purpose (surveillance vs PVR timing); awaiting clinician adjudication. Grades shown here come from other populations')}
  if(it.id==='la-vol'){
   const xi=Q(x,0);if(k==='maxi'&&s.method==='biplane'&&xi>=KHAN[0])M(xi>KHAN[2]?'hi':xi>KHAN[1]?'hi':'lo',xi>KHAN[2]?'Khan: severe enlargement (>73)':xi>KHAN[1]?'Khan: moderate enlargement (63–73)':'Khan: mild enlargement (52–62)','Khan 2019 (10,890 CMR referrals; biplane, appendage excluded; own normal limit 52). Mild not independently prognostic; moderate set as midpoint by the authors. Whole-number bands: graded on '+xi+' mL/m²');
   if(k==='laci')M(x>25?'lo':'ok',x>25?'Above 25% (MESA risk threshold)':'25% or less','Pezel, MESA (adults without CVD; AF/HF/CV events). LACI = LA volume at LV end-diastole ÷ LVEDV')}
  if(it.id==='ra-vol'){
-  if(k==='maxi'&&ctx==='pah'&&s.method==='simpson'&&x>74)M('hi','>74 mL/m²: worse outcome in pre-capillary PH','Bredfelt 2018 (n=75; short-axis stack, appendage included; limit = mean + 2 SD of normals)');
+  if(k==='maxi'&&s.method==='simpson'&&x>74)G('pah','pre-capillary PH','hi','>74 mL/m²: worse outcome in pre-capillary PH','Bredfelt 2018 (n=75; short-axis stack, appendage included; limit = mean + 2 SD of normals)');
   if(k==='area')M('na','Not graded','Only echocardiographic RA-area bands exist');
-  if(k==='raci'){if(ctx==='tr')M(x>=0.62?'hi':'ok',x>=0.62?'≥0.62: higher mortality in functional TR':'<0.62','Zhang 2026 Circ CV Imaging (n=633; single centre; Youden cut-off, not externally validated)');else M('na','Graded in functional TR only','Zhang 2026')}
-  if(k==='str'){if(ctx==='pah')M(x<16.1?'hi':x<=36.8?'lo':'ok',x<16.1?'High risk in PAH (<16.1%)':x<=36.8?'Intermediate risk in PAH (16.1–36.8%)':'Low risk in PAH (>36.8%)','Guo 2026 JCMR (n=348 PAH)');
-   else if(ctx==='arvc'){if(x<18.6)M('hi','<18.6%: higher end-stage HF risk in ARVC','Xu 2026 JAHA (n=316 ARVC)');if(x<23)M('hi','<23%: higher malignant ventricular arrhythmia risk in ARVC without LV involvement (not significant with LV involvement)','Xu 2026 JAHA');if(x>=23)M('ok','≥23%','Xu 2026 JAHA')}
-   else if(ctx==='tr')M(x<6.6?'hi':'ok',x<6.6?'<6.6% longitudinal strain: RA pressure likely >10 mmHg':'≥6.6%','Kim 2026 JCMR (n=47 severe TR; exploratory; longitudinal, not reservoir, strain)');
-   else M('na','Not graded','Strain cut-offs are software- and disease-specific')}}
+  if(k==='raci')G('tr','functional TR',x>=0.62?'hi':'ok',x>=0.62?'≥0.62: higher mortality in functional TR':'<0.62','Zhang 2026 Circ CV Imaging (n=633; single centre; Youden cut-off, not externally validated)');
+  if(k==='str'){G('pah','PAH',x<16.1?'hi':x<=36.8?'lo':'ok',x<16.1?'High risk in PAH (<16.1%)':x<=36.8?'Intermediate risk in PAH (16.1–36.8%)':'Low risk in PAH (>36.8%)','Guo 2026 JCMR (n=348 PAH). Strain values are software-specific');
+   if(x<18.6)G('arvc','ARVC','hi','<18.6%: higher end-stage HF risk in ARVC','Xu 2026 JAHA (n=316 ARVC)');if(x<23)G('arvc','ARVC','hi','<23%: higher malignant ventricular arrhythmia risk in ARVC without LV involvement (not significant with LV involvement)','Xu 2026 JAHA');if(x>=23)G('arvc','ARVC','ok','≥23%','Xu 2026 JAHA');
+   if(ctx==='tr')M(x<6.6?'hi':'ok',x<6.6?'<6.6% longitudinal strain: RA pressure likely >10 mmHg':'≥6.6%','Kim 2026 JCMR (n=47 severe TR; exploratory; longitudinal, not reservoir, strain). A pressure estimate, not an outcome grade, so shown in TR only')}}
+ out.sort((p,q)=>(p.o?1:0)-(q.o?1:0));
  return out}
 function gradedKeys(){return []}
 function gradeTable(it,s){
@@ -966,10 +967,10 @@ function gradeTable(it,s){
  let h=`<div class="card"><h3>Interpretations used on this page</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Rule</th><th>Source and population</th></tr></thead><tbody>`;
  h+=row('All parameters','Within / above / below the SCMR 2025 lower and upper limits','Reference interval (mean ± 2 SD of healthy adults). Statistical, not a severity grade');
  h+=row('LVEF','HF category not shown','Withheld in this release: the guideline wording could not be checked in full text');
- if(ctx==='cm'&&(s.sex==='m'||s.sex==='f')){const [n,mo,se]=KANG[s.sex];h+=row('LVEDV/BSA (mL/m²)',`Mild &gt;${n} · moderate ${mo}–${se-1} · severe ≥${se}`,'Kang 2026 JACC: 676 DCM derivation, 955 DCM/ICM validation, papillary muscles in blood pool. Severe outcome-derived; moderate halfway (authors)')}
- if(ctx==='ar'){h+=row('LVESV/BSA','≥45 mL/m²','Hashimoto 2022 JAMA Cardiol (asymptomatic AR)');h+=row('LVEDV','&gt;246 mL','Myerson 2012 Circulation (AR)')}
+ if(s.sex==='m'||s.sex==='f'){const [n,mo,se]=KANG[s.sex];h+=row('LVEDV/BSA (mL/m²)'+(ctx!=='cm'?' · derived in DCM/ICM':''),`Mild &gt;${n} · moderate ${mo}–${se-1} · severe ≥${se}`,'Kang 2026 JACC: 676 DCM derivation, 955 DCM/ICM validation, papillary muscles in blood pool. Severe outcome-derived; moderate halfway (authors)')}
+ h+=row('LVESV/BSA'+(ctx!=='ar'?' · derived in asymptomatic AR':''),'≥45 mL/m²','Hashimoto 2022 JAMA Cardiol (asymptomatic AR)');h+=row('LVEDV'+(ctx!=='ar'?' · derived in AR':''),'&gt;246 mL','Myerson 2012 Circulation (AR)');
  h+=`</tbody></table></div>
- <span class="ref"><b>Not shown:</b> mild/moderate/severe grades for LV size outside cardiomyopathy, a "supranormal" LVEF flag (awaiting clinician adjudication) and LV mass borderline bands (these would subdivide the reference interval).</span>
+ <span class="ref"><b>Note:</b> outcome-linked grades are shown in every context at the owner's request; a grade marked "derived in …" is applied outside the population it was built in. <b>Not shown:</b> a "supranormal" LVEF flag (awaiting clinician adjudication) and LV mass borderline bands (these would subdivide the reference interval).</span>
  <button class="link" data-open="lv-ev">See the evidence and critiques</button></div>`;
  return h}
 
@@ -977,10 +978,11 @@ function rvGradeTable(it,s){const ctx=s.ctx||'gen';const row=(l,a,b)=>`<tr><th>$
  let h=`<div class="card"><h3>Interpretations used on this page</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Rule</th><th>Source and population</th></tr></thead><tbody>`;
  h+=row('All volumes, EF, mass','Within / above / below SCMR 2025 limits','Reference interval; statistical');
  h+=row('RV/LV EDV ratio','≥1.27 above published normal limit','Han et al. controls (n=152) as reported by Altmayer 2018; not SCMR');
- if(ctx==='pah')h+=row('RV/LV EDV ratio','≥2.30 severe','Altmayer 2018 (PH, n=62)')+row('RVEF','&gt;54 low · 37–54 intermediate · &lt;37 high risk','ASPIRE, Lewis 2020 (PAH)');
- if(ctx==='tr')h+=row('RVEF','&gt;60 lower · 50–60 intermediate · &lt;50 high risk','Hinojar 2025 (severe TR)')+row('RVEDV/BSA','&lt;100 · 100–150 · &gt;150','Hinojar 2025')+row('RV/LV EDV ratio','≥1.27 higher mortality','Zhang 2025 (TR)');
+ h+=row('RV/LV EDV ratio'+(ctx!=='pah'?' · derived in PH':''),'≥2.30 severe','Altmayer 2018 (PH, n=62)')+row('RVEF'+(ctx!=='pah'?' · derived in PAH':''),'&gt;54 low · 37–54 intermediate · &lt;37 high risk','ASPIRE, Lewis 2020 (PAH)');
+ h+=row('RVEF'+(ctx!=='tr'?' · derived in severe TR':''),'&gt;60 lower · 50–60 intermediate · &lt;50 high risk','Hinojar 2025 (severe TR)')+row('RVEDV/BSA'+(ctx!=='tr'?' · derived in severe TR':''),'&lt;100 · 100–150 · &gt;150','Hinojar 2025')+row('RV/LV EDV ratio'+(ctx!=='tr'?' · derived in TR':''),'≥1.27 higher mortality','Zhang 2025 (TR)');
  if(ctx==='tof')h+=row('RVEDVi, RVESVi, RVEF','Withheld','Repaired-TOF thresholds serve different purposes (PVR timing, risk) and differ between sources. Awaiting clinician adjudication');
  h+=`</tbody></table></div>
+ <span class="ref"><b>Note:</b> outcome-linked grades are shown in every context at the owner's request; a grade marked "derived in …" is applied outside the population it was built in.</span>
  <span class="ref"><b>Not shown:</b> general-population RVEF severity tiers (45/40/30%). Those partitions come from 3D echocardiography (Muraru 2020); CMR studies support single cut-offs in specific diseases only.</span>
  <button class="link" data-open="rv-ev">See the evidence and critiques</button></div>`;
  return h}
@@ -1468,10 +1470,12 @@ const RAP=(c,l)=>`<span class="pill ${c}">${l}</span>`;
 function raGradeTable(it,s){const ctx=s.ctx||'gen';const row=(l,a,b)=>`<tr><th>${l}</th><td>${a}</td><td><span class="ref">${b}</span></td></tr>`;
  let h=`<div class="card"><h3>Interpretations used on this page</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Rule</th><th>Source and population</th></tr></thead><tbody>`;
  h+=row('All volumes and EF','Within / above / below SCMR 2025 limits','Reference interval; statistical. EF not interpretable in AF');
- if(ctx==='pah')h+=row('Max RA volume/BSA (Simpson)','&gt;74 mL/m²','Bredfelt 2018 (pre-capillary PH; appendage included)')+row('RA reservoir strain','&gt;36.8 low · 16.1–36.8 intermediate · &lt;16.1 high','Guo 2026 (PAH)');
- if(ctx==='tr')h+=row('RACI (RA volume at ventricular end-diastole ÷ RVEDV)','≥0.62','Zhang 2026 (functional TR)')+row('RA longitudinal strain','&lt;6.6% → RA pressure likely &gt;10 mmHg','Kim 2026 (n=47; exploratory)');
- if(ctx==='arvc')h+=row('RA reservoir strain','&lt;23 arrhythmic · &lt;18.6 end-stage HF','Xu 2026 (ARVC)');
+ h+=row('Max RA volume/BSA (Simpson)'+(ctx!=='pah'?' · derived in pre-capillary PH':''),'&gt;74 mL/m²','Bredfelt 2018 (pre-capillary PH; appendage included)')+row('RA reservoir strain'+(ctx!=='pah'?' · derived in PAH':''),'&gt;36.8 low · 16.1–36.8 intermediate · &lt;16.1 high','Guo 2026 (PAH)');
+ h+=row('RACI (RA volume at ventricular end-diastole ÷ RVEDV)'+(ctx!=='tr'?' · derived in functional TR':''),'≥0.62','Zhang 2026 (functional TR)');
+ if(ctx==='tr')h+=row('RA longitudinal strain','&lt;6.6% → RA pressure likely &gt;10 mmHg','Kim 2026 (n=47; exploratory; pressure estimate, TR only)');
+ h+=row('RA reservoir strain'+(ctx!=='arvc'?' · derived in ARVC':''),'&lt;23 arrhythmic · &lt;18.6 end-stage HF','Xu 2026 (ARVC)');
  h+=`</tbody></table></div>
+ <span class="ref"><b>Note:</b> outcome-linked grades are shown in every context at the owner's request; a grade marked "derived in …" is applied outside the population it was built in.</span>
  <span class="ref"><b>Not shown:</b> RA size severity tiers (none are outcome-derived) and RA-area bands (echocardiographic only).</span>
  <span class="ref"><b>Method:</b> 4-chamber area-length reads about 12 mL/m² below the short-axis stack. Compare within the same method.</span></div>`;
  return h}
