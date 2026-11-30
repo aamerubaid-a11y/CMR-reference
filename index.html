@@ -374,7 +374,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.11-eval7 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.11-eval8 (evaluation release; validation incomplete)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -791,17 +791,17 @@ const IRON_REFS=[
  ['Wood JC, et al. MRI R2 and R2* mapping accurately estimates hepatic iron concentration in transfusion-dependent thalassemia and sickle cell disease patients. Blood 2005;106:1460–5.','10.1182/blood-2004-10-3982'],
  ['Storey P, et al. R2* imaging of transfusional iron burden at 3T and comparison with 1.5T. J Magn Reson Imaging 2007;25:540–7.','10.1002/jmri.20816'],
  ['Anderson LJ. Assessment of iron overload with T2* magnetic resonance imaging. Prog Cardiovasc Dis 2011;54:287–94.','10.1016/j.pcad.2011.07.004'],
- ['Reeder SB, et al. Quantification of liver iron overload with MRI: review and guidelines from the ESGAR and SAR. Radiology 2023;307:e221856.','10.1148/radiol.221856']];
+ ['Henninger B, et al. Practical guide to quantification of hepatic iron with MRI. Eur Radiol 2020;30:383–93 (CC BY 4.0; liver categories from Table 4).','10.1007/s00330-019-06380-9']];
 const lic15=r2=>0.0254*r2+0.202;            // Wood 2005, R2* at 1.5T (s^-1)
 const r3to15=r3=>(r3+11)/2;                 // Storey 2007, liver: R2*3T = 2.00·R2*1.5T − 11
 const cardFe=t=>45.0*Math.pow(t,-1.22);     // Carpenter 2011, mg/g dry weight
 // SCMR 2025 Table 100: 1.5T >20 / 10–20 / <10 ms; 3T >12 / 5.5–12 / <5.5 ms
 function cardCat(t,f){const [a,b]=f==='3'?[12,5.5]:[20,10];return t>a?['ok',`Normal (&gt;${a} ms)`]:t>=b?['hi',`Iron overload (${b}–${a} ms)`]:['hi',`Severe iron overload (&lt;${b} ms)`]}
 const FE_MW=55.845;const umolOf=mg=>mg/FE_MW*1000;
-// Liver iron overload categories: ESGAR/SAR guideline (Reeder et al, Radiology 2023;307:e221856), thresholds after
-// St Pierre et al: <1.8 mg/g normal; 1.8–3.2 borderline; 3.2–7.0 mild; 7.0–15.0 moderate; >15.0 severe.
-// Graded on the displayed (1-decimal) mg/g value (owner decision P2); the lower bound of each band is inclusive.
-function livCat(mg){const v=Q(mg,1);return v>15?['hi','Severe iron overload (&gt;15.0 mg/g)']:v>=7?['hi','Moderate iron overload (7.0–15.0 mg/g)']:v>=3.2?['lo','Mild iron overload (3.2–&lt;7.0 mg/g)']:v>=1.8?['lo','Borderline (1.8–&lt;3.2 mg/g)']:['ok','Normal (&lt;1.8 mg/g)']}
+// Liver iron overload severity: Henninger et al, Eur Radiol 2020;30:383–93, Table 4 (proposed classification; limits
+// in µmol/g, mg/g approximate; CC BY 4.0). Graded on the displayed whole µmol/g value (owner decision P2).
+// <36 none · 36–<75 insignificant · 75–<100 mild · 100–<150 moderate · 150–<300 moderate-severe · ≥300 severe
+function livCat(mg){const u=Q(umolOf(mg),0);return u>=300?['hi','Severe iron overload (≥300 µmol/g)']:u>=150?['hi','Moderate-severe iron overload (150–&lt;300 µmol/g)']:u>=100?['hi','Moderate iron overload (100–&lt;150 µmol/g)']:u>=75?['lo','Mild iron overload (75–&lt;100 µmol/g)']:u>=36?['lo','Insignificant iron overload (36–&lt;75 µmol/g)']:['ok','No iron overload (&lt;36 µmol/g)']}
 function ironResults(){const st=ironState,rows=[];
  const c=parseFloat(st.c);if(c>0){if(!st.cf)rows.push(['Cardiac T2*',`${c} ms`,'—','<span class="pill na">Select the field strength</span>']);else{const [k,l]=cardCat(c,st.cf);rows.push([`Cardiac T2*, ${st.cf} T`,`T2* ${c} ms · R2* ${(1000/c).toFixed(0)} s⁻¹`,st.cf==='1.5'?cardFe(c).toFixed(2)+' mg/g':'— (equation calibrated at 1.5 T)',`<span class="pill ${k}">${l}</span>`])}}
  // Liver iron concentration: Wood 2005 at 1.5 T (LIC mg/g dry weight = 0.0254 × R2* + 0.202). 3 T values are first converted
@@ -815,7 +815,7 @@ function ironResults(){const st=ironState,rows=[];
  if(!rows.length)return h+'<p class="empty">Enter any of the values above.</p>';
  h+='<div class="scroll" tabindex="0" role="region" aria-label="Iron results table"><table class="res"><thead><tr><th>Organ</th><th>Input</th><th>Iron</th><th>Status</th></tr></thead><tbody>';
  for(const r of rows)h+=`<tr><td>${r[0]}</td><td class="num" style="font-size:12.5px">${r[1]}</td><td class="num v">${r[2]}</td><td>${r[3]}</td></tr>`;
- return h+'</tbody></table></div><span class="ref">Cardiac iron in mg/g dry weight (1.5 T only). Liver iron concentration in mg/g dry weight and µmol/g (Wood 2005; 3 T via Storey 2007). Liver categories: ESGAR/SAR 2023 guideline (Reeder et al), thresholds after St Pierre et al.</span>'}
+ return h+'</tbody></table></div><span class="ref">Cardiac iron in mg/g dry weight (1.5 T only). Liver iron concentration in mg/g dry weight and µmol/g (Wood 2005; 3 T via Storey 2007). Liver categories: proposed classification of Henninger et al, Eur Radiol 2020 (Table 4).</span>'}
 function ironView(it){
  const f=(k,l,u,ph)=>`<div class="row"><label for="ir-${k}">${l}</label><input id="ir-${k}" type="number" inputmode="decimal" step="0.1" data-iron="${k}" value="${esc(ironState[k])}" placeholder="${ph?'e.g. '+ph:''}"><span class="u">${u}</span></div>`;
  let h=`<div class="dhead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>${esc(it.title)}</h2><button class="fav ${isFav(it.id)?'on':''}" data-fav="${it.id}" aria-pressed="${isFav(it.id)?'true':'false'}" aria-label="Favorite: ${esc(it.title)}">${isFav(it.id)?HEART_ON:HEART}</button></div><div class="wrap">`;
@@ -829,7 +829,7 @@ function ironView(it){
   <li><b>3 T liver</b>: R2*<sub>1.5T</sub> = (R2*<sub>3T</sub> + 11) / 2, from R2*<sub>3T</sub> = 2.00 × R2*<sub>1.5T</sub> − 11 s⁻¹ (Storey 2007; 20 controls and 14 patients, described by the authors as preliminary). The 1.5 T-equivalent R2* then goes into the Wood equation.</li></ul></div>`;
  h+=`<div class="card"><h3>Interpretation</h3><ul class="howto">
   <li>Cardiac T2* at 1.5T: normal &gt;20 ms, iron overload 10–20 ms, severe &lt;10 ms (SCMR 2025, Table 100). At 3T the paper uses &gt;12, 5.5–12 and &lt;5.5 ms; the cardiac iron equation itself was calibrated at 1.5T.</li>
-  <li>Liver iron overload (ESGAR/SAR guideline, Reeder et al, Radiology 2023; thresholds after St Pierre et al): normal &lt;1.8 mg/g (&lt;32 µmol/g); borderline 1.8–3.2 (32–57); mild 3.2–7.0 (57–125); moderate 7.0–15.0 (125–269), with increased risk of iron-induced complications; severe &gt;15.0 mg/g (&gt;269 µmol/g), with increased risk of early death. Graded on the displayed mg/g value; the lower bound of each band is inclusive. 3 T values use the preliminary Storey conversion and are graded the same way.</li>
+  <li>Liver iron overload (proposed classification, Henninger et al, Eur Radiol 2020, Table 4; limits in µmol/g, mg/g approximate): none &lt;36 µmol/g (&lt;2 mg/g); insignificant 36–&lt;75 (2–&lt;4), usually no treatment needed except hereditary hemochromatosis, follow-up; mild 75–&lt;100 (4–&lt;6), treatment depends on the patient profile; moderate 100–&lt;150 (6–&lt;8), treatment usually performed except hematologic causes; moderate-severe 150–&lt;300 (8–&lt;16), usually only hereditary hemochromatosis or hematologic causes; severe ≥300 µmol/g (≥16 mg/g), with more cardiac risk. Graded on the displayed whole µmol/g value (exact conversion, mg/g ÷ 55.845 × 1000; the paper approximates ×18). 3 T values use the preliminary Storey conversion.</li>
   <li>Measure cardiac T2* in the mid-ventricular septum. Measure liver T2* in a large ROI away from vessels.</li>
   <li>Based on the Columbia T2* calculator's cited equations. Check results against your local software before clinical use.</li></ul></div>`;
  h+=`<div class="card"><h3>Sources</h3><ul class="howto">${IRON_REFS.map(([t,d])=>`<li class="ref">${esc(t)} <a href="https://doi.org/${d}" target="_blank" rel="noopener" style="color:var(--accent)">doi:${d}</a></li>`).join('')}

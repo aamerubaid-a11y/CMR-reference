@@ -1,4 +1,4 @@
-# Public release review: 2026.11-eval7 (28 Nov 2026)
+# Public release review: 2026.11-eval8 (28 Nov 2026)
 
 **Decision:** ready for public professional evaluation as an educational reference, provided the owner accepts the
 open regulatory question below. Not validated for independent clinical decision-making.
@@ -9,7 +9,7 @@ open regulatory question below. Not validated for independent clinical decision-
 | Chambers | LV, RV, LA, RA volumes; LV diameters; LV wall thickness | population (adult male/female), age group, contouring method, clinical context, BSA and height/weight, every input, boundaries, invalid and missing values, Kang/Khan markers, z-scores, copy, clear, new patient |
 | Valves | aortic (AR, AS), mitral (MR, MS), tricuspid (TR, TS), pulmonic (PR, PS) calculators; valve grading table; evidence pages | every flow method and selector option, every grade boundary in the test suite, check-inputs alerts, copy |
 | Mapping | T1/T2/ECV calculator; T1 and T2* reference tables | field strength, SCMR Table 89/90 sets, center ranges (save, apply, clear), unmatched state, hematocrit validation |
-| Iron | cardiac and liver T2*/R2* | 1.5 T / 3 T, cardiac grades, liver concentration and ESGAR/SAR 2023 categories (every band edge), copy |
+| Iron | cardiac and liver T2*/R2* | 1.5 T / 3 T, cardiac grades, liver concentration and Henninger 2020 categories (every band edge), copy |
 | Aorta | z-score calculator; four reference tables | levels, sex, age < 20, BSA, grading at ±2 SD and 5th/95th on displayed values |
 | App | home, search, favorites, recent, report (build, copy, scan), about, notices, install, offline, update | persistence, reset, stale-copy and stale-summary checks, keyboard order, viewports, themes |
 
@@ -32,7 +32,7 @@ open regulatory question below. Not validated for independent clinical decision-
 ## Licensing and attribution
 - SCMR 2025 reference values: CC BY 4.0, verified on the article's version-of-record and publisher page; attribution and change notice in About (docs/LICENSING.md).
 - Bundled code and fonts: tesseract.js and OCR model (Apache-2.0), fonts (SIL OFL 1.1); full texts in THIRD_PARTY_NOTICES.txt and About.
-- Other thresholds are cited numerical facts with sources; no third-party table other than SCMR 2025 is reproduced. Liver categories are the ESGAR/SAR 2023 thresholds (cited numerical facts); the Columbia calculator's bands are not used.
+- Other thresholds are cited numerical facts with sources; no third-party table other than SCMR 2025 is reproduced. Liver categories are from Henninger et al, Eur Radiol 2020, Table 4 (CC BY 4.0, cited in the app); the Columbia calculator's bands are not used.
 - The app's own code and text: MIT License (`LICENSE`, added 28 Nov 2026), with a scope note excluding third-party material.
 
 ## Questions for qualified advice (not resolved here)

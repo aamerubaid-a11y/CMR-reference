@@ -1,4 +1,4 @@
-# CMR Reference 2026.11-eval7: release notes
+# CMR Reference 2026.11-eval8: release notes
 
 **Intended use:** an educational reference for physicians and cardiovascular imaging professionals who interpret CMR. It calculates values from measurements the user enters, compares them with published adult reference ranges, and shows published outcome thresholds with their source and study population. It does not interpret images, does not make a diagnosis or treatment recommendation, and is not intended for patients.
 
@@ -6,9 +6,9 @@
 It is not clinically validated, certified or approved for independent clinical reliance, and it is not a medical
 device. Every result names its source; check it before using it in a report.
 
-**Identifiers:** branch `release/2026.11-eval7`, application commit `b2f0da4`, service-worker cache
-`cmr-ref-aa70726aa2`, version shown in About and copied text `2026.11-eval7 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.11-eval6 (`main` at 067f0e5, cache `cmr-ref-f6b998433d`, deployed 28 Nov 2026 16:10 UTC). eval7 is not deployed.
+**Identifiers:** branch `release/2026.11-eval8`, application commit `2fc3c3e`, service-worker cache
+`cmr-ref-53604bcd2e`, version shown in About and copied text `2026.11-eval8 (evaluation release; validation incomplete)`.
+Live on GitHub Pages now: 2026.11-eval7 (`main` at b1edae3, cache `cmr-ref-aa70726aa2`, deployed 30 Nov 2026 14:15 UTC). eval8 is not deployed.
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
@@ -17,6 +17,9 @@ Live on GitHub Pages now: 2026.11-eval6 (`main` at 067f0e5, cache `cmr-ref-f6b99
   tricuspid stenosis), each label naming its source study and population.
 - Tissue: native T1, T2 and ECV (with SCMR sequence-matched sets or your center's ranges); cardiac and liver iron from T2*.
 - Aortic size z-scores; reference tables; evidence pages; report builder; optional on-device report scan (HTTPS only).
+
+## Changes in eval8
+- Liver iron severity now follows the proposed classification of Henninger et al, Eur Radiol 2020 (Table 4; CC BY 4.0): none <36 µmol/g, insignificant 36–<75, mild 75–<100, moderate 100–<150, moderate-severe 150–<300, severe ≥300; graded on the displayed whole µmol/g value. Replaces the eval7 ESGAR/SAR 2023 bands.
 
 ## Changes in eval7
 - Liver iron overload is graded with the ESGAR/SAR 2023 guideline (Reeder et al, Radiology 2023; thresholds after St Pierre et al): normal <1.8 mg/g, borderline 1.8–3.2, mild 3.2–7.0, moderate 7.0–15.0, severe >15.0; graded on the displayed mg/g value, lower bound inclusive. 3 T values use the preliminary Storey conversion and stay labelled as such.
@@ -45,4 +48,4 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 - Center ranges, favorites and display preferences are stored only in the browser on that device.
 
 ## Package
-`CMR-Reference-2026.11-eval7.zip` SHA-256 `a20fd8ebac7ee1ff9da369ba57b6793e5df7f229c65038e9ec1faa7c9e816095`; application files byte-identical to commit `b2f0da4`. The copy of these notes inside the ZIP predates this line.
+`CMR-Reference-2026.11-eval8.zip` SHA-256 `40c9f9d2155665b5815f93a86359c40ac01e56db699d6d23135680497a242514`; application files byte-identical to commit `2fc3c3e`. The copy of these notes inside the ZIP predates this line.

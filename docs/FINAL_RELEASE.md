@@ -1,11 +1,11 @@
-# Final evaluation release: 2026.11-eval7
+# Final evaluation release: 2026.11-eval8
 
 See PUBLIC_RELEASE_REVIEW.md for the public-release decision and open questions.
 
-**Shareable for colleague evaluation** as described in RELEASE_NOTES_2026.11-eval7.md. Branch
-`release/2026.11-eval7`; application commit `b2f0da4`; cache `cmr-ref-aa70726aa2`; version `2026.11-eval7
+**Shareable for colleague evaluation** as described in RELEASE_NOTES_2026.11-eval8.md. Branch
+`release/2026.11-eval8`; application commit `2fc3c3e`; cache `cmr-ref-53604bcd2e`; version `2026.11-eval8
 (evaluation release; validation incomplete)`. Verification: VALIDATION.md. Deployed so far (owner-approved): eval3 (main bd8ae97) and eval4 (main d5aa571), 28 Nov 2026. eval6 is not deployed.
-Package `CMR-Reference-2026.11-eval7.zip`; its SHA-256 is recorded in RELEASE_NOTES (package section).
+Package `CMR-Reference-2026.11-eval8.zip`; its SHA-256 is recorded in RELEASE_NOTES (package section).
 
 ---
 
