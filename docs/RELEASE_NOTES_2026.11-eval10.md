@@ -8,7 +8,7 @@ device. Every result names its source; check it before using it in a report.
 
 **Identifiers:** branch `release/2026.11-eval10`, application commit `6758d45`, service-worker cache
 `cmr-ref-3bba97dfde`, version shown in About and copied text `2026.11-eval10 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.11-eval8 (`main` at 9a9f54b, cache `cmr-ref-53604bcd2e`, deployed 30 Nov 2026 15:03 UTC). eval10 is not yet deployed (eval9 was never deployed; its change is included here).
+Live on GitHub Pages now: 2026.11-eval10 (`main` at 087138b, cache `cmr-ref-3bba97dfde`, deployed 30 Nov 2026 18:33 UTC). Rollback point: 9a9f54b (eval8, cache `cmr-ref-53604bcd2e`).
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
