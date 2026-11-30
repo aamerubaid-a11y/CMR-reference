@@ -790,7 +790,8 @@ const IRON_REFS=[
  ['Carpenter JP, et al. On T2* magnetic resonance and cardiac iron. Circulation 2011;123:1519–28.','10.1161/CIRCULATIONAHA.110.007641'],
  ['Wood JC, et al. MRI R2 and R2* mapping accurately estimates hepatic iron concentration in transfusion-dependent thalassemia and sickle cell disease patients. Blood 2005;106:1460–5.','10.1182/blood-2004-10-3982'],
  ['Storey P, et al. R2* imaging of transfusional iron burden at 3T and comparison with 1.5T. J Magn Reson Imaging 2007;25:540–7.','10.1002/jmri.20816'],
- ['Anderson LJ. Assessment of iron overload with T2* magnetic resonance imaging. Prog Cardiovasc Dis 2011;54:287–94.','10.1016/j.pcad.2011.07.004']];
+ ['Anderson LJ. Assessment of iron overload with T2* magnetic resonance imaging. Prog Cardiovasc Dis 2011;54:287–94.','10.1016/j.pcad.2011.07.004'],
+ ['Reeder SB, et al. Quantification of liver iron overload with MRI: review and guidelines from the ESGAR and SAR. Radiology 2023;307:e221856.','10.1148/radiol.221856']];
 const lic15=r2=>0.0254*r2+0.202;            // Wood 2005, R2* at 1.5T (s^-1)
 const r3to15=r3=>(r3+11)/2;                 // Storey 2007, liver: R2*3T = 2.00·R2*1.5T − 11
 const cardFe=t=>45.0*Math.pow(t,-1.22);     // Carpenter 2011, mg/g dry weight
