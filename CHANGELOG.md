@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.11-eval9 (code commit fcc0781; build cmr-ref-5aab9a2028)
+- Kang LV size grades shown in the LV General context, labelled "derived in DCM/ICM" with an out-of-population note (owner request).
+
 ## 2026.11-eval8 (code commit 2fc3c3e; build cmr-ref-53604bcd2e)
 - Liver iron severity from Henninger et al, Eur Radiol 2020, Table 4 (none/insignificant/mild/moderate/moderate-severe/severe at 36/75/100/150/300 µmol/g), replacing the eval7 ESGAR/SAR bands.
 

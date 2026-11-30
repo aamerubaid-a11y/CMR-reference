@@ -1,5 +1,7 @@
 # Marker inventory: 2026.11-rc4 (authoritative)
 
+**eval9:** the Kang LVEDV/BSA grades also appear in the LV General context, labelled "derived in DCM/ICM" (owner decision, 30 Nov 2026).
+
 **rc4 update (owner decisions, 27 Nov 2026):** M01 now follows the ESC 2026 HF guideline (owner decision P3); M26 states its source only (P10). Wording columns below show rc4. Line numbers are from rc3 (442a377) and have shifted in rc4 (66b1c15); search for the wording instead. Counts are unchanged. Also changed in rc4 but outside this abstract-marker inventory: Khan grades use whole-number values (P9), AS PC mean gradient ≥40 is "Severe (≥40 mmHg)" (P15), liver iron concentration is calculated (P18), and ECV/T1 are compared with all SCMR 2025 sets when no center range is entered (P23).
 
 Generated from `docs/EVIDENCE.md` (abstract-dependent marker table) and checked against the rc3 implementation

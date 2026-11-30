@@ -1,3 +1,21 @@
+# Validation report: 2026.11-eval9 (branch release/2026.11-eval9)
+
+- **Application commit:** `fcc0781`. `index.html` sha256 `a4a05454f2da4f49…`, `sw.js` `130602b277682e2c…` (`cmr-ref-5aab9a2028`), `THIRD_PARTY_NOTICES.txt` `0047ccc7562424a2…`, `src/index.html` `ea653dc3850161ae…`. Version `2026.11-eval9 (evaluation release; validation incomplete)`.
+- **Change from eval8:** Kang LV size grades in the General context, labelled "derived in DCM/ICM".
+- **Run 30 Nov 2026, Chromium only.** Automated browser execution; no real devices or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 | 236 run, 0 failures (KANG-general replaced by 4 General-context grade tests, typed from Kang Fig 1C, plus an AR-context test) |
+| sweep_e2e | 119 checks, 0 failures |
+| http_console | no console errors, failed or cross-origin requests |
+| sw_offline / sw_update (eval8 → eval9) | pass / pass |
+| owner cases; aorta sweep; transcription; scan gate | recorded; 580/0; 132/0; pass |
+| axe-core (20 page states) | no violations (not a compliance claim) |
+| original audit suite | 26 pass / 51 fail; LV-EDVi-105 now passes (see TEST_DISPOSITION.md) |
+
+---
+
 # Validation report: 2026.11-eval8 (branch release/2026.11-eval8)
 
 - **Application commit:** `2fc3c3e`. `index.html` sha256 `681082ec918c15af…`, `sw.js` `7a38005996a9ecce…` (`cmr-ref-53604bcd2e`), `THIRD_PARTY_NOTICES.txt` `1a36239773724023…`, `src/index.html` `48d84f750723af79…`. Version `2026.11-eval8 (evaluation release; validation incomplete)`.
