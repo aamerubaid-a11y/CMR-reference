@@ -1,3 +1,21 @@
+# Validation report: 2026.11-eval8 (branch release/2026.11-eval8)
+
+- **Application commit:** `2fc3c3e`. `index.html` sha256 `681082ec918c15af…`, `sw.js` `7a38005996a9ecce…` (`cmr-ref-53604bcd2e`), `THIRD_PARTY_NOTICES.txt` `1a36239773724023…`, `src/index.html` `48d84f750723af79…`. Version `2026.11-eval8 (evaluation release; validation incomplete)`.
+- **Change from eval7:** liver iron categories from Henninger et al, Eur Radiol 2020 (Table 4); source list updated.
+- **Run 30 Nov 2026, Chromium only.** Automated browser execution; no real devices or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 | 232 run, 0 failures; LIC tests cover both sides of every band edge (35/36, 74/75, 99/100, 149/150, 299/300 µmol/g), expectations computed by hand from the Wood and Storey equations |
+| sweep_e2e | 119 checks, 0 failures |
+| http_console | no console errors, failed or cross-origin requests |
+| sw_offline / sw_update (eval7 → eval8) | pass / pass |
+| owner cases; aorta sweep; transcription; scan gate | recorded; 580/0; 132/0; pass |
+| axe-core (20 page states) | no violations (not a compliance claim) |
+| original audit suite | 25 / 52, same set as eval3 |
+
+---
+
 # Validation report: 2026.11-eval7 (branch release/2026.11-eval7)
 
 - **Application commit:** `b2f0da4`. `index.html` sha256 `f40edd682cf2da52…`, `sw.js` `73e5a6e25f8a0dd8…` (`cmr-ref-aa70726aa2`), `THIRD_PARTY_NOTICES.txt` `52bc86129f55fb0c…`, `src/index.html` `e5ac10894bd109f9…`. Version `2026.11-eval7 (evaluation release; validation incomplete)`.

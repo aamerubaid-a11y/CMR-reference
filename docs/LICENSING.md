@@ -70,3 +70,5 @@ SCMR 2025 Table 89 (already listed above) is now also used as a native T1 refere
 | Production gap: `main`/live site lack the rc3 notices | Fixed by an approved merge of rc3 | Same |
 | Licence for your own code | Optional | Decide |
 | Name use (SCMR, OSU) | Non-endorsement statement present | Qualified advice recommended |
+
+eval8: the liver iron categories come from Henninger et al, Eur Radiol 2020;30:383–93, Table 4, an open-access article under CC BY 4.0 (stated on the article). The app cites it in the iron page sources with its DOI and reproduces only the six numerical limits and short category names.

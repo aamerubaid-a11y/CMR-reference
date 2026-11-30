@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.11-eval8 (code commit 2fc3c3e; build cmr-ref-53604bcd2e)
+- Liver iron severity from Henninger et al, Eur Radiol 2020, Table 4 (none/insignificant/mild/moderate/moderate-severe/severe at 36/75/100/150/300 µmol/g), replacing the eval7 ESGAR/SAR bands.
+
 ## 2026.11-eval7 (code commit b2f0da4; build cmr-ref-aa70726aa2)
 - Liver iron overload graded with the ESGAR/SAR 2023 guideline thresholds (Reeder et al, Radiology 2023): normal <1.8, borderline 1.8–3.2, mild 3.2–7.0, moderate 7.0–15.0, severe >15.0 mg/g. Guideline added to the iron page sources.
 
