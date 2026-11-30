@@ -1,4 +1,4 @@
-# CMR Reference 2026.11-eval6: release notes
+# CMR Reference 2026.11-eval7: release notes
 
 **Intended use:** an educational reference for physicians and cardiovascular imaging professionals who interpret CMR. It calculates values from measurements the user enters, compares them with published adult reference ranges, and shows published outcome thresholds with their source and study population. It does not interpret images, does not make a diagnosis or treatment recommendation, and is not intended for patients.
 
@@ -6,9 +6,9 @@
 It is not clinically validated, certified or approved for independent clinical reliance, and it is not a medical
 device. Every result names its source; check it before using it in a report.
 
-**Identifiers:** branch `release/2026.11-eval6`, application commit `f4eab49`, service-worker cache
-`cmr-ref-f6b998433d`, version shown in About and copied text `2026.11-eval6 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.11-eval4 (`main` at d5aa571, cache `cmr-ref-e89599153d`, deployed 28 Nov 2026 13:58 UTC). eval6 is not deployed.
+**Identifiers:** branch `release/2026.11-eval7`, application commit `b2f0da4`, service-worker cache
+`cmr-ref-aa70726aa2`, version shown in About and copied text `2026.11-eval7 (evaluation release; validation incomplete)`.
+Live on GitHub Pages now: 2026.11-eval6 (`main` at 067f0e5, cache `cmr-ref-f6b998433d`, deployed 28 Nov 2026 16:10 UTC). eval7 is not deployed.
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
@@ -17,6 +17,9 @@ Live on GitHub Pages now: 2026.11-eval4 (`main` at d5aa571, cache `cmr-ref-e8959
   tricuspid stenosis), each label naming its source study and population.
 - Tissue: native T1, T2 and ECV (with SCMR sequence-matched sets or your center's ranges); cardiac and liver iron from T2*.
 - Aortic size z-scores; reference tables; evidence pages; report builder; optional on-device report scan (HTTPS only).
+
+## Changes in eval7
+- Liver iron overload is graded with the ESGAR/SAR 2023 guideline (Reeder et al, Radiology 2023; thresholds after St Pierre et al): normal <1.8 mg/g, borderline 1.8–3.2, mild 3.2–7.0, moderate 7.0–15.0, severe >15.0; graded on the displayed mg/g value, lower bound inclusive. 3 T values use the preliminary Storey conversion and stay labelled as such.
 
 ## Changes in eval6
 - Grading on the displayed value confirmed by the owner (the eval5 "not graded at a limit" rule was not adopted); the aorta now grades its displayed diameter and z as well. MIT License added for the project's own code.
@@ -30,7 +33,7 @@ phone layout fixes; result summary bar when results are off screen; accessibilit
 No formula, threshold, reference value or clinical wording changed in eval2 or eval3.
 
 ## Known limitations
-- **Withheld interpretations (numbers still shown):** heart-failure category for LVEF; liver iron severity bands;
+- **Withheld interpretations (numbers still shown):** heart-failure category for LVEF;
   ECV and native T1 without a sequence-matched SCMR set or a center range; supranormal LVEF, LV size grades outside DCM/ICM, repaired-TOF RV
   labels, echo-only tiers, generic ECV tiers and other items listed on each page's "Interpretations used" panel.
 - **Grading uses the displayed (rounded) value** (owner decision P2, confirmed 28 Nov 2026). Values show 1 decimal (2 for ratios); grades and markers follow the displayed number, so the number and its label never disagree (e.g. EF 52.96 shows 53.0, within reference). Khan LA grades use whole numbers (P9). The aorta follows the same rule.
@@ -42,4 +45,4 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 - Center ranges, favorites and display preferences are stored only in the browser on that device.
 
 ## Package
-`CMR-Reference-2026.11-eval6.zip` SHA-256 `a966c33773833d55a54b508e0b16323f094065ef39deb537607292e161072365`; application files byte-identical to commit `f4eab49`. The copy of these notes inside the ZIP predates this line.
+`CMR-Reference-2026.11-eval7.zip` SHA-256 `a20fd8ebac7ee1ff9da369ba57b6793e5df7f229c65038e9ec1faa7c9e816095`; application files byte-identical to commit `b2f0da4`. The copy of these notes inside the ZIP predates this line.

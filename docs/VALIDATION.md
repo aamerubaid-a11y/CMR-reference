@@ -1,3 +1,21 @@
+# Validation report: 2026.11-eval7 (branch release/2026.11-eval7)
+
+- **Application commit:** `b2f0da4`. `index.html` sha256 `f40edd682cf2da52…`, `sw.js` `73e5a6e25f8a0dd8…` (`cmr-ref-aa70726aa2`), `THIRD_PARTY_NOTICES.txt` `52bc86129f55fb0c…`, `src/index.html` `e5ac10894bd109f9…`. Version `2026.11-eval7 (evaluation release; validation incomplete)`.
+- **Change from eval6:** liver iron categories (ESGAR/SAR 2023) and the guideline added to the iron page sources.
+- **Run 30 Nov 2026, Chromium only.** Automated browser execution plus a screenshot check of the iron page; no real devices or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 | 230 run, 0 failures; LIC tests cover every band edge (1.7/1.8, 3.1/3.2, 6.9/7.0, 15.0/15.1 mg/g), expectations typed from the Wood and Storey equations |
+| sweep_e2e | 119 checks, 0 failures |
+| http_console | no console errors, failed or cross-origin requests |
+| sw_offline / sw_update (eval6 → eval7) | pass / pass |
+| owner cases; aorta sweep; transcription; scan gate | recorded; 580/0; 132/0; pass |
+| axe-core (20 page states) | no violations (not a compliance claim) |
+| original audit suite | 25 / 52, same set as eval3 |
+
+---
+
 # Validation report: 2026.11-eval6 (branch release/2026.11-eval6)
 
 - **Application commit:** `f4eab49`. `index.html` sha256 `fe708c5f23d2de1f…`, `sw.js` `7bf2feba0b2b208f…` (`cmr-ref-f6b998433d`), `THIRD_PARTY_NOTICES.txt` `28a0ec4d0e87adc6…`, `src/index.html` `fb8d99b803fa2b48…`. Version `2026.11-eval6 (evaluation release; validation incomplete)`.
