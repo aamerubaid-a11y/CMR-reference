@@ -1,4 +1,4 @@
-# CMR Reference 2026.11-eval9: release notes
+# CMR Reference 2026.11-eval10: release notes
 
 **Intended use:** an educational reference for physicians and cardiovascular imaging professionals who interpret CMR. It calculates values from measurements the user enters, compares them with published adult reference ranges, and shows published outcome thresholds with their source and study population. It does not interpret images, does not make a diagnosis or treatment recommendation, and is not intended for patients.
 
@@ -6,9 +6,9 @@
 It is not clinically validated, certified or approved for independent clinical reliance, and it is not a medical
 device. Every result names its source; check it before using it in a report.
 
-**Identifiers:** branch `release/2026.11-eval9`, application commit `fcc0781`, service-worker cache
-`cmr-ref-5aab9a2028`, version shown in About and copied text `2026.11-eval9 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.11-eval8 (`main` at 9a9f54b, cache `cmr-ref-53604bcd2e`, deployed 30 Nov 2026 15:03 UTC). eval9 is not deployed.
+**Identifiers:** branch `release/2026.11-eval10`, application commit `6758d45`, service-worker cache
+`cmr-ref-3bba97dfde`, version shown in About and copied text `2026.11-eval10 (evaluation release; validation incomplete)`.
+Live on GitHub Pages now: 2026.11-eval8 (`main` at 9a9f54b, cache `cmr-ref-53604bcd2e`, deployed 30 Nov 2026 15:03 UTC). eval10 is not yet deployed (eval9 was never deployed; its change is included here).
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
@@ -18,7 +18,15 @@ Live on GitHub Pages now: 2026.11-eval8 (`main` at 9a9f54b, cache `cmr-ref-53604
 - Tissue: native T1, T2 and ECV (with SCMR sequence-matched sets or your center's ranges); cardiac and liver iron from T2*.
 - Aortic size z-scores; reference tables; evidence pages; report builder; optional on-device report scan (HTTPS only).
 
-## Changes in eval9
+## Changes in eval10
+- Every outcome-linked chamber grade now shows in every context of its calculator, at the owner's request. A grade shown outside the population it was derived in carries "· derived in <population>" on the label and an out-of-population note in its source. Own-population grades are listed first.
+  - LV: Kang LVEDV/BSA grades (DCM/ICM), Hashimoto LVESV/BSA ≥45 (asymptomatic AR), Myerson LVEDV >246 mL (AR).
+  - RV: Hinojar RVEF and RVEDV/BSA tiers (severe TR), Zhang RV/LV ratio ≥1.27 (TR), ASPIRE RVEF tiers (PAH), Altmayer ratio ≥2.30 (PH). Repaired-TOF's own thresholds stay withheld; borrowed grades appear alongside that note.
+  - RA: Bredfelt RA volume >74 (pre-capillary PH; Simpson only), Zhang RACI ≥0.62 (functional TR), Guo reservoir strain tiers (PAH), Xu reservoir strain <23/<18.6 (ARVC).
+  - LA: unchanged (Khan and MESA LACI were already shown in every context).
+  - Not extended: Kim 2026 RA longitudinal strain <6.6% estimates RA pressure rather than an outcome, so it stays in the TR context. Nothing new was added from outside the app's existing verified evidence.
+
+## Changes in eval9 (not deployed separately)
 - LV calculator, General context: LVEDV/BSA also shows the Kang 2026 mild/moderate/severe dilation grades, each labelled "derived in DCM/ICM" (applied outside their derivation population at the owner's request). No general-population RV volume grades exist for CMR; RV is unchanged.
 
 ## Changes in eval8
@@ -51,4 +59,4 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 - Center ranges, favorites and display preferences are stored only in the browser on that device.
 
 ## Package
-`CMR-Reference-2026.11-eval9.zip` SHA-256 `17dd2cd620b5f47b4c915976fb26de04e4e265ed14c28d28424a65f8a3fa2d26`; application files byte-identical to commit `fcc0781`. The copy of these notes inside the ZIP predates this line.
+`CMR-Reference-2026.11-eval10.zip` SHA-256 `e4ede37a9c5603d5279a90b86bc095acf67ee2e7de5bfa7292e151cf2350e62f`; application files byte-identical to commit `6758d45`. The copy of these notes inside the ZIP predates this line.

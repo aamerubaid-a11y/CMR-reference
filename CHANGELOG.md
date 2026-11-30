@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.11-eval10 (code commit 6758d45; build cmr-ref-3bba97dfde)
+- Outcome-linked LV, RV and RA grades shown in every context, labelled "derived in <population>" when applied outside their derivation population (owner request). Kim 2026 RA longitudinal strain stays TR-only.
+
 ## 2026.11-eval9 (code commit fcc0781; build cmr-ref-5aab9a2028)
 - Kang LV size grades shown in the LV General context, labelled "derived in DCM/ICM" with an out-of-population note (owner request).
 
