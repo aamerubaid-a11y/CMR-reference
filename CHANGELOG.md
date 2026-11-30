@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.11-eval7 (code commit b2f0da4; build cmr-ref-aa70726aa2)
+- Liver iron overload graded with the ESGAR/SAR 2023 guideline thresholds (Reeder et al, Radiology 2023): normal <1.8, borderline 1.8–3.2, mild 3.2–7.0, moderate 7.0–15.0, severe >15.0 mg/g. Guideline added to the iron page sources.
+
 ## 2026.11-eval6 (code commit f4eab49; build cmr-ref-f6b998433d)
 - Owner confirmed grading on the displayed (rounded) value (P2); the eval5 rounding guard is not adopted, and the aorta now also grades its displayed value (P19 → +2.0, within ±2 SD). MIT License added for the project's own code.
 
