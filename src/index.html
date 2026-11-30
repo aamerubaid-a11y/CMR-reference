@@ -351,7 +351,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.11-eval8 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.11-eval9 (evaluation release; validation incomplete)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -910,8 +910,8 @@ function refFlag(x,ll,ul){if(x>ul)return ['hi','Above reference'];if(x<ll)return
 function markers(it,k,x,s,r){const ctx=s.ctx||'gen',sex=s.sex,out=[],CUT={lv:{ef:[40,50],edvi:sex&&KANG[sex]?KANG[sex]:[],esvi:[45],edv:[246]},rv:{ratio:[1.27,2.30],ef:[37,50,54,60],edvi:[100,150]},la:{maxi:KHAN,laci:[25]},ra:{maxi:[74],raci:[0.62],str:[6.6,16.1,18.6,23,36.8]}}[it.id.slice(0,2)]||{},M=(c,l,src)=>out.push({c,l,src,cuts:CUT[k]||[]});
  if(it.id==='lv-vol'){
   // HF category withheld in 2026.11-eval1: the ESC 2026 wording was verified from a press release only.
-  if(ctx==='cm'&&k==='edvi'&&(sex==='m'||sex==='f')){const [n,mo,se]=KANG[sex];
-   if(x>n)M(x>=se?'hi':x>=mo?'hi':'lo',x>=se?`Kang: severe dilation (≥${se})`:x>=mo?`Kang: moderate dilation (${mo}–${se-1})`:`Kang: mild dilation (${n}–${mo-1})`,`Kang 2026 (DCM/ICM; papillary muscles in blood pool${s.method==='mass'?', unlike your contouring setting':''}). Severe outcome-derived; moderate set halfway by the authors`)}
+  if((ctx==='cm'||ctx==='gen')&&k==='edvi'&&(sex==='m'||sex==='f')){const [n,mo,se]=KANG[sex];const dg=ctx==='gen'?' · derived in DCM/ICM':'';
+   if(x>n)M(x>=se?'hi':x>=mo?'hi':'lo',x>=se?`Kang: severe dilation (≥${se})${dg}`:x>=mo?`Kang: moderate dilation (${mo}–${se-1})${dg}`:`Kang: mild dilation (${n}–${mo-1})${dg}`,`${ctx==='gen'?'Applied outside its derivation population at the owner\'s request: grades were derived and validated in DCM/ICM only. ':''}Kang 2026 (DCM/ICM; papillary muscles in blood pool${s.method==='mass'?', unlike your contouring setting':''}). Severe outcome-derived; moderate set halfway by the authors`)}
   if(ctx==='ar'&&k==='esvi'&&x>=45)M('hi','≥45 mL/m²: higher risk in chronic ≥moderate AR with no or minimal symptoms','Hashimoto 2022 JAMA Cardiol (n=178; death, HF hospitalisation or NYHA progression on medical therapy)');
   if(ctx==='ar'&&k==='edv'&&x>246)M('hi','>246 mL: progression to surgery in AR','Myerson 2012 (AR; unindexed)')}
  if(it.id==='rv-vol'){
@@ -943,10 +943,10 @@ function gradeTable(it,s){
  let h=`<div class="card"><h3>Interpretations used on this page</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Rule</th><th>Source and population</th></tr></thead><tbody>`;
  h+=row('All parameters','Within / above / below the SCMR 2025 lower and upper limits','Reference interval (mean ± 2 SD of healthy adults). Statistical, not a severity grade');
  h+=row('LVEF','HF category not shown','Withheld in this release: the guideline wording could not be checked in full text');
- if(ctx==='cm'&&(s.sex==='m'||s.sex==='f')){const [n,mo,se]=KANG[s.sex];h+=row('LVEDV/BSA (mL/m²)',`Mild &gt;${n} · moderate ${mo}–${se-1} · severe ≥${se}`,'Kang 2026 JACC: 676 DCM derivation, 955 DCM/ICM validation, papillary muscles in blood pool. Severe outcome-derived; moderate halfway (authors)')}
+ if((ctx==='cm'||ctx==='gen')&&(s.sex==='m'||s.sex==='f')){const [n,mo,se]=KANG[s.sex];h+=row('LVEDV/BSA (mL/m²)'+(ctx==='gen'?' · derived in DCM/ICM':''),`Mild &gt;${n} · moderate ${mo}–${se-1} · severe ≥${se}`,'Kang 2026 JACC: 676 DCM derivation, 955 DCM/ICM validation, papillary muscles in blood pool. Severe outcome-derived; moderate halfway (authors)')}
  if(ctx==='ar'){h+=row('LVESV/BSA','≥45 mL/m²','Hashimoto 2022 JAMA Cardiol (asymptomatic AR)');h+=row('LVEDV','&gt;246 mL','Myerson 2012 Circulation (AR)')}
  h+=`</tbody></table></div>
- <span class="ref"><b>Not shown:</b> mild/moderate/severe grades for LV size outside cardiomyopathy, a "supranormal" LVEF flag (awaiting clinician adjudication) and LV mass borderline bands (these would subdivide the reference interval).</span>
+ <span class="ref"><b>Note:</b> in the General context the Kang LV size grades are applied outside their DCM/ICM derivation population. <b>Not shown:</b> a "supranormal" LVEF flag (awaiting clinician adjudication) and LV mass borderline bands (these would subdivide the reference interval).</span>
  <button class="link" data-open="lv-ev">See the evidence and critiques</button></div>`;
  return h}
 
