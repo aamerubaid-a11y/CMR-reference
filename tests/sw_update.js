@@ -4,7 +4,7 @@
 const pw=require('playwright');const fs=require('fs');const path=require('path');
 const [dir,newDir,port]=[process.argv[2],process.argv[3],process.argv[4]||'8766'];const U=`http://127.0.0.1:${port}/`;
 (async()=>{const b=await pw.chromium.launch();const ctx=await b.newContext();const p=await ctx.newPage();
- const state=async()=>p.evaluate(async()=>({ver:(document.body.innerHTML.match(/2026\.11-[a-z0-9]+(?= \(evaluation)/)||[''])[0],caches:await caches.keys(),ctl:!!navigator.serviceWorker.controller}));
+ const state=async()=>p.evaluate(async()=>({ver:(document.body.innerHTML.match(/2026\.1[0-9]-[a-z0-9]+(?= \(evaluation)/)||[''])[0],caches:await caches.keys(),ctl:!!navigator.serviceWorker.controller}));
  await p.goto(U);await p.waitForTimeout(2500);await p.reload();await p.waitForTimeout(1500);const before=await state();
  for(const f of ['index.html','sw.js','manifest.webmanifest','THIRD_PARTY_NOTICES.txt'])fs.copyFileSync(path.join(newDir,f),path.join(dir,f));
  await p.reload();await p.waitForTimeout(3000);await p.reload();await p.waitForTimeout(1500);const after=await state();
