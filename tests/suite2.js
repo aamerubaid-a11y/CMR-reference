@@ -238,4 +238,5 @@ for(const [k,v,mg,um,band,pre] of [['l15',8,'3.4','60','Insignificant iron overl
 {await H.open('ar-calc');const ph=await p.$eval('#av-bsa',e=>e.getAttribute('placeholder'));rec(1,'UI-placeholder','ar-calc','empty BSA','placeholder reads as an example','approved interface',ph,ph==='e.g. 1.90')}
 fs.writeFileSync(`results-v2-${BROWSER}.json`,JSON.stringify(T,null,1));
 await require('./eval12')(H,rec,R,has,av);
+await require('./eval13')(H,rec,R,has,av);
 const f=T.filter(t=>!t.pass);console.log(BROWSER,'total',T.length,'fail',f.length);for(const t of f)console.log('FAIL',t.id,'|',t.actual.slice(0,160));console.log('pageerrors',H.errs);await H.b.close()})()

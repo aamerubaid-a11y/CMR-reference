@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12-eval13 (code commit adbe462; build cmr-ref-3bdebbd131)
+- Third-review fixes: New patient discards a pending scan review; import holds wrong units and conflicting values; AR/PR fractions above 100% and ECV outside 0–100% are withheld; copy reports real failure.
+
 ## 2026.12-eval12 (code commit fbc4c68; build cmr-ref-02656a3d75)
 - Second-review fixes: import pairs numbers with their own units and holds ambiguous rows; scan review writes only on Apply; AR indirect field is pulmonary forward flow (RV SV no longer mapped there); zero regurgitation is a valid result; atrial helper volumes clear with their sources and are compared only with matching-method references.
 

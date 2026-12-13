@@ -1,3 +1,22 @@
+# Validation report: 2026.12-eval13 (branch release/2026.12-eval13)
+
+- **Application commit:** `adbe462`. `index.html` sha256 `b0dc51296915f455…`, `sw.js` `5bfe6f2371c4a507…` (`cmr-ref-3bdebbd131`), `THIRD_PARTY_NOTICES.txt` `21b43353f43cc7ae…`, `src/index.html` `d751cf2a35725f02…`. Version `2026.12-eval13 (evaluation release; validation incomplete)`.
+- **Change from eval12:** third external review fixes (see release notes).
+- **Run 13 Dec 2026, Chromium only.** Automated browser execution; no real devices, Safari/iOS or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 | 284 run, 0 failures (10 added in tests/eval13.js: wrong units, conflicting values, no false conflict, indexed-unit check, AR/PR fraction >100% withheld, 100% boundary, ECV out of range, nothing copied when invalid, honest copy failure) |
+| scan_flow | 7/7 through the real UI and bundled OCR (added: New patient discards a pending review) |
+| sweep_e2e | 119 checks, 0 failures |
+| http_console | no console errors, failed or cross-origin requests |
+| sw_offline / sw_update (eval12 → eval13) | pass / pass |
+| owner cases; aorta sweep; scan gate | recorded; 580/0; same output as eval12 |
+| axe-core (20 page states) | no violations (not a compliance claim) |
+| original audit suite | 26 pass / 51 fail, identical to eval12 |
+
+---
+
 # Validation report: 2026.12-eval12 (branch release/2026.12-eval12)
 
 - **Application commit:** `fbc4c68`. `index.html` sha256 `4a4aebc813683356…`, `sw.js` `ff9e3b42bf407845…` (`cmr-ref-02656a3d75`), `THIRD_PARTY_NOTICES.txt` `5f2c20a6ecc68fb7…`, `src/index.html` `335bbf673ef32a62…`. Version `2026.12-eval12 (evaluation release; validation incomplete)`.

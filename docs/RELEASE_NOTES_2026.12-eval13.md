@@ -1,4 +1,4 @@
-# CMR Reference 2026.12-eval12: release notes
+# CMR Reference 2026.12-eval13: release notes
 
 **Intended use:** an educational reference for physicians and cardiovascular imaging professionals who interpret CMR. It calculates values from measurements the user enters, compares them with published adult reference ranges, and shows published outcome thresholds with their source and study population. It does not interpret images, does not make a diagnosis or treatment recommendation, and is not intended for patients.
 
@@ -6,9 +6,9 @@
 It is not clinically validated, certified or approved for independent clinical reliance, and it is not a medical
 device. Every result names its source; check it before using it in a report.
 
-**Identifiers:** branch `release/2026.12-eval12`, application commit `fbc4c68`, service-worker cache
-`cmr-ref-02656a3d75`, version shown in About and copied text `2026.12-eval12 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.12-eval12 (`main` at 123f870, cache `cmr-ref-02656a3d75`, deployed 13 Dec 2026 09:42 UTC). Rollback point: fa6a10c (eval11, cache `cmr-ref-3e60dfb7e7`).
+**Identifiers:** branch `release/2026.12-eval13`, application commit `adbe462`, service-worker cache
+`cmr-ref-3bdebbd131`, version shown in About and copied text `2026.12-eval13 (evaluation release; validation incomplete)`.
+Live on GitHub Pages now: 2026.12-eval12 (`main` at b837aa9, cache `cmr-ref-02656a3d75`, deployed 13 Dec 2026 09:42 UTC). eval13 is not deployed. Rollback point: b837aa9 (eval12).
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
@@ -17,6 +17,13 @@ Live on GitHub Pages now: 2026.12-eval12 (`main` at 123f870, cache `cmr-ref-0265
   tricuspid stenosis), each label naming its source study and population.
 - Tissue: native T1, T2 and ECV (with SCMR sequence-matched sets or your center's ranges); cardiac and liver iron from T2*.
 - Aortic size z-scores; reference tables; evidence pages; report builder; optional on-device report scan (HTTPS only).
+
+## Changes in eval13 (third external review, 13 Dec 2026)
+- **New patient** also discards a pending scan review, so an old review can no longer refill a cleared case on Apply.
+- **Report import:** a value whose unit does not match the field (for example "LV EDV 240 mm", or an indexed mass in mL/m²) is unticked and flagged. When a report gives two different values for the same measurement, the row is unticked and lists both. Repeated identical values are accepted.
+- **Impossible results withheld:** in AR and PR direct methods, a regurgitant volume larger than forward flow shows "Check inputs" with no fraction or grade (fractions above 100% are no longer computed). ECV outside 0–100% shows "Not calculated" with no reference comparison. With nothing valid on screen, Copy says "Nothing to copy yet".
+- **Copy feedback:** when the clipboard is refused and the fallback copy also fails, the button says "Copy failed: select and copy the text manually", never "Copied".
+- Still not verified: iOS/Safari, real-device OCR, real-device offline behaviour and real clipboard transfer (Chromium only here).
 
 ## Changes in eval12 (second external review, 13 Dec 2026)
 - **Report import, units:** each number is paired with the unit written directly after it. "LV EDV 160 mL (80 mL/m²)" with BSA 2.0 now imports 160 mL (was 320); "LV mass 140 g (70 g/m²)" imports 140 g (was 280). A row whose unit cannot be read, or whose absolute and indexed values disagree with BSA by more than 5%, is unticked and flagged for confirmation.
@@ -75,4 +82,4 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 - Center ranges, favorites and display preferences are stored only in the browser on that device.
 
 ## Package
-`CMR-Reference-2026.12-eval12.zip` SHA-256 `ce6eff6d8de8cfb334323477d28367cb982cc957c407b3aff9919c4d1ef48731`; application files byte-identical to commit `fbc4c68`. The copy of these notes inside the ZIP predates this line.
+`CMR-Reference-2026.12-eval13.zip` SHA-256 `db3c4c86108aea04e10af3ecbaddf2505d1ad0ba6192faba30da9f2ca94b1a41`; application files byte-identical to commit `adbe462`. The copy of these notes inside the ZIP predates this line.

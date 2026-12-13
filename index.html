@@ -374,7 +374,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval12 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.12-eval13 (evaluation release; validation incomplete)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -1137,6 +1137,7 @@ function ecvResults(){const st=ecvState,n=k=>parseFloat(st[k]);const hct=n('hct'
   const dm=1/mq-1/mp,db=1/bq-1/bp;
   if(dm>0&&db>0){any=true;
    const lam=dm/db,ecv=Q((1-H)*lam*100,1);
+   if(!(ecv>=0&&ecv<=100)){rows+=rr('ECV','%','—',`<div class="rs">${AVP('na','Not calculated: the inputs give an ECV of '+D(ecv,1)+'%, outside 0–100%. Check the T1 values, their units (ms) and the blood-pool T1')}</div>`);warn.push('ECV outside 0–100%: check inputs.')}else{
    let pill,basis,bar='',c;const R=(ECV_REF[fld]||[])[parseInt(st.seq)];
    if(R&&st.seq!==''){const x=scmrOne(ecv,R,'%','Table 90');c=x.c;pill=x.pill;basis=x.basis;bar=x.bar}
    else{const sets=ECV_REF[fld==='0.55'?'1.5':fld];const x=scmrAll(ecv,sets,'%','Table 90',fld==='0.55'?'1.5':fld);pill=x.pill;basis=x.basis}
@@ -1144,7 +1145,7 @@ function ecvResults(){const st=ecvState,n=k=>parseFloat(st[k]);const hct=n('hct'
    rows+=rr('ECV','%',D(ecv,1),`${bar}<div class="rs">${pill}<span class="ref">${basis}${fld==='0.55'?'. No healthy ECV norms published at 0.55 T; the 1.5 T range is applied on the basis that ECV is field-independent (SCMR 2025)':''}</span></div>`)
     +'<details class="more inter"><summary>Intermediate values (λ, ΔR1)</summary>'+rr('Partition coefficient λ','ΔR1 myocardium ÷ ΔR1 blood',lam.toFixed(3),'')
     +rr('ΔR1 myocardium','s⁻¹ · 1/T1 post − 1/T1 pre',(dm*1000).toFixed(3),'')
-    +rr('ΔR1 blood','s⁻¹ · 1/T1 post − 1/T1 pre',(db*1000).toFixed(3),'')+'</details>'}}
+    +rr('ΔR1 blood','s⁻¹ · 1/T1 post − 1/T1 pre',(db*1000).toFixed(3),'')+'</details>'}}}
  if(mp>0){any=true;const mr=Q(mp,0);const lit=fld==='0.55'?'0.55 T volunteer means 630–681 ms (MOLLI, n=10–18); no normal range yet':'SCMR 2025 Table 89 lists ranges by vendor and sequence';
   const T=T1_REF[fld],TR=T&&st.t1seq!==''?T[parseInt(st.t1seq)]:null;let body;
   if(lrT1){const x=lrCmp(mr,lrT1,' ms');body=`${x.bar}<div class="rs">${x.pill}<span class="ref">${x.basis}. Literature, guidance only: ${lit}</span></div>`}
@@ -1220,7 +1221,8 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
    const m=n('rvm'),e=n('rvedv');if(m>0&&e>0){const x=Q(m/e,2);add('RV mass/volume ratio','g/mL',D(x,2),x>=0.45?AVP('hi','≥0.45: higher death/VT risk after PVR in repaired TOF'):AVP('ok','&lt;0.45'),'INDICATOR (Geva 2018, repaired TOF, n=452, HR 4.08); mixed pressure and volume load')}}
   else rows.push('<div class="rnote"><span class="ref"><b>Tricuspid stenosis:</b> no CMR validation exists (case reports only). Use echo: mean gradient ≥5 mmHg, area ≤1.0 cm², pressure half-time ≥190 ms. CMR can show leaflet morphology, RA size and carcinoid or rheumatic involvement.</span></div>');
 }else if(id==='pr-calc'){const dir=st.m==='direct';let rv=null,rf=null;
-  if(dir){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)){rv=r;rf=r/f*100}}
+  if(dir){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)&&r<=f){rv=r;rf=r/f*100}
+   if(f>0&&r>f)rows.unshift('<div class="rnote alert" role="alert" data-bad="fwd,rev"><span class="ref"><b>Check inputs:</b> regurgitant volume is larger than forward flow, which would give a fraction above 100%. No result or grade is shown.</span></div>')}
   else{const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a>=l){rv=a-l;rf=rv/a*100}}
   if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
   if(rf!=null){const g=rf>40?AVP('hi','Severe (&gt;40%)'):rf>=20?AVP('lo','Moderate (20–40%)'):AVP('ok','Mild (&lt;20%)');
@@ -1269,7 +1271,8 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
   if(st.mvp)add('LGE papillary muscle / inferolateral wall','',st.mvp==='y'?'Present':'Absent',st.mvp==='y'?AVP('hi','Arrhythmic risk marker'):AVP('ok','Absent'),'Figliozzi 2023 Radiology (any LGE; VT, SCD or unexplained syncope; HR 4.2); Constant Dit Beaufils 2021 (any LGE; CV events; HR 2.6)');
   if(st.mad)add('Mitral annular disjunction','',st.mad==='y'?'Present':'Absent',AVP('na','Descriptive only'),'Not associated with outcome in Figliozzi 2023');
  }else if(id==='ar-calc'){let rv=null,rf=null;
-  if(st.m==='direct'){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)){rv=r;rf=r/f*100}}
+  if(st.m==='direct'){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)&&r<=f){rv=r;rf=r/f*100}
+   if(f>0&&r>f)rows.unshift('<div class="rnote alert" role="alert" data-bad="fwd,rev"><span class="ref"><b>Check inputs:</b> regurgitant volume is larger than forward flow, which would give a fraction above 100%. No result or grade is shown.</span></div>')}
   else{const l=n('lvsv'),r=n('pf');if(l>0&&r>0&&l>=r){rv=l-r;rf=(l-r)/l*100}
    if(l>0&&r>0&&l<r)rows.unshift('<div class="rnote alert" role="alert" data-bad="lvsv,pf"><span class="ref"><b>Check inputs:</b> pulmonary forward flow is larger than LV stroke volume, so no aortic regurgitation is calculated by the indirect method.</span></div>')}
   if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
@@ -1604,7 +1607,7 @@ const INIT=JSON.stringify({av:avState,ao:aoState,ecv:ecvState,iron:ironState});
 function setCase(k,v){CASE[k]=v;ITEMS.forEach(i=>{if(i.methods)getState(i)[k]=v});
  for(const id in avState){if(k==='bsa'&&'bsa' in avState[id])avState[id].bsa=v}
  if(k in aoState)aoState[k]=v}
-function clearAll(){for(const k in state)delete state[k];const o=JSON.parse(INIT);
+function clearAll(){scanClose();for(const k in state)delete state[k];const o=JSON.parse(INIT);
  for(const [src,dst] of [[o.av,avState],[o.ao,aoState],[o.ecv,ecvState],[o.iron,ironState]]){if(src===o.av){for(const id in dst)Object.assign(dst[id],src[id])}else Object.assign(dst,src)}
  CASE.sex='';CASE.bsa=''}
 function pOut(x){if(!x.classList.contains('ok'))x.setAttribute('data-d',dirOf(x.textContent));return x.outerHTML}
@@ -1753,9 +1756,12 @@ const MET=[['bsa',/\bbsa\b|body\s*surface/i],['sex',/\b(sex|gender)\b/i],['ava',
 const MAP={lv:{edv:'lvedv',esv:'lvesv',sv:'lvsv',ef:'lvef',mass:'lvmass'},rv:{edv:'rvedv',esv:'rvesv',sv:'rvsv',mass:'rvmass'},la:{maxvol:'lamax',minvol:'lamin'},ra:{maxvol:'ramax',minvol:'ramin',area:'raarea'},
  ao:{fwd:'aofwd',sv:'aofwd',reg:'aorev',vmax:'avvmax',mg:'avmg',area:'avarea',ava:'avarea'},mv:{area:'mvarea',mva:'mvarea',pht:'mvpht',mg:'mvmg'},pv:{vmax:'pvvel',cond:'cond'},pa:{fwd:'pafwd',sv:'pafwd'}};
 const PHI=/\b(mrn|dob|d\.o\.b|date\s+of\s+birth|medical\s+record|patient\s*(name|id)?|name\s*:|ssn|accession|encounter|dos\b)|\b\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/i;
+function unitOK(want,tok,isIdx){const t=tok.toLowerCase().replace(/\s+/g,'').replace('m^2','m²').replace(/m2$/,'m²').replace(/\/bsa$/,'/m²').replace('cm2','cm²');
+ if(isIdx)return (want==='mL'&&t==='ml/m²')||(want==='g'&&t==='g/m²');
+ return ({'mL':['ml'],'g':['g'],'%':['%'],'m/s':['m/s'],'mmHg':['mmhg'],'cm²':['cm²'],'ms':['ms'],'mm':['mm'],'m²':['m²']}[want]||[]).includes(t)}
 function parseReport(text){
  const lines=String(text).split(/\n+/).map(x=>x.replace(/[|‖]/g,' ').replace(/\b(LV|RV|LA|RA)(?=EDV|ESV|SV|EF|MASS|Mass)/g,'$1 ').replace(/\s+/g,' ').trim()).filter(Boolean);
- const val={},idx={},ambig={};let ctx=null,sex=null;
+ const val={},idx={},ambig={},badU={},conf={},confI={};let ctx=null,sex=null;
  for(const ln of lines){let ent=null,ei=1e9;for(const [e,re] of ENT){const m=ln.match(re);if(m&&m.index<ei){ent=e;ei=m.index}}
   let met=null,mm=null;for(const [m,re] of MET){const r=ln.match(re);if(r){met=m;mm=r;break}}
   if(!met){if(ent)ctx=ent;continue}
@@ -1767,20 +1773,21 @@ function parseReport(text){
   const lab=ln.slice(0,mm.index+mm[0].length)+' '+after.slice(0,nums[0].index);
   const labIdx=/\/\s*(bsa|m\s*[2²]|m\^2)|\bindex\w*|\b(edv|esv|sv|mass|vol\w*)\s*i\b|(edv|esv|sv)i\b/i.test(lab),labAbs=/\(\s*(ml|g)\s*\)/i.test(lab);
   const kind=u=>!u?(labIdx?'i':labAbs?'a':'?'):/\//.test(u)?'i':'a';
-  let absV=null,idxV=null,amb=false;
+  let absV=null,idxV=null,amb=false,absU='',idxU='';
   for(const n of nums){const v=parseFloat(n[1].replace(',','.'));if(!(v>=0))continue;const k=kind(n[2]);
-   if(k==='i'){if(idxV==null)idxV=v}else if(k==='a'){if(absV==null)absV=v}else if(n===nums[0]){absV=v;amb=true}}
+   if(k==='i'){if(idxV==null){idxV=v;idxU=n[2]||''}}else if(k==='a'){if(absV==null){absV=v;absU=n[2]||''}}else if(n===nums[0]){absV=v;amb=true}}
   const e=ent||ctx;if(ent)ctx=ent;if(!e)continue;
   let c=(MAP[e]||{})[met];if(!c&&met==='ava')c=MAP.ao.ava;if(!c&&met==='mva')c=MAP.mv.mva;if(!c)continue;
-  if(!CANON[c].idx){if(idxV!=null&&absV==null)absV=idxV;idxV=null;amb=false}
-  if(absV!=null&&val[c]==null){val[c]=absV;if(amb)ambig[c]=1}
-  if(idxV!=null&&idx[c]==null)idx[c]=idxV}
+  if(!CANON[c].idx){if(idxV!=null&&absV==null){absV=idxV;absU=idxU}idxV=null;amb=false}
+  if(absU&&!unitOK(CANON[c].u,absU,false))badU[c]=absU;if(idxU&&!unitOK(CANON[c].u,idxU,true))badU[c]=idxU;
+  if(absV!=null){if(val[c]==null){val[c]=absV;if(amb)ambig[c]=1}else if(val[c]!==absV)(conf[c]=conf[c]||[val[c]]).push(absV)}
+  if(idxV!=null){if(idx[c]==null)idx[c]=idxV;else if(idx[c]!==idxV)(confI[c]=confI[c]||[idx[c]]).push(idxV)}}
  const bsa=val.bsa;const items=[];
  for(const k of Object.keys(CANON)){const C=CANON[k];let v=val[k],note='';
   if(v==null&&idx[k]!=null&&bsa>0){v=Math.round(idx[k]*bsa*10)/10;note='calculated: indexed value × BSA'}
   if(v==null&&idx[k]!=null&&!(bsa>0))note='indexed only; BSA not found';
   if(v==null&&!note)continue;
-  let hold='';if(ambig[k])hold='unit not read; confirm this is the absolute value';
+  let hold='';if(badU[k])hold=`unit "${badU[k].trim()}" does not match ${C.u}; check`;else if(conf[k])hold=`different values found (${conf[k].join(', ')} ${C.u}); check`;else if(confI[k])hold=`different indexed values found (${confI[k].join(', ')}); check`;else if(ambig[k])hold='unit not read; confirm this is the absolute value';
   if(!hold&&val[k]!=null&&idx[k]!=null&&bsa>0&&Math.abs(val[k]-idx[k]*bsa)>0.05*val[k])hold='absolute and indexed values disagree with BSA; check';
   const out=v!=null&&(v<C.lo||v>C.hi);
   items.push({k,l:C.l,u:C.u,v:v==null?'':String(v),inc:v!=null&&!out&&!hold,note:out?'outside the usual range; check':hold||note,w:C.w})}
@@ -1837,7 +1844,8 @@ function scanHTML(){
   h+=`<div class="rbtns">${scan.items.length?(scan.phi?'<p class="ref">Values were not filled because possible identifiers were found.</p>':'')+'<button class="primary" data-scan="apply">Apply to calculators, discard image</button>':''}<button data-scan="cancel">Discard image</button></div>`}
  return h+'</div>'}
 function copyText(txt,btn,done){const o=btn.textContent;const ok=()=>{btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=o},1600)};
- const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){btn.textContent='Copy failed'}ta.remove()};
+ const fail=()=>{btn.textContent='Copy failed: select and copy the text manually';setTimeout(()=>{btn.textContent=o},3500)};
+ const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand('copy')===true}catch(e){r=false}ta.remove();r?ok():fail()};
  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}
 function copyResult(btn){const res=document.getElementById('results');const it=ITEMS.find(i=>i.id===current);
  if(!res||res.classList.contains('held')){const o=btn.textContent;btn.textContent='Fix highlighted values first';setTimeout(()=>{btn.textContent=o},1800);return}
