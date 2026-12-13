@@ -351,7 +351,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.11-eval11 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.12-eval12 (evaluation release; validation incomplete)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -678,9 +678,12 @@ function nearCut(x,cuts,dp){const f=10**(dp==null?1:dp);return cuts.some(c=>c!=n
 function atrVol(a4,a2,l4,l2){a4=parseFloat(a4);a2=parseFloat(a2);l4=parseFloat(l4);l2=parseFloat(l2);
  const Ls=[l4,l2].filter(x=>x>0);if(a4>0&&a2>0&&Ls.length)return 0.85*a4*a2/Math.min(...Ls);
  if(a4>0&&l4>0)return 8*a4*a4/(3*Math.PI*l4);if(a2>0&&l2>0)return 8*a2*a2/(3*Math.PI*l2);return null}
+function atrKind(a4,a2,l4,l2){a4=parseFloat(a4);a2=parseFloat(a2);l4=parseFloat(l4);l2=parseFloat(l2);
+ if(a4>0&&a2>0&&(l4>0||l2>0))return 'biplane';if(a4>0&&l4>0)return 'single4';if(a2>0&&l2>0)return 'single2';return null}
 function atrCalcUpd(it,s){const mx=atrVol(s.v_a4x,s.v_a2x,s.v_l4x,s.v_l2x),mn=atrVol(s.v_a4n,s.v_a2n,s.v_l4n,s.v_l2n);
- if(mx!=null)s.a=mx.toFixed(1);if(mn!=null)s.b=mn.toFixed(1);
- const A=document.getElementById('a-'+it.id),B=document.getElementById('b-'+it.id);if(A&&mx!=null)A.value=s.a;if(B&&mn!=null)B.value=s.b;
+ if(mx!=null){s.a=mx.toFixed(1);s.hA=atrKind(s.v_a4x,s.v_a2x,s.v_l4x,s.v_l2x)}else if(s.hA){s.a='';s.hA=null}
+ if(mn!=null){s.b=mn.toFixed(1);s.hB=atrKind(s.v_a4n,s.v_a2n,s.v_l4n,s.v_l2n)}else if(s.hB){s.b='';s.hB=null}
+ const A=document.getElementById('a-'+it.id),B=document.getElementById('b-'+it.id);if(A)A.value=s.a||'';if(B)B.value=s.b||'';
  const o=document.getElementById('atrout');if(o)o.innerHTML=atrOut(s)}
 function atrOut(s){const f=(a,b,c,d)=>{const v=atrVol(a,b,c,d);if(v==null)return '—';const bi=parseFloat(a)>0&&parseFloat(b)>0&&(parseFloat(c)>0||parseFloat(d)>0);return v.toFixed(1)+' mL <small>('+(bi?'biplane':'single-plane')+')</small>'};
  return `Max ${f(s.v_a4x,s.v_a2x,s.v_l4x,s.v_l2x)} · Min ${f(s.v_a4n,s.v_a2n,s.v_l4n,s.v_l2n)}`}
@@ -696,7 +699,7 @@ function sexLabel(x){return x==='m'?'Adult male':x==='f'?'Adult female':x==='p'?
 function ctxName(it,s){return CTX[it.id]?((CTX[it.id].find(([k])=>k===(s.ctx||'gen'))||[0,'General'])[1]):''}
 // Context string used beside results AND in every copy/export, so the two always agree.
 function chamberCtx(it,s){const M=it.methods[s.method];const ag=M.age?(s.age!==''?AGES[+s.age]+' y':'all ages pooled'):'';
- const cx=ctxName(it,s);return [sexLabel(s.sex),M.label,ag,cx&&cx!=='General'?'context: '+cx:'','SCMR 2025 '+(s.age!==''&&M.age?M.ageTable:M.table)].filter(Boolean).join(' · ')}
+ const cx=ctxName(it,s);const hv=(s.hA||s.hB)?'volumes from the area-length helper ('+[...new Set([s.hA,s.hB].filter(Boolean))].map(k=>({biplane:'biplane',single4:'single-plane 4ch',single2:'single-plane 2ch'})[k]).join(', ')+')':'';return [sexLabel(s.sex),M.label,hv,ag,cx&&cx!=='General'?'context: '+cx:'','SCMR 2025 '+(s.age!==''&&M.age?M.ageTable:M.table)].filter(Boolean).join(' · ')}
 function setSummary(it,s,M){const cx=CTX[it.id]?(CTX[it.id].find(([k])=>k===(s.ctx||'gen'))||[0,''])[1]:'';const ag=M.age?(s.age!==''?AGES[+s.age]+' y':'All ages'):'';return [cx==='General'?'':cx,ag,M.label].filter(Boolean).join(' · ')}
 function calcView(it){const s=getState(it);const M=it.methods[s.method];
  const inLabels=it.kind==='ventricle'?[['a',it.labels.edv[0],'mL'],['b',it.labels.esv[0],'mL'],['c','Mass','g']].concat(it.id==='rv-vol'?[['lv','LVEDV (for RV/LV)','mL']]:[]):[['a','Max vol','mL'],['b','Min vol','mL']].concat(it.id==='la-vol'?[['lv','LVEDV (for LACI)','mL']]:it.id==='ra-vol'?[['area','RA area (4ch, max)','cm²'],['rv','RVEDV (for RACI)','mL'],['str','RA reservoir strain','%']]:[]);
@@ -728,6 +731,7 @@ function resultsHTML(it){const s=getState(it);const r=derive(it,s);const keys=ke
  const any=Object.keys(r).length;
  let h=`<div class="rhead"><h3>Results</h3>${BARBTN()}</div><p class="rctx" data-ctx="${esc(chamberCtx(it,s))}"><b>Compared with:</b> ${esc(chamberCtx(it,s))}</p>`;
  if(!any) return h+`<p class="empty">Enter volumes${it.kind==='ventricle'?' or mass':''}. Add BSA for indexed values.</p>`;
+ const hm=helperMismatch(it,s);if(hm)return h+`<div class="rnote alert" role="alert"><span class="ref"><b>Check inputs:</b> ${hm} No reference comparison is shown.</span></div>`;
  const warn=impossible(it,s);if(warn)h+=`<div class="rnote alert" role="alert" data-bad="a,b"><span class="ref"><b>Check inputs:</b> ${warn}</span></div>`;
  h+=`<div class="rlist">`;
  for(const k of keys){if(r[k]==null)continue;const [lab,u]=it.labels[k];const R=refFor(it,s,k);const v=R.v;const x=Q(r[k],DP(k));
@@ -743,6 +747,11 @@ function resultsHTML(it){const s=getState(it);const r=derive(it,s);const keys=ke
   if(!pill)pill='<span class="pill na">Not graded</span>';
   h+=`<div class="rrow"><div class="rl"><b>${esc(lab)}</b><small>${u}${range?`${u?' · ':''}normal ${range}`:''}</small></div><div class="rv">${fmt(x,k,cuts)}</div>${bar}<div class="rs">${pill}</div></div>`}
  return h+`</div><details class="keyd" ${window.__ko?'open':''}><summary>How to read this</summary><div class="legend"><span><b>First label</b>: comparison with the SCMR 2025 reference interval for the population shown above (statistical, not a severity grade).</span><span><b>Further labels</b>: published clinical classifications or risk markers, each with its source and the population it was derived in.</span><span><i class="lg-ok"></i>within / low risk</span><span><i class="lg-lo"></i>outside reference or intermediate</span><span><i class="lg-hi"></i>high risk / abnormal classification</span><span>z = SDs from the reference mean</span></div></details>`}
+function helperMismatch(it,s){if(it.kind!=='atrium'||!(s.hA||s.hB))return '';const ks=[s.hA,s.hB].filter(Boolean),one=ks.every(k=>k===ks[0])?ks[0]:'mixed';
+ const nm=it.id==='la-vol'?'LA':'RA',need=it.id==='la-vol'?{biplane:'biplane'}:{single4:'mono'};const want=need[one];
+ if(want&&s.method===want)return '';
+ const desc={biplane:'biplane area-length',single4:'single-plane (4ch) area-length',single2:'single-plane (2ch) area-length',mixed:'a mix of biplane and single-plane area-length'}[one];
+ return want?`the ${nm} volumes come from the ${desc} helper, but the ${esc(it.methods[s.method].label)} references are selected. Choose ${esc(it.methods[want].label)} to compare them.`:`the ${nm} volumes come from the ${desc} helper, and SCMR 2025 has no ${nm} reference for that method. ${it.id==='la-vol'?'Enter both views for biplane, or enter Simpson volumes directly.':'Use the 4-chamber view only, or enter Simpson volumes directly.'}`}
 function impossible(it,s){const a=parseFloat(s.a),b=parseFloat(s.b);
  if(a>0&&b>0&&b>=a)return it.kind==='ventricle'?'end-systolic volume is not smaller than end-diastolic volume, so stroke volume and EF are not calculated.':'minimum volume is not smaller than maximum volume, so emptying fraction is not calculated.';return ''}
 function fullTable(it,s){const M=it.methods[s.method];
@@ -1172,7 +1181,7 @@ function ecvView(it){const st=ecvState;
  return h+'</div>'}
 
 // ---------- aortic valve calculators ----------
-const avState={'pr-calc':{m:'direct',fwd:'',rev:'',rvsv:'',lvsv:'',bsa:'',rvedv:'',rvesv:'',lvedv:''},'sten-calc':{v:'ms',mva:'',pht:'',mg:'',pv:'',cd:'',rvm:'',rvedv:''},'tr-calc':{m:'ind',rvsv:'',pf:'',bsa:'',rvedv:'',rvesv:'',lvedv:'',ra:'',lecv:'',lge:'',teer:''},'mr-calc':{t:'p',m:'std',lvsv:'',mi:'',fwd:'',bsa:'',edv:'',laef:'',lge:'',mvp:'',mad:''},'ar-calc':{m:'direct',fwd:'',rev:'',lvsv:'',rvsv:'',bsa:'',edv:'',esv:'',ef:'',hdr:'',lge:''},'as-calc':{ava:'',bsa:'',vmax:'',mg:'',sv:'',lge:'',ecv:'',post:''}};
+const avState={'pr-calc':{m:'direct',fwd:'',rev:'',rvsv:'',lvsv:'',bsa:'',rvedv:'',rvesv:'',lvedv:''},'sten-calc':{v:'ms',mva:'',pht:'',mg:'',pv:'',cd:'',rvm:'',rvedv:''},'tr-calc':{m:'ind',rvsv:'',pf:'',bsa:'',rvedv:'',rvesv:'',lvedv:'',ra:'',lecv:'',lge:'',teer:''},'mr-calc':{t:'p',m:'std',lvsv:'',mi:'',fwd:'',bsa:'',edv:'',laef:'',lge:'',mvp:'',mad:''},'ar-calc':{m:'direct',fwd:'',rev:'',lvsv:'',pf:'',bsa:'',edv:'',esv:'',ef:'',hdr:'',lge:''},'as-calc':{ava:'',bsa:'',vmax:'',mg:'',sv:'',lge:'',ecv:'',post:''}};
 const AVP=(c,l)=>`<span class="pill ${c}">${l}</span>`;
 const VCUT={'Planimetric MVA (cine)':[1.65],'Peak velocity (PC)':[1.65,4,5],'Conduit minimal diameter':[18],'RV mass/volume ratio':[0.45],'PR fraction':[20,40],'TR fraction':[20,40,50],'TR volume':[35,45],
  'Effective RVEF (forward flow ÷ RVEDV)':[25],'Forward SV ÷ RVESV':[0.57],'RVEDV/BSA':[100,150],'RVEF (total)':[50,60],'RV/LV EDV ratio':[1.27],'RACI (RA end-diastolic vol ÷ RVEDV)':[0.62],'Liver ECV':[32],
@@ -1189,7 +1198,7 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
   else rows.push('<div class="rnote"><span class="ref"><b>Tricuspid stenosis:</b> no CMR validation exists (case reports only). Use echo: mean gradient ≥5 mmHg, area ≤1.0 cm², pressure half-time ≥190 ms. CMR can show leaflet morphology, RA size and carcinoid or rheumatic involvement.</span></div>');
 }else if(id==='pr-calc'){const dir=st.m==='direct';let rv=null,rf=null;
   if(dir){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)){rv=r;rf=r/f*100}}
-  else{const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a>l){rv=a-l;rf=rv/a*100}}
+  else{const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a>=l){rv=a-l;rf=rv/a*100}}
   if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
   if(rf!=null){const g=rf>40?AVP('hi','Severe (&gt;40%)'):rf>=20?AVP('lo','Moderate (20–40%)'):AVP('ok','Mild (&lt;20%)');
    add('PR fraction','%',D(rf,1),g,'Grading bands from the 2022 CMR native-regurgitation review (Frontiers CV Med): mild &lt;20, moderate 20–40, severe &gt;40. Convention from repaired-TOF studies; not outcome-derived')}
@@ -1200,9 +1209,10 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
   if(bsa>0&&esv>0)add('RVESV/BSA','mL/m²',D((esv/bsa),1),NA,'');
   if(edv>0&&esv>0&&edv>esv)add('RVEF','%',D(((edv-esv)/edv*100),1),NA,'');
   if(bsa>0&&led>0)add('LVEDV/BSA','mL/m²',D((led/bsa),1),NA,'');
-  if(!dir){const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a<=l)rows.unshift('<div class="rnote alert" role="alert" data-bad="rvsv,lvsv"><span class="ref"><b>Check inputs:</b> RV stroke volume is not larger than LV stroke volume, so no pulmonary regurgitation is calculated by the indirect method.</span></div>')}
+  if(!dir){const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a<l)rows.unshift('<div class="rnote alert" role="alert" data-bad="rvsv,lvsv"><span class="ref"><b>Check inputs:</b> RV stroke volume is smaller than LV stroke volume, so no pulmonary regurgitation is calculated by the indirect method.</span></div>')}
  }else if(id==='tr-calc'){const rvsv=n('rvsv'),pf=n('pf'),rvedv=n('rvedv'),rvesv=n('rvesv');const ind=true;let rv=null,rf=null;
-  if(rvsv>0&&pf>0&&rvsv>pf){rv=rvsv-pf;rf=rv/rvsv*100}
+  if(rvsv>0&&pf>0&&rvsv>=pf){rv=rvsv-pf;rf=rv/rvsv*100}
+  if(rvsv>0&&pf>0&&rvsv<pf)rows.unshift('<div class="rnote alert" role="alert" data-bad="rvsv,pf"><span class="ref"><b>Check inputs:</b> pulmonary forward flow is larger than RV stroke volume, so no tricuspid regurgitation is calculated.</span></div>')
   if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
   if(rf!=null){if(!ind)add('TR fraction','%',D(rf,1),AVP('na','Not graded (4D flow)'),'Cutoffs assume the indirect method; 4D flow reads ~16 mL higher, kappa ≤0.07');
    else{const g=rf>=50?AVP('hi','Highest-risk stratum (≥50%)'):rf>=40?AVP('hi','High risk (≥40%)'):rf>=20?AVP('lo','Elevated risk (20 to &lt;40%)'):AVP('ok','Below the 20% risk threshold');
@@ -1217,7 +1227,8 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
   const le=Q(n('lecv'),1);if(le>0)add('Liver ECV','%',D(le,1),le>=32?AVP('hi','≥32%: associated with right-sided HF and adverse outcomes in TR (source method: 1.5 T MOLLI)'):AVP('ok','&lt;32% (source method: 1.5 T MOLLI)'),'Margonato 2025 Circulation (n=371 with liver mapping; 1.5 T Siemens MOLLI inline ECV, same-day hematocrit; spline-derived, not externally validated). Applies only to a comparable liver ECV method');
   if(st.lge)add('Septal non-ischemic LGE','',st.lge==='y'?'Present':'Absent',st.lge==='y'?AVP('hi','Associated with higher risk'):AVP('ok','None'),'Functional TR cohort, n=663 (single centre; presence only)');
  }else if(id==='mr-calc'){const fwd=n('fwd');const src=st.m==='std'?n('lvsv'):n('mi');let rv=null,rf=null;
-  if(src>0&&fwd>0&&src>fwd){rv=src-fwd;rf=rv/src*100}
+  if(src>0&&fwd>0&&src>=fwd){rv=src-fwd;rf=rv/src*100}
+  if(src>0&&fwd>0&&src<fwd)rows.unshift(`<div class="rnote alert" role="alert" data-bad="${st.m==='std'?'lvsv':'mi'},fwd"><span class="ref"><b>Check inputs:</b> aortic forward flow is larger than ${st.m==='std'?'LV stroke volume':'mitral inflow'}, so no mitral regurgitation is calculated.</span></div>`)
   if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
   const prim=st.t==='p',inflow=st.m==='inflow';
   if(rf!=null){let g,b;
@@ -1236,7 +1247,8 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
   if(st.mad)add('Mitral annular disjunction','',st.mad==='y'?'Present':'Absent',AVP('na','Descriptive only'),'Not associated with outcome in Figliozzi 2023');
  }else if(id==='ar-calc'){let rv=null,rf=null;
   if(st.m==='direct'){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)){rv=r;rf=r/f*100}}
-  else{const l=n('lvsv'),r=n('rvsv');if(l>0&&r>0&&l>r){rv=l-r;rf=(l-r)/l*100}}
+  else{const l=n('lvsv'),r=n('pf');if(l>0&&r>0&&l>=r){rv=l-r;rf=(l-r)/l*100}
+   if(l>0&&r>0&&l<r)rows.unshift('<div class="rnote alert" role="alert" data-bad="lvsv,pf"><span class="ref"><b>Check inputs:</b> pulmonary forward flow is larger than LV stroke volume, so no aortic regurgitation is calculated by the indirect method.</span></div>')}
   if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
   if(rf!=null){const g=rf>=32?AVP('hi','≥32%: associated with death or HF events'):rf>=15?AVP('lo','Intermediate (15 to &lt;32%)'):AVP('ok','Mild (&lt;15%)');
    add('Regurgitant fraction','%',D(rf,1),g,rf>=32?'Hashimoto 2022 (≥32%, chronic ≥moderate AR with no or minimal symptoms; death, HF hospitalisation or NYHA progression). Myerson 2012: &gt;33% progression to surgery':rf>=15?'Between the published CMR mild limit (Steeds & Myerson 2020) and severe limit (Hashimoto 2022); not a separately derived grade':'Steeds & Myerson 2020, Heart (CMR row of Table 3: AR RF &lt;15%)')}
@@ -1332,7 +1344,7 @@ function avView(it){const st=avState[it.id];
   <button class="link" data-open="mr-ev">See the evidence and critiques</button></div>`;
  }else if(it.id==='ar-calc'){
   h+=`<div class="card">${sel('m','Flow method',[['direct','Direct: aortic phase contrast'],['indirect','Indirect: LV stroke volume − pulmonary forward flow']])}
-  ${st.m==='direct'?f('fwd','Forward flow','mL','90')+f('rev','Reverse flow','mL','30'):f('lvsv','LV stroke volume (volumetric)','mL','120')+f('rvsv','Pulmonary forward flow','mL','80')}
+  ${st.m==='direct'?f('fwd','Forward flow','mL','90')+f('rev','Reverse flow','mL','30'):f('lvsv','LV stroke volume (volumetric)','mL','120')+f('pf','Pulmonary forward flow','mL','80')}
   <span class="ref">${st.m==='direct'?'Plane at the sinotubular junction, perpendicular to flow, with background correction. Exclude coronary diastolic flow.':'Valid only without significant MR or shunt. Indirect RF runs a few points higher than direct (Polte 2017).'}</span>
   <h3>LV</h3>${f('bsa','BSA','m²','1.90')}${f('edv','LVEDV','mL')}${f('esv','LVESV','mL')}${f('ef','LVEF','%')}
   ${sel('hdr','Holodiastolic reversal, descending aorta',yn)}${sel('lge','LGE (non-ischemic)',yn)}</div>`;
@@ -1683,12 +1695,12 @@ const T=(k,id,key)=>[k,id,key];
 const CANON={
  lvedv:{l:'LV EDV',u:'mL',lo:20,hi:600,idx:1,to:[T('st','lv-vol','a'),T('av','ar-calc','edv'),T('av','mr-calc','edv'),T('st','rv-vol','lv'),T('st','la-vol','lv'),T('av','tr-calc','lvedv'),T('av','pr-calc','lvedv')],w:'LV, AR, MR, RV, LA, TR, PR'},
  lvesv:{l:'LV ESV',u:'mL',lo:5,hi:500,idx:1,to:[T('st','lv-vol','b'),T('av','ar-calc','esv')],w:'LV, AR'},
- lvsv:{l:'LV SV',u:'mL',lo:10,hi:250,idx:1,to:[T('av','ar-calc','lvsv'),T('av','mr-calc','lvsv')],w:'AR, MR'},
+ lvsv:{l:'LV SV',u:'mL',lo:10,hi:250,idx:1,to:[T('av','ar-calc','lvsv'),T('av','mr-calc','lvsv'),T('av','pr-calc','lvsv')],w:'AR, MR, PR'},
  lvef:{l:'LV EF',u:'%',lo:5,hi:90,to:[T('av','ar-calc','ef')],w:'AR'},
  lvmass:{l:'LV mass',u:'g',lo:20,hi:500,idx:1,to:[T('st','lv-vol','c')],w:'LV'},
  rvedv:{l:'RV EDV',u:'mL',lo:30,hi:600,idx:1,to:[T('st','rv-vol','a'),T('av','tr-calc','rvedv'),T('av','pr-calc','rvedv'),T('av','sten-calc','rvedv')],w:'RV, TR, stenosis'},
  rvesv:{l:'RV ESV',u:'mL',lo:10,hi:500,idx:1,to:[T('st','rv-vol','b'),T('av','tr-calc','rvesv'),T('av','pr-calc','rvesv')],w:'RV, TR'},
- rvsv:{l:'RV SV',u:'mL',lo:10,hi:250,idx:1,to:[T('av','tr-calc','rvsv'),T('av','ar-calc','rvsv')],w:'TR, AR'},
+ rvsv:{l:'RV SV',u:'mL',lo:10,hi:250,idx:1,to:[T('av','tr-calc','rvsv'),T('av','pr-calc','rvsv')],w:'TR, PR'},
  rvmass:{l:'RV mass',u:'g',lo:10,hi:200,idx:1,to:[T('st','rv-vol','c'),T('av','sten-calc','rvm')],w:'RV, stenosis'},
  lamax:{l:'LA max volume',u:'mL',lo:10,hi:300,idx:1,to:[T('st','la-vol','a')],w:'LA'},
  lamin:{l:'LA min volume',u:'mL',lo:5,hi:250,idx:1,to:[T('st','la-vol','b')],w:'LA'},
@@ -1696,8 +1708,8 @@ const CANON={
  ramin:{l:'RA min volume',u:'mL',lo:5,hi:250,idx:1,to:[T('st','ra-vol','b')],w:'RA'},
  raarea:{l:'RA area',u:'cm²',lo:3,hi:60,to:[T('st','ra-vol','area')],w:'RA'},
  aofwd:{l:'Aortic forward volume',u:'mL',lo:5,hi:250,to:[T('av','ar-calc','fwd'),T('av','mr-calc','fwd')],w:'AR, MR'},
- aorev:{l:'Aortic regurgitant volume',u:'mL',lo:1,hi:200,to:[T('av','ar-calc','rev')],w:'AR'},
- pafwd:{l:'Pulmonary forward volume',u:'mL',lo:5,hi:250,to:[T('av','tr-calc','pf'),T('av','pr-calc','fwd')],w:'TR, PR'},
+ aorev:{l:'Aortic regurgitant volume',u:'mL',lo:0,hi:200,to:[T('av','ar-calc','rev')],w:'AR'},
+ pafwd:{l:'Pulmonary forward volume',u:'mL',lo:5,hi:250,to:[T('av','tr-calc','pf'),T('av','pr-calc','fwd'),T('av','ar-calc','pf')],w:'TR, PR, AR'},
  avvmax:{l:'Aortic peak velocity',u:'m/s',lo:0.3,hi:8,to:[T('av','as-calc','vmax')],w:'AS'},
  avmg:{l:'Aortic mean gradient',u:'mmHg',lo:1,hi:120,to:[T('av','as-calc','mg')],w:'AS'},
  avarea:{l:'Aortic valve area',u:'cm²',lo:0.2,hi:6,to:[T('av','as-calc','ava')],w:'AS'},
@@ -1720,25 +1732,35 @@ const MAP={lv:{edv:'lvedv',esv:'lvesv',sv:'lvsv',ef:'lvef',mass:'lvmass'},rv:{ed
 const PHI=/\b(mrn|dob|d\.o\.b|date\s+of\s+birth|medical\s+record|patient\s*(name|id)?|name\s*:|ssn|accession|encounter|dos\b)|\b\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/i;
 function parseReport(text){
  const lines=String(text).split(/\n+/).map(x=>x.replace(/[|‖]/g,' ').replace(/\b(LV|RV|LA|RA)(?=EDV|ESV|SV|EF|MASS|Mass)/g,'$1 ').replace(/\s+/g,' ').trim()).filter(Boolean);
- const val={},idx={};let ctx=null,sex=null;
+ const val={},idx={},ambig={};let ctx=null,sex=null;
  for(const ln of lines){let ent=null,ei=1e9;for(const [e,re] of ENT){const m=ln.match(re);if(m&&m.index<ei){ent=e;ei=m.index}}
   let met=null,mm=null;for(const [m,re] of MET){const r=ln.match(re);if(r){met=m;mm=r;break}}
   if(!met){if(ent)ctx=ent;continue}
   const after=ln.slice(mm.index+mm[0].length);
   if(met==='sex'){const s=after.match(/\b(male|female|m|f)\b/i);if(s)sex=/^f/i.test(s[1])?'f':'m';continue}
-  const nm=after.match(/[-+]?\d{1,4}(?:[.,]\d+)?/);if(!nm)continue;const v=parseFloat(nm[0].replace(',','.'));if(!(v>=0))continue;
-  const unitTxt=after.slice(nm.index+nm[0].length,nm.index+nm[0].length+14);
-  const isIdx=/\/\s*(bsa|m\s*[2²]|m\^2)|\bindex\w*|\b(edv|esv|sv|mass|vol\w*)\s*i\b|(edv|esv|sv)i\b/i.test(ln.slice(0,mm.index+mm[0].length)+' '+unitTxt)||/(ml|g)\s*\/\s*m/i.test(unitTxt);
-  if(met==='bsa'){if(!val.bsa)val.bsa=v;continue}
+  if(met==='bsa'){const b=after.match(/[-+]?\d{1,2}(?:[.,]\d+)?/);if(b&&!val.bsa)val.bsa=parseFloat(b[0].replace(',','.'));continue}
+  const NU=/([-+]?\d{1,4}(?:[.,]\d+)?)\s*(m[lL]\s*\/\s*(?:m\s*[2²]|m\^2|bsa)|g\s*\/\s*(?:m\s*[2²]|m\^2|bsa)|m[lL]\b|g\b|%|m\/s|mmhg|cm²|cm2|cm\b|ms\b|mm\b)?/gi;
+  const nums=[...after.matchAll(NU)];if(!nums.length)continue;
+  const lab=ln.slice(0,mm.index+mm[0].length)+' '+after.slice(0,nums[0].index);
+  const labIdx=/\/\s*(bsa|m\s*[2²]|m\^2)|\bindex\w*|\b(edv|esv|sv|mass|vol\w*)\s*i\b|(edv|esv|sv)i\b/i.test(lab),labAbs=/\(\s*(ml|g)\s*\)/i.test(lab);
+  const kind=u=>!u?(labIdx?'i':labAbs?'a':'?'):/\//.test(u)?'i':'a';
+  let absV=null,idxV=null,amb=false;
+  for(const n of nums){const v=parseFloat(n[1].replace(',','.'));if(!(v>=0))continue;const k=kind(n[2]);
+   if(k==='i'){if(idxV==null)idxV=v}else if(k==='a'){if(absV==null)absV=v}else if(n===nums[0]){absV=v;amb=true}}
   const e=ent||ctx;if(ent)ctx=ent;if(!e)continue;
   let c=(MAP[e]||{})[met];if(!c&&met==='ava')c=MAP.ao.ava;if(!c&&met==='mva')c=MAP.mv.mva;if(!c)continue;
-  (isIdx&&CANON[c].idx?idx:val)[c]=(isIdx&&CANON[c].idx?idx:val)[c]??v}
+  if(!CANON[c].idx){if(idxV!=null&&absV==null)absV=idxV;idxV=null;amb=false}
+  if(absV!=null&&val[c]==null){val[c]=absV;if(amb)ambig[c]=1}
+  if(idxV!=null&&idx[c]==null)idx[c]=idxV}
  const bsa=val.bsa;const items=[];
  for(const k of Object.keys(CANON)){const C=CANON[k];let v=val[k],note='';
   if(v==null&&idx[k]!=null&&bsa>0){v=Math.round(idx[k]*bsa*10)/10;note='calculated: indexed value × BSA'}
   if(v==null&&idx[k]!=null&&!(bsa>0))note='indexed only; BSA not found';
   if(v==null&&!note)continue;
-  items.push({k,l:C.l,u:C.u,v:v==null?'':String(v),inc:v!=null&&v>=C.lo&&v<=C.hi,note:v!=null&&(v<C.lo||v>C.hi)?'outside the usual range; check':note,w:C.w})}
+  let hold='';if(ambig[k])hold='unit not read; confirm this is the absolute value';
+  if(!hold&&val[k]!=null&&idx[k]!=null&&bsa>0&&Math.abs(val[k]-idx[k]*bsa)>0.05*val[k])hold='absolute and indexed values disagree with BSA; check';
+  const out=v!=null&&(v<C.lo||v>C.hi);
+  items.push({k,l:C.l,u:C.u,v:v==null?'':String(v),inc:v!=null&&!out&&!hold,note:out?'outside the usual range; check':hold||note,w:C.w})}
  return {items,sex,phi:PHI.test(text)}}
 window.__cmrParse=parseReport;
 let scan=null;
@@ -1768,7 +1790,6 @@ function scanClose(){if(scan&&scan.url)URL.revokeObjectURL(scan.url);scan=null}
 function scanFill(){
  if(scan.phi)return;
  const set=(k,id,key,v)=>{if(k==='st')getState(ITEMS.find(i=>i.id===id))[key]=v;else avState[id][key]=v};
- for(const [k,id,key] of (scan.wrote||[]))set(k,id,key,'');
  scan.wrote=[];scan.opens=[];
  for(const it of scan.items){if(!it.inc)continue;const v=parseFloat(it.v);if(!(v>=0))continue;const s=String(v);
   if(it.k==='bsa'){setCase('bsa',s);continue}
@@ -1903,7 +1924,7 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();openItem(e.target.dataset.open)}});
 app.addEventListener('change',e=>{
- if(e.target.dataset.si!=null&&scan){scan.items[+e.target.dataset.si].inc=e.target.checked;scanFill();render();return}
+ if(e.target.dataset.si!=null&&scan){scan.items[+e.target.dataset.si].inc=e.target.checked;return}
  if(e.target.id==='scanfile'&&scan&&scan.ack){const f=e.target.files&&e.target.files[0];if(f)runScan(f)}
 });
 app.addEventListener('input',e=>{
@@ -1920,6 +1941,7 @@ app.addEventListener('input',e=>{
  if(k==='h'||k==='w'){const h=parseFloat(s.h),w=parseFloat(s.w);if(h>0&&w>0){s.bsa=Math.sqrt((s.imp?h*2.54:h)*(s.imp?w*0.45359237:w)/3600).toFixed(2);const b=document.getElementById('bsa-'+it.id);if(b)b.value=s.bsa}}
  if(k==='bsa'||k==='h'||k==='w')setCase('bsa',s.bsa);
  if(k==='age'){render();return}
+ if(k==='a')s.hA=null;if(k==='b')s.hB=null;
  if(k.startsWith('v_')){atrCalcUpd(it,s)}
  setRes(resultsHTML(it));
 });

@@ -123,7 +123,7 @@ for(const age of [12,19.9]){await H.open('ao-calc');await p.click('[data-aosex=m
 // copy agrees with screen and carries context
 await H.ctx.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});
 {const rs=await cham('lv-vol','f',{age:3},{bsa:1.9,a:150,b:60,c:100});await p.click('[data-copyres]');await p.waitForTimeout(300);let c='';try{c=await p.evaluate(()=>navigator.clipboard.readText())}catch(e){c='ERR '+e.message}
- const ef=R(rs,'LVEF');rec(1,'COPY','lv-vol','Female 50–59, copy','copy names population, method, age group, table, version, and screen values','F04',c,/Adult female/.test(c)&&/Papillary in mass/.test(c)&&/50–59/.test(c)&&/Table 5/.test(c)&&/2026\.11-eval[0-9]/.test(c)&&c.includes('EF '+ef.val+'%'))}
+ const ef=R(rs,'LVEF');rec(1,'COPY','lv-vol','Female 50–59, copy','copy names population, method, age group, table, version, and screen values','F04',c,/Adult female/.test(c)&&/Papillary in mass/.test(c)&&/50–59/.test(c)&&/Table 5/.test(c)&&/2026\.1[12]-eval[0-9]+/.test(c)&&c.includes('EF '+ef.val+'%'))}
 // stale: change population after copy -> new copy reflects
 {await p.click('.incard [data-sex=m]');await p.waitForTimeout(500);await p.click('[data-copyres]');await p.waitForTimeout(300);let c='';try{c=await p.evaluate(()=>navigator.clipboard.readText())}catch(e){}rec(1,'COPY-stale','lv-vol','Switch to male then copy again','copy shows male, not female','screen/copy agreement',c.slice(0,120),/Adult male/.test(c)&&!/Adult female/.test(c))}
 // reset vs new patient
@@ -237,4 +237,5 @@ for(const [k,v,mg,um,band,pre] of [['l15',8,'3.4','60','Insignificant iron overl
  rec(1,'UI-carried-note','ar-calc','BSA 1.8 entered on LV, then Home, then Aortic valve','BSA carried and labelled as shared for this patient','visible reuse',v+' | '+((t.match(/Shared with the other pages[^.]*\./)||['(no note)'])[0]),v==='1.8'&&/Shared with the other pages for this patient/.test(t))}
 {await H.open('ar-calc');const ph=await p.$eval('#av-bsa',e=>e.getAttribute('placeholder'));rec(1,'UI-placeholder','ar-calc','empty BSA','placeholder reads as an example','approved interface',ph,ph==='e.g. 1.90')}
 fs.writeFileSync(`results-v2-${BROWSER}.json`,JSON.stringify(T,null,1));
+await require('./eval12')(H,rec,R,has,av);
 const f=T.filter(t=>!t.pass);console.log(BROWSER,'total',T.length,'fail',f.length);for(const t of f)console.log('FAIL',t.id,'|',t.actual.slice(0,160));console.log('pageerrors',H.errs);await H.b.close()})()
