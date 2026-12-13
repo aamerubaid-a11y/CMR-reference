@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.11-eval11 (code commit f224100; build cmr-ref-3e60dfb7e7)
+- Reviewer fixes: TR 4D option removed (indirect only); copy keeps all result notes and adds a population statement for "derived in" grades; TR risk-table headings; 3 T liver iron labelled as an estimate; EVIDENCE.md header synced.
+
 ## 2026.11-eval10 (code commit 6758d45; build cmr-ref-3bba97dfde)
 - Outcome-linked LV, RV and RA grades shown in every context, labelled "derived in <population>" when applied outside their derivation population (owner request). Kim 2026 RA longitudinal strain stays TR-only.
 
