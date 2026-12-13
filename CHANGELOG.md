@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12-eval14 (build cmr-ref-5a133b8fb7)
+- About/disclaimer shortened to four short paragraphs (owner request); attribution and licence text unchanged. Version label now "evaluation release"; the disclaimer still says it is not fully validated. Checks: suite2 284/0, sweep 119/0, http_console clean, sw_offline and sw_update pass, axe 20 states no violations (Chromium).
+
 ## 2026.12-eval13 (code commit adbe462; build cmr-ref-3bdebbd131)
 - Third-review fixes: New patient discards a pending scan review; import holds wrong units and conflicting values; AR/PR fractions above 100% and ECV outside 0–100% are withheld; copy reports real failure.
 
