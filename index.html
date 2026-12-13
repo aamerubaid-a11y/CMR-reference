@@ -352,7 +352,8 @@ details.inter{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 
 /* eval3: grouped calculator index on home; carried-value note */
 .cgrid{display:grid;gap:10px;margin:0 0 14px}
-.cg{display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:start}
+.cg{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:start}
+.cg .chips{min-width:0}.cg .chip{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left}
 .cgn{font:600 13px var(--body,inherit);color:var(--muted);padding-top:10px}
 .cg .chips{margin:0;padding:0;flex-wrap:wrap;overflow:visible;min-width:0}
 .cg{grid-template-columns:72px minmax(0,1fr)}
@@ -374,7 +375,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval13 (evaluation release; validation incomplete)';
+const APP_VERSION='2026.12-eval14 (evaluation release)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -499,11 +500,7 @@ function vgWrap(h,id){const g=vgOf(id);if(!g)return h;if(!g.own)h=h.replace(/<h2
  if(g.tabs.length>1){const sv=avState['sten-calc'].v;const isOn=([l,sid,v])=>sid===id&&(!v||sv===v);
   const ev=g.tabs.filter(t=>/^(Evidence|Reference tables)$/.test(t[0])),calc=g.tabs.filter(t=>!ev.includes(t));
   const btn=(t,lab,on)=>`<button role="tab" aria-selected="${on}" data-vtab="${t[1]}" ${t[2]?`data-vv="${t[2]}"`:''} class="${on?'on':''}">${lab}</button>`;
-  let bar;
-  if(calc.length>1){const cur=calc.find(isOn),onCalc=!!cur;
-   bar='<div class="seg vtabs" role="tablist">'+btn(cur||calc[0],'Calculate',onCalc)+ev.map(t=>btn(t,t[0],isOn(t))).join('')+'</div>';
-   if(onCalc)bar+='<div class="seg vsub" role="group" aria-label="Lesion">'+calc.map(t=>`<button data-vtab="${t[1]}" ${t[2]?`data-vv="${t[2]}"`:''} aria-pressed="${isOn(t)}" class="${isOn(t)?'on':''}">${t[0]}</button>`).join('')+'</div>'}
-  else bar='<div class="seg vtabs" role="tablist">'+g.tabs.map(t=>btn(t,t[0],isOn(t))).join('')+'</div>';
+  const bar='<div class="seg vtabs" role="tablist">'+g.tabs.map(t=>btn(t,t[0],isOn(t))).join('')+'</div>';
   h=h.replace('<div class="wrap">','<div class="wrap">'+bar)}return h}
 
 // favorites
@@ -558,10 +555,9 @@ function home(){
  if(rc.length)h+=`<div class="eyebrow">Recent</div><div class="chips">${rc.map(id=>{const it=ITEMS.find(i=>i.id===id);return `<button class="chip" data-open="${id}">${esc(QNAME[id]||it.title)}</button>`}).join('')}</div>`;
  const fv=favs.filter(id=>ITEMS.some(i=>i.id===id));if(fv.length)h+=`<div class="eyebrow">Favorites</div><div class="chips">${fv.map(id=>{const it=ITEMS.find(i=>i.id===id);return `<button class="chip" data-open="${id}">${esc(QNAME[id]||it.title)}</button>`}).join('')}</div>`;
  h+=`<div class="eyebrow">Calculators</div><div class="cgrid">${CGROUPS.map(([g,ids])=>`<div class="cg"><span class="cgn">${g}</span><div class="chips">${ids.map(id=>`<button class="chip" data-open="${id}">${QNAME[id]}</button>`).join('')}</div></div>`).join('')}</div>`;
- h+=`<div class="eyebrow">All pages by structure <span class="hint">calculators, reference tables and evidence</span></div>`;
- for(const [k,name] of SECTIONS){const its=ITEMS.filter(i=>i.sec===k&&!i.hide);const op=openSecs.includes(k);const nc=its.filter(i=>i.kind!=='table'&&i.kind!=='evidence').length;
-  h+=`<div class="group ${op?'open':''}"><button data-sec="${k}" aria-expanded="${op}"><span class="sicon">${SICON[k]}</span><span class="gt"><b>${name}</b><small>${nc} calculator${nc===1?'':'s'} ${its.length-nc?` · ${its.length-nc} reference page${its.length-nc===1?'':'s'}`:''}</small></span>${CHEV}</button><div class="items">${its.map(itemRow).join('')}</div></div>`}
- h+=`<details class="notes" style="margin:14px 0"><summary>About and disclaimer</summary><div class="ref" style="padding:0 12px 12px;font-size:12.5px;line-height:1.5"><p><b>Version:</b> ${APP_VERSION} · reference data: ${DATA_VERSION}.</p><p><b>For education and reference only.</b> Not medical advice, not a substitute for clinical judgment or a formal report, and not an FDA-cleared device. Verify results against the cited source before using them in a report or a treatment decision.</p><p><b>Independent project.</b> Normal values come from the SCMR 2025 reference-values paper, but this app is not an official SCMR product. It is <b>not endorsed by The Ohio State University (OSU) or SCMR</b>, or by ASE or any other society, and it does not represent the views of any institution. The author’s affiliation is listed for identification only.</p><p><b>Some grades are provisional.</b> Each cutoff is labeled by its basis (outcome study, consensus, echo-borrowed, SD-derived or draft). Labeled drafts are not validated guideline thresholds, so check the cited paper.</p><p><b>Inputs matter.</b> Calculator outputs depend on measurement quality. The app flags some implausible entries but cannot detect measurement errors.</p><p><b>Accuracy.</b> Numbers were checked against the sources in November 2026. Errors are still possible. Please report them.</p><p><b>Privacy.</b> Everything runs on your device and nothing is sent anywhere. Do not enter patient identifiers.</p><p><b>Reference-value attribution.</b> Values adapted from Kawel-Boehm N, et al. SCMR reference values (“normal values”) in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853 (© 2025 The Authors; open access under CC BY 4.0, creativecommons.org/licenses/by/4.0). Changes: values transcribed into calculators, reformatted, combined with other sources and given interpretation labels by this app; not endorsed by the authors or SCMR.</p><p><b>Third-party software and fonts.</b> Report scanning uses tesseract.js 5.1.1 and tesseract.js-core 5.1.1 (Apache-2.0; includes Tesseract OCR, Leptonica, libjpeg — this software is based in part on the work of the Independent JPEG Group — libpng, libtiff, libwebp, giflib, zlib, openlibm) and the Tesseract English model (Apache-2.0). Full licence texts are in THIRD_PARTY_NOTICES.txt, shipped with the installable app. Fonts: Inter (Copyright 2020 The Inter Project Authors), Barlow Semi Condensed (Copyright 2017 The Barlow Project Authors), IBM Plex Mono (Copyright 2017 IBM Corp.), licensed under the SIL Open Font License 1.1:</p><details><summary>SIL Open Font License 1.1 (full text)</summary><pre style="white-space:pre-wrap;font-size:11px">-----------------------------------------------------------
+ {const inC=new Set(CGROUPS.flatMap(g=>g[1]));const rg=SECTIONS.map(([k,name])=>[name,ITEMS.filter(i=>i.sec===k&&!i.hide&&!inC.has(i.id))]).filter(g=>g[1].length);
+  if(rg.length)h+=`<div class="eyebrow">Reference tables</div><div class="cgrid">${rg.map(([g,its])=>`<div class="cg"><span class="cgn">${esc(g)}</span><div class="chips">${its.map(i=>`<button class="chip" data-open="${i.id}">${esc(QNAME[i.id]||i.title)}</button>`).join('')}</div></div>`).join('')}</div>`}
+ h+=`<details class="notes" style="margin:14px 0"><summary>About and disclaimer</summary><div class="ref" style="padding:0 12px 12px;font-size:12.5px;line-height:1.5"><p><b>Version:</b> ${APP_VERSION} · reference data: ${DATA_VERSION}.</p><p><b>Educational reference for clinicians.</b> Not medical advice, a formal report or an FDA-cleared device. This is an evaluation release that has not been fully validated, so check results against the cited source before clinical use.</p><p><b>Grades</b> are labelled with their source. Those marked "derived in …" were studied in a different population.</p><p><b>Independent project.</b> Not endorsed by SCMR, OSU or any society. The author's affiliation is listed for identification only.</p><p><b>Privacy.</b> Everything runs on your device. Do not enter patient identifiers. Please report errors.</p><p><b>Reference-value attribution.</b> Values adapted from Kawel-Boehm N, et al. SCMR reference values (“normal values”) in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853 (© 2025 The Authors; open access under CC BY 4.0, creativecommons.org/licenses/by/4.0). Changes: values transcribed into calculators, reformatted, combined with other sources and given interpretation labels by this app; not endorsed by the authors or SCMR.</p><p><b>Third-party software and fonts.</b> Report scanning uses tesseract.js 5.1.1 and tesseract.js-core 5.1.1 (Apache-2.0; includes Tesseract OCR, Leptonica, libjpeg — this software is based in part on the work of the Independent JPEG Group — libpng, libtiff, libwebp, giflib, zlib, openlibm) and the Tesseract English model (Apache-2.0). Full licence texts are in THIRD_PARTY_NOTICES.txt, shipped with the installable app. Fonts: Inter (Copyright 2020 The Inter Project Authors), Barlow Semi Condensed (Copyright 2017 The Barlow Project Authors), IBM Plex Mono (Copyright 2017 IBM Corp.), licensed under the SIL Open Font License 1.1:</p><details><summary>SIL Open Font License 1.1 (full text)</summary><pre style="white-space:pre-wrap;font-size:11px">-----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
 
@@ -650,7 +646,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details><div class="note">Normal ran
  <p class="foot">Numbers re-checked against the SCMR 2025 paper and PubMed records, November 2026.</p>
  <p class="foot"><b>Created by Aamer Ubaid, MD</b><br>Advanced Cardiovascular Imaging Fellow<br>The Ohio State University</p>
  <p class="foot">Found an error or have a suggestion? <a href="mailto:aamerubaid@gmail.com?subject=CMR%20Reference%20feedback">aamerubaid@gmail.com</a></p></div></details>`;
- h+=`<p class="foot">Educational reference; validation incomplete · ${APP_VERSION.split(' ')[0]}</p>`;
+
  return h+'</div>'}
 function favView(){const its=ITEMS.filter(i=>isFav(i.id));
  let h=header()+'<div class="wrap">';
@@ -1910,7 +1906,7 @@ function render(){
  app.querySelectorAll('.seg:not(.vtabs) button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false'));
  app.querySelectorAll('.scroll').forEach(x=>{x.tabIndex=0;x.setAttribute('role','region');x.setAttribute('aria-label','Scrollable table')});
  renderSide();
- if(!app.querySelector('.disc')){const d=document.createElement('p');d.className='foot disc';d.textContent='Educational reference only. Not medical advice. Independent project, not endorsed by OSU or SCMR.';app.appendChild(d)}
+ if(!app.querySelector('.disc')){const d=document.createElement('p');d.className='foot disc';d.textContent='Educational reference only, not medical advice · evaluation release '+APP_VERSION.split(' ')[0]+' · not endorsed by OSU or SCMR.';app.appendChild(d)}
  ['home','fav','report','search'].forEach(t=>document.getElementById('nav-'+t).classList.toggle('on',!current&&tab===t));
  if(!current&&tab==='search'){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
