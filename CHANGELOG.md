@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12-eval12 (code commit fbc4c68; build cmr-ref-02656a3d75)
+- Second-review fixes: import pairs numbers with their own units and holds ambiguous rows; scan review writes only on Apply; AR indirect field is pulmonary forward flow (RV SV no longer mapped there); zero regurgitation is a valid result; atrial helper volumes clear with their sources and are compared only with matching-method references.
+
 ## 2026.11-eval11 (code commit f224100; build cmr-ref-3e60dfb7e7)
 - Reviewer fixes: TR 4D option removed (indirect only); copy keeps all result notes and adds a population statement for "derived in" grades; TR risk-table headings; 3 T liver iron labelled as an estimate; EVIDENCE.md header synced.
 

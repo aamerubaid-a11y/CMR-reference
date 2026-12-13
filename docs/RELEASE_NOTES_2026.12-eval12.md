@@ -1,4 +1,4 @@
-# CMR Reference 2026.11-eval11: release notes
+# CMR Reference 2026.12-eval12: release notes
 
 **Intended use:** an educational reference for physicians and cardiovascular imaging professionals who interpret CMR. It calculates values from measurements the user enters, compares them with published adult reference ranges, and shows published outcome thresholds with their source and study population. It does not interpret images, does not make a diagnosis or treatment recommendation, and is not intended for patients.
 
@@ -6,9 +6,9 @@
 It is not clinically validated, certified or approved for independent clinical reliance, and it is not a medical
 device. Every result names its source; check it before using it in a report.
 
-**Identifiers:** branch `release/2026.11-eval11`, application commit `f224100`, service-worker cache
-`cmr-ref-3e60dfb7e7`, version shown in About and copied text `2026.11-eval11 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.11-eval11 (`main` at b80920a, cache `cmr-ref-3e60dfb7e7`, deployed 13 Dec 2026 04:07 UTC). Rollback point: 50bc49f (eval10, cache `cmr-ref-3bba97dfde`).
+**Identifiers:** branch `release/2026.12-eval12`, application commit `fbc4c68`, service-worker cache
+`cmr-ref-02656a3d75`, version shown in About and copied text `2026.12-eval12 (evaluation release; validation incomplete)`.
+Live on GitHub Pages now: 2026.11-eval11 (`main` at fa6a10c, cache `cmr-ref-3e60dfb7e7`, deployed 13 Dec 2026 04:07 UTC). eval12 is not deployed. Rollback point: fa6a10c (eval11).
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
@@ -17,6 +17,14 @@ Live on GitHub Pages now: 2026.11-eval11 (`main` at b80920a, cache `cmr-ref-3e60
   tricuspid stenosis), each label naming its source study and population.
 - Tissue: native T1, T2 and ECV (with SCMR sequence-matched sets or your center's ranges); cardiac and liver iron from T2*.
 - Aortic size z-scores; reference tables; evidence pages; report builder; optional on-device report scan (HTTPS only).
+
+## Changes in eval12 (second external review, 13 Dec 2026)
+- **Report import, units:** each number is paired with the unit written directly after it. "LV EDV 160 mL (80 mL/m²)" with BSA 2.0 now imports 160 mL (was 320); "LV mass 140 g (70 g/m²)" imports 140 g (was 280). A row whose unit cannot be read, or whose absolute and indexed values disagree with BSA by more than 5%, is unticked and flagged for confirmation.
+- **Scan review:** ticking or unticking a row no longer writes anything. Values are written only on Apply; Cancel and unticked rows leave existing values untouched.
+- **Field mapping:** imported RV stroke volume fills TR and PR only. Pulmonary forward flow fills the AR indirect field (now stored as pulmonary forward flow, not RV SV), TR and PR. Imported LV stroke volume also fills PR indirect.
+- **Zero regurgitation:** equal flows give a 0.0% result with the lowest grade in AR (direct and indirect), MR, PR and TR. A negative result shows a "Check inputs" message. An imported regurgitant volume of 0 mL is kept.
+- **Atrial area-length helper:** a volume the helper produced is cleared when its source areas and lengths are removed; manually typed volumes are not touched. Helper volumes are bound to their method: LA biplane compares only with the biplane references and RA single-plane (4ch) only with the single-plane references. Otherwise (for example LA single-plane, or biplane with Simpson selected) no reference comparison is shown and the page says why. The result context and copied text name the helper and its method.
+- Not verified: iOS/Safari, real-device OCR and real-device offline behaviour (Chromium only here).
 
 ## Changes in eval11 (external reviewer comments, 12 Dec 2026)
 - TR calculator: the "4D flow / direct" option is removed. It had no direct-flow calculation (the TR fraction was still RV stroke volume − pulmonary forward flow). TR is now indirect only, stated on the page.
@@ -67,4 +75,4 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 - Center ranges, favorites and display preferences are stored only in the browser on that device.
 
 ## Package
-`CMR-Reference-2026.11-eval11.zip` SHA-256 `4a940c5937cd5201e7a38b4790e32f844012491cc6ba866a1aaea05fa8fe174a`; application files byte-identical to commit `f224100`. The copy of these notes inside the ZIP predates this line.
+`CMR-Reference-2026.12-eval12.zip` SHA-256 `ce6eff6d8de8cfb334323477d28367cb982cc957c407b3aff9919c4d1ef48731`; application files byte-identical to commit `fbc4c68`. The copy of these notes inside the ZIP predates this line.

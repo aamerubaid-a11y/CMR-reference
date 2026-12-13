@@ -1,0 +1,6 @@
+ok   SCAN-parse | {"LV EDV":"160","LV mass":"140","RV SV":"80","Pulmonary forward volume":"75","BSA":"2"}
+ok   SCAN-toggle-no-fill | LV EDV after toggling twice before Apply: 155
+ok   SCAN-cancel | after Cancel: LV EDV 155, AR pulmonary forward flow ""
+ok   SCAN-apply-unticked | after Apply with LV EDV unticked: EDV 155, mass 140
+ok   SCAN-AR-pf | AR pulmonary forward flow after Apply: 75 (RV SV 80 must not go here)
+ok   SCAN-TR | TR RVSV/PF: 80/75

@@ -1,3 +1,22 @@
+# Validation report: 2026.12-eval12 (branch release/2026.12-eval12)
+
+- **Application commit:** `fbc4c68`. `index.html` sha256 `4a4aebc813683356…`, `sw.js` `ff9e3b42bf407845…` (`cmr-ref-02656a3d75`), `THIRD_PARTY_NOTICES.txt` `5f2c20a6ecc68fb7…`, `src/index.html` `335bbf673ef32a62…`. Version `2026.12-eval12 (evaluation release; validation incomplete)`.
+- **Change from eval11:** second external review fixes (see release notes).
+- **Run 13 Dec 2026, Chromium only.** Automated browser execution; no real devices, Safari/iOS or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 | 274 run, 0 failures (18 added in tests/eval12.js: import units, held rows, zero results, field destinations, atrial helper clearing and method binding) |
+| scan_flow (new) | 6/6 through the real UI and bundled OCR: parse, toggle without fill, Cancel, Apply with an unticked row, AR forward-flow and TR destinations |
+| sweep_e2e | 119 checks, 0 failures |
+| http_console | no console errors, failed or cross-origin requests |
+| sw_offline / sw_update (eval11 → eval12) | pass / pass (version pattern in sw_update.js widened to 2026.1x) |
+| owner cases; aorta sweep; scan gate | recorded; 580/0; same output as eval11 |
+| axe-core (20 page states) | no violations (not a compliance claim) |
+| original audit suite | 26 pass / 51 fail, identical to eval11 |
+
+---
+
 # Validation report: 2026.11-eval11 (branch release/2026.11-eval11)
 
 - **Application commit:** `f224100`. `index.html` sha256 `259c266c9e425c81…`, `sw.js` `32134d33c0fd77c7…` (`cmr-ref-3e60dfb7e7`), `THIRD_PARTY_NOTICES.txt` `a3185a81315483e0…`, `src/index.html` `29d125b3631eec81…`. Version `2026.11-eval11 (evaluation release; validation incomplete)`.
