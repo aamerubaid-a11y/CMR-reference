@@ -338,6 +338,15 @@ details.inter{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 .ref.carry{display:block;margin:6px 0 2px;font-size:12.5px}
 input::placeholder{color:var(--muted);opacity:.7}
 @media (max-width:360px){.cg{grid-template-columns:1fr}.cgn{padding-top:0}}
+.cgrid{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;box-shadow:var(--shadow);gap:9px}
+.qgn{display:block;font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 2px 4px}
+.qtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.qt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:44px;padding:5px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);text-align:left;cursor:pointer;min-width:0}
+.qt b{font:700 15px/1.1 var(--display,var(--body));color:var(--accent);letter-spacing:.01em}
+.qt small{font-size:10.5px;line-height:1.15;color:var(--muted);overflow-wrap:anywhere}
+.qt:hover{border-color:var(--accent)}.qt:active{background:var(--accent-soft)}
+.qt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:340px){.qtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <aside id="side" aria-label="All calculators and references"></aside>
@@ -351,7 +360,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval15 (evaluation release)';
+const APP_VERSION='2026.12-eval16 (evaluation release)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -513,6 +522,8 @@ const SICON={lv:HEART4('lv'),rv:HEART4('rv'),la:HEART4('la'),ra:HEART4('ra'),
  tissue:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="6.5" fill="currentColor" fill-opacity=".35"/><path d="M18 5v6.5M18 24.5V31M5 18h6.5M24.5 18H31" stroke-linecap="round"/></svg>'};
 const QUICK=[['lv-vol','LV'],['rv-vol','RV'],['la-vol','LA'],['ra-vol','RA'],['ao-calc','Ao z'],['aortic-valve','AV'],['mitral-valve','MV'],['tricuspid-valve','TV'],['pulmonic-valve','PV'],['ecv','ECV'],['iron','T2*']];
 const CGROUPS=[['Chambers',['lv-vol','rv-vol','la-vol','ra-vol']],['Valves',['aortic-valve','mitral-valve','tricuspid-valve','pulmonic-valve']],['Tissue',['ecv','iron']],['Aorta',['ao-calc']]];
+const QGROUPS=[['Chambers',['lv-vol','rv-vol','la-vol','ra-vol']],['Valves',['aortic-valve','mitral-valve','tricuspid-valve','pulmonic-valve']],['Tissue and aorta',['ecv','iron','ao-calc']]];
+const QT={'lv-vol':['LV','Volumes'],'rv-vol':['RV','Volumes'],'la-vol':['LA','Volumes'],'ra-vol':['RA','Volumes'],'aortic-valve':['AV','Aortic'],'mitral-valve':['MV','Mitral'],'tricuspid-valve':['TV','Tricuspid'],'pulmonic-valve':['PV','Pulmonic'],'ecv':['T1','T2 · ECV'],'iron':['T2*','Iron'],'ao-calc':['Ao','Size']};
 const QNAME={'lv-vol':'LV volumes','rv-vol':'RV volumes','la-vol':'LA volumes','ra-vol':'RA volumes','ao-calc':'Aortic size (z-score)','aortic-valve':'Aortic','mitral-valve':'Mitral','tricuspid-valve':'Tricuspid','pulmonic-valve':'Pulmonic','ecv':'T1, T2 and ECV','iron':'Iron (T2*)'};
 const SEARCH_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 function enhance(){app.querySelectorAll('table.tbl').forEach(t=>{const hs=t.querySelectorAll('thead th');if(!hs.length||hs[hs.length-1].textContent.trim()!=='Based on')return;hs[hs.length-1].remove();const n=hs.length-1;t.querySelectorAll('tbody tr').forEach(tr=>{const last=tr.lastElementChild;if(!last||tr.children.length<2)return;const b=document.createElement('tr');b.className='basis';const td=document.createElement('td');td.colSpan=n;td.innerHTML=last.innerHTML;b.appendChild(td);last.remove();tr.classList.add('hasb');tr.after(b)})});app.querySelectorAll('.card').forEach(c=>{if(c.id==='results')return;const refs=[...c.children].filter(e=>e.tagName==='SPAN'&&e.classList.contains('ref'));if(refs.length<2)return;const d=document.createElement('details');d.className='notes';const sm=document.createElement('summary');sm.textContent='Why these cutoffs: sources and caveats';d.appendChild(sm);c.insertBefore(d,refs[0]);refs.forEach(r=>d.appendChild(r))})}
@@ -534,7 +545,7 @@ function home(){
  const rc=recents.filter(id=>ITEMS.some(i=>i.id===id));
  if(rc.length)h+=`<div class="eyebrow">Recent</div><div class="chips">${rc.map(id=>{const it=ITEMS.find(i=>i.id===id);return `<button class="chip" data-open="${id}">${esc(QNAME[id]||it.title)}</button>`}).join('')}</div>`;
  const fv=favs.filter(id=>ITEMS.some(i=>i.id===id));if(fv.length)h+=`<div class="eyebrow">Favorites</div><div class="chips">${fv.map(id=>{const it=ITEMS.find(i=>i.id===id);return `<button class="chip" data-open="${id}">${esc(QNAME[id]||it.title)}</button>`}).join('')}</div>`;
- h+=`<div class="eyebrow">Calculators</div><div class="cgrid">${CGROUPS.map(([g,ids])=>`<div class="cg"><span class="cgn">${g}</span><div class="chips">${ids.map(id=>`<button class="chip" data-open="${id}">${QNAME[id]}</button>`).join('')}</div></div>`).join('')}</div>`;
+ h+=`<div class="eyebrow">Calculators</div><div class="cgrid">${QGROUPS.map(([g,ids])=>`<div class="qg" role="group" aria-label="${g}"><span class="qgn">${g}</span><div class="qtiles">${ids.map(id=>`<button class="qt" data-open="${id}" aria-label="${esc(QNAME[id])}"><b>${QT[id][0]}</b><small>${QT[id][1]}</small></button>`).join('')}</div></div>`).join('')}</div>`;
  h+=`<div class="eyebrow">All pages by structure <span class="hint">calculators, reference tables and evidence</span></div>`;
  for(const [k,name] of SECTIONS){const its=ITEMS.filter(i=>i.sec===k&&!i.hide);const op=openSecs.includes(k);const nc=its.filter(i=>i.kind!=='table'&&i.kind!=='evidence').length;
   h+=`<div class="group ${op?'open':''}"><button data-sec="${k}" aria-expanded="${op}"><span class="sicon">${SICON[k]}</span><span class="gt"><b>${name}</b><small>${nc} calculator${nc===1?'':'s'} ${its.length-nc?` · ${its.length-nc} reference page${its.length-nc===1?'':'s'}`:''}</small></span>${CHEV}</button><div class="items">${its.map(itemRow).join('')}</div></div>`}

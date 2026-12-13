@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12-eval16 (build cmr-ref-74ea9330b5)
+- Home "Calculators" section redesigned as a compact tile card (owner request): three labelled rows (Chambers, Valves, Tissue and aorta) of short tiles (LV, RV, LA, RA; AV, MV, TV, PV; T1, T2*, Ao) with full names as accessible labels; tiles then made smaller (44 px minimum tap height kept). Rest of Home unchanged. Checks: suite2 284/0, sweep 119/0 (incl. 150% zoom), scan_flow 7/7, http_console clean, sw_offline and sw_update (eval15 → eval16) pass, axe 20 states no violations (Chromium).
+
 ## 2026.12-eval15 (build cmr-ref-c89a211362)
 - Interface change from eval14 reverted at the owner's request (Home calculator list, valve tab rows and footer back to eval13 layout); the concise disclaimer is kept. App is identical to commit 5e6da9a apart from the version string. Checks: suite2 284/0, sweep 119/0, scan_flow 7/7, http_console clean, sw_offline and sw_update (eval14 → eval15) pass, axe 20 states no violations (Chromium).
 
