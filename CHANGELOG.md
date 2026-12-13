@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12-eval14 (build cmr-ref-40997d10bd)
+## 2026.12-eval14 (build cmr-ref-40997d10bd; deployed 13 Dec 2026 16:40 UTC at ff550d0; rollback point 812753e = eval13)
 - Less redundant navigation (owner request): valve pages have one tab row (Regurgitation | Stenosis | Evidence) instead of Calculate|Evidence plus a lesion row; Home lists each calculator once and puts the remaining pages under "Reference tables" (the duplicate "All pages by structure" list is removed; Search still finds every page); the two footer disclaimer lines are merged into one.
 - About/disclaimer shortened to four short paragraphs (owner request); attribution and licence text unchanged. Version label now "evaluation release"; the disclaimer still says it is not fully validated. Checks: suite2 284/0, sweep 119/0, http_console clean, sw_offline and sw_update pass, axe 20 states no violations (Chromium).
 
