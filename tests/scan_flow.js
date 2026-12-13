@@ -24,4 +24,7 @@ await scanTo();const j=await p.evaluate(()=>[...document.querySelectorAll('.srow
 await go('lv-vol');const v3=await val('#a-lv-vol'),m3=await val('#c-lv-vol');rec('SCAN-apply-unticked',v3==='155'&&m3==='140','after Apply with LV EDV unticked: EDV '+v3+', mass '+m3);
 await go('ar-calc');await p.selectOption('#av-m','indirect');await p.waitForTimeout(200);const pf=await val('#av-pf');rec('SCAN-AR-pf',pf==='75','AR pulmonary forward flow after Apply: '+pf+' (RV SV 80 must not go here)');
 await go('tr-calc');const tr=[await val('#av-rvsv'),await val('#av-pf')];rec('SCAN-TR',tr[0]==='80'&&tr[1]==='75','TR RVSV/PF: '+tr.join('/'));
+await scanTo();await go('lv-vol');await p.click('[data-newpt]');await p.waitForTimeout(150);await p.click('[data-newpt]');await p.waitForTimeout(300);
+await p.click('#nav-report');await p.waitForTimeout(400);const pend=await p.evaluate(()=>[!!document.querySelector('[data-scan=apply]'),document.querySelectorAll('.srow').length]);
+await go('lv-vol');const v4=await val('#a-lv-vol'),m4=await val('#c-lv-vol');rec('SCAN-newpatient-discards',!pend[0]&&pend[1]===0&&v4===''&&m4==='','after New patient with a review pending: Apply present '+pend[0]+', rows '+pend[1]+', LV EDV "'+v4+'", mass "'+m4+'"');
 console.log(out.join('\n'));await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
