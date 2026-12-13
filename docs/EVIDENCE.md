@@ -1,5 +1,11 @@
 # Evidence matrix: implemented interpretations
 
+> **Current build: 2026.11-eval11 (12 Dec 2026).** This matrix was compiled for rc4 and is kept as the evidence record. Changes since then that it does not show row by row:
+> - **Withheld in the app:** the HF LVEF category (rows 1 and "HF LVEF category": press-release basis only), the TR 4D-flow/direct option (eval11; TR is indirect method only), generic ECV tiers, supranormal LVEF, repaired-TOF thresholds, and T1/ECV without a sequence-matched SCMR set or centre range.
+> - **Replaced:** liver iron severity now uses Henninger 2020 Table 4 (eval8). 3 T liver values are labelled as estimates from the preliminary Storey 2007 conversion (eval11).
+> - **Extended (owner decision, eval10):** outcome-linked LV/RV/RA grades are shown in every context, labelled "derived in <population>"; copied text carries that label and a population statement (eval11).
+> - Rows marked abstract-only or secondary-source were not re-verified for eval11.
+
 Checked November 2026 on branch `remediation/audit-2026-11` (app version `2026.11-rc4`; reviewed 26 Nov 2026, rc4 owner-decision rows updated 27 Nov 2026). Code locations refer to
 `src/index.html`. Status key:
 

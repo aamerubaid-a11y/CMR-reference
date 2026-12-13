@@ -1,3 +1,21 @@
+# Validation report: 2026.11-eval11 (branch release/2026.11-eval11)
+
+- **Application commit:** `f224100`. `index.html` sha256 `259c266c9e425c81…`, `sw.js` `32134d33c0fd77c7…` (`cmr-ref-3e60dfb7e7`), `THIRD_PARTY_NOTICES.txt` `a3185a81315483e0…`, `src/index.html` `29d125b3631eec81…`. Version `2026.11-eval11 (evaluation release; validation incomplete)`.
+- **Change from eval10:** reviewer fixes (see release notes).
+- **Run 12 Dec 2026, Chromium only.** Automated browser execution; no real devices or screen readers.
+
+| Check | Result |
+|---|---|
+| suite2 | 256 run, 0 failures (5 added: TR indirect only, TR 41.7% by hand, TR risk headings, 3 T iron estimate in copy, population statement in copy) |
+| sweep_e2e | 119 checks, 0 failures |
+| http_console | no console errors, failed or cross-origin requests |
+| sw_offline / sw_update (eval10 → eval11) | pass / pass |
+| owner cases; aorta sweep | recorded; 580/0 |
+| axe-core (20 page states) | no violations (not a compliance claim) |
+| original audit suite | 26 pass / 51 fail, identical to eval10 |
+
+---
+
 # Validation report: 2026.11-eval10 (branch release/2026.11-eval10)
 
 - **Application commit:** `6758d45`. `index.html` sha256 `e52399565818d0de…`, `sw.js` `204669036f524486…` (`cmr-ref-3bba97dfde`), `THIRD_PARTY_NOTICES.txt` `51de1fbd7db0ffa5…`, `src/index.html` `807d3350ca50500b…`. Version `2026.11-eval10 (evaluation release; validation incomplete)`.

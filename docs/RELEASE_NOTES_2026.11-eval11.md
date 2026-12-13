@@ -1,4 +1,4 @@
-# CMR Reference 2026.11-eval10: release notes
+# CMR Reference 2026.11-eval11: release notes
 
 **Intended use:** an educational reference for physicians and cardiovascular imaging professionals who interpret CMR. It calculates values from measurements the user enters, compares them with published adult reference ranges, and shows published outcome thresholds with their source and study population. It does not interpret images, does not make a diagnosis or treatment recommendation, and is not intended for patients.
 
@@ -6,9 +6,9 @@
 It is not clinically validated, certified or approved for independent clinical reliance, and it is not a medical
 device. Every result names its source; check it before using it in a report.
 
-**Identifiers:** branch `release/2026.11-eval10`, application commit `6758d45`, service-worker cache
-`cmr-ref-3bba97dfde`, version shown in About and copied text `2026.11-eval10 (evaluation release; validation incomplete)`.
-Live on GitHub Pages now: 2026.11-eval10 (`main` at 087138b, cache `cmr-ref-3bba97dfde`, deployed 30 Nov 2026 18:33 UTC). Rollback point: 9a9f54b (eval8, cache `cmr-ref-53604bcd2e`).
+**Identifiers:** branch `release/2026.11-eval11`, application commit `f224100`, service-worker cache
+`cmr-ref-3e60dfb7e7`, version shown in About and copied text `2026.11-eval11 (evaluation release; validation incomplete)`.
+Live on GitHub Pages now: 2026.11-eval10 (`main` at 50bc49f, cache `cmr-ref-3bba97dfde`, deployed 30 Nov 2026). eval11 is not deployed. Rollback point: 50bc49f (eval10).
 
 ## What it does
 - Chamber calculators (LV, RV, LA, RA): volumes, EF, mass and indexed values against SCMR 2025 reference ranges by
@@ -17,6 +17,14 @@ Live on GitHub Pages now: 2026.11-eval10 (`main` at 087138b, cache `cmr-ref-3bba
   tricuspid stenosis), each label naming its source study and population.
 - Tissue: native T1, T2 and ECV (with SCMR sequence-matched sets or your center's ranges); cardiac and liver iron from T2*.
 - Aortic size z-scores; reference tables; evidence pages; report builder; optional on-device report scan (HTTPS only).
+
+## Changes in eval11 (external reviewer comments, 12 Dec 2026)
+- TR calculator: the "4D flow / direct" option is removed. It had no direct-flow calculation (the TR fraction was still RV stroke volume − pulmonary forward flow). TR is now indirect only, stated on the page.
+- Copied results keep every result note (method and applicability caveats), not just "Check inputs" notes. When a copied grade is marked "derived in <population>", the copy adds: Grades marked "derived in" were studied only in that population.
+- TR risk table: headings changed from Mild / Moderate / Severe to Lower / Intermediate / Higher risk, titled "Risk strata from outcome studies (not severity grades)".
+- Liver iron at 3 T: the grade itself now says "estimate (preliminary 3 T conversion)", so it survives copying.
+- EVIDENCE.md: header note listing what changed since rc4 (withheld, replaced and extended interpretations).
+- Not changed (owner decision): outcome-linked grades remain shown outside their derivation populations, with the "derived in" label.
 
 ## Changes in eval10
 - Every outcome-linked chamber grade now shows in every context of its calculator, at the owner's request. A grade shown outside the population it was derived in carries "· derived in <population>" on the label and an out-of-population note in its source. Own-population grades are listed first.
@@ -59,4 +67,4 @@ No formula, threshold, reference value or clinical wording changed in eval2 or e
 - Center ranges, favorites and display preferences are stored only in the browser on that device.
 
 ## Package
-`CMR-Reference-2026.11-eval10.zip` SHA-256 `e4ede37a9c5603d5279a90b86bc095acf67ee2e7de5bfa7292e151cf2350e62f`; application files byte-identical to commit `6758d45`. The copy of these notes inside the ZIP predates this line.
+`CMR-Reference-2026.11-eval11.zip` SHA-256 `4a940c5937cd5201e7a38b4790e32f844012491cc6ba866a1aaea05fa8fe174a`; application files byte-identical to commit `f224100`. The copy of these notes inside the ZIP predates this line.
