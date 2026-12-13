@@ -1,4 +1,4 @@
-# Public release review: 2026.12-eval12 (28 Nov 2026)
+# Public release review: 2026.12-eval13 (28 Nov 2026)
 
 **Decision:** ready for public professional evaluation as an educational reference, provided the owner accepts the
 open regulatory question below. Not validated for independent clinical decision-making.
@@ -16,6 +16,7 @@ open regulatory question below. Not validated for independent clinical decision-
 ## Clinical and evidence integrity (checked in this release)
 - Reference comparisons ("Within/Above/Below reference", SCMR 2025) and clinical markers ("Clinical marker" blocks, each with its source and population) are separate on screen and in copied text.
 - Prognostic thresholds name what they predict and their source (e.g. AR RF "≥32%: associated with death or HF events", Hashimoto 2022); none is labelled as a severity grade.
+- Third external review (13 Dec 2026): New patient/scan reset, import unit and conflict checks, impossible fractions/ECV withheld and honest copy feedback fixed in eval13.
 - Second external review (13 Dec 2026): import unit pairing, staged scan review, AR forward-flow mapping, zero regurgitation and atrial helper provenance/method binding fixed in eval12.
 - External review (12 Dec 2026): TR 4D option removed, copy caveats, TR risk headings and the 3 T iron label fixed in eval11. The reviewer's objection to cross-population grades was considered and not adopted (owner decision); labels and the copy statement remain.
 - All outcome-linked chamber grades (LV, RV, RA) are shown in every context, labelled "derived in <population>" where applied outside their derivation population (owner decision, 30 Nov 2026). This extrapolates disease-specific thresholds; users must read the label.
