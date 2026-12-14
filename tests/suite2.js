@@ -47,7 +47,7 @@ for(const [id,ctx,vals,lab,exp,prov] of [
  ['lv-vol','ar',{bsa:1,a:150,b:45},'LVESV/BSA',/^≥45 mL\/m²: higher risk in chronic ≥moderate AR with no or minimal symptoms$/,'Hashimoto own context'],
  ['rv-vol','gen',{a:100,b:70},'RVEF',/^High risk in severe TR \(<50%\) · derived in severe TR$/,'Hinojar <50'],
  ['rv-vol','gen',{a:100,b:70},'RVEF',/^High 1-year risk in PAH \(<37%\) · derived in PAH$/,'ASPIRE <37'],
- ['rv-vol','tof',{a:100,b:70},'RVEF',/withheld/,'TOF note kept'],
+ ['rv-vol','tof',{bsa:1,a:170,b:96},'RVESV/BSA',/^>95 mL\/m²: higher risk of poor RV outcome and events after PVR$/,'Bokma 2016 >95 (own context, no label)'],
  ['rv-vol','tof',{a:100,b:70},'RVEF',/derived in PAH$/,'ASPIRE in TOF context'],
  ['rv-vol','pah',{a:160,lv:100},'RV/LV EDV ratio',/^≥1.27: higher mortality in TR · derived in TR$/,'Zhang 2025 ≥1.27'],
  ['rv-vol','gen',{bsa:1,a:151},'RVEDV/BSA',/^High risk in severe TR \(>150\) · derived in severe TR$/,'Hinojar >150'],
@@ -67,7 +67,7 @@ for(const [mn,exp] of [[25,/25% or less/],[25.1,/Above 25%/]]){const rs=await ch
 for(const [ctx,rv,exp,neg] of [['gen',126.4,/Below 1.27/,null],['gen',126.5,/Above published normal/,null],['gen',127,/Above published normal/,null],['pah',229,null,/severe/],['pah',230,/severe RV dilation in PH/,null]]){const rs=await cham('rv-vol','m',ctx==='gen'?{}:{ctx},{a:rv,lv:100});const r=R(rs,'RV/LV EDV ratio');const ok=(exp?has(r.pills,exp):true)&&(neg?none(r.pills,neg):true);
  rec(2,`RVLV-${ctx}-${rv/100}`,'rv-vol',`${ctx} ratio ${rv/100}`,exp?String(exp):'no severe label','Altmayer 2018 (normal limit ≥1.27 from Han controls; PH severe ≥2.30)',r.val+' '+r.pills.join(' | '),ok&&none(r.pills,/SCMR/))}
 // RV contexts
-for(const [ctx,esv,exp,prov] of [['tr',50.1,/High risk in severe TR/,'Hinojar <50'],['tr',50,/Intermediate risk in severe TR/,'Hinojar 50–60'],['tr',40,/Intermediate/,'Hinojar 60 inclusive'],['tr',39.9,/Lower risk/,'Hinojar >60'],['pah',63.1,/High 1-year risk/,'ASPIRE <37'],['pah',63,/Intermediate risk in PAH/,'ASPIRE 37'],['pah',46,/Intermediate/,'ASPIRE 54'],['pah',45.9,/Low risk in PAH/,'ASPIRE >54'],['tof',70,/withheld/,'TOF awaiting adjudication'],['gen',70,/derived in severe TR/,'general: borrowed TR grade (owner request)']]){
+for(const [ctx,esv,exp,prov] of [['tr',50.1,/High risk in severe TR/,'Hinojar <50'],['tr',50,/Intermediate risk in severe TR/,'Hinojar 50–60'],['tr',40,/Intermediate/,'Hinojar 60 inclusive'],['tr',39.9,/Lower risk/,'Hinojar >60'],['pah',63.1,/High 1-year risk/,'ASPIRE <37'],['pah',63,/Intermediate risk in PAH/,'ASPIRE 37'],['pah',46,/Intermediate/,'ASPIRE 54'],['pah',45.9,/Low risk in PAH/,'ASPIRE >54'],['tof',70,/derived in severe TR/,'TOF: no RVEF grade of its own; borrowed TR grade'],['gen',70,/derived in severe TR/,'general: borrowed TR grade (owner request)']]){
  const rs=await cham('rv-vol','m',ctx==='gen'?{}:{ctx},{a:100,b:esv});const r=R(rs,'RVEF');const ok=exp?has(r.pills,exp):none(r.pills,/risk|mild|moderate|severe/i);rec(2,`RVEF-${ctx}-${(100-esv).toFixed(1)}`,'rv-vol',`${ctx} RVEF ${(100-esv).toFixed(1)}`,exp?String(exp):'reference only',prov,r.pills.join(' | '),ok)}
 // RA
 for(const [ctx,m,vals,lab,exp,prov] of [['pah','simpson',{bsa:1,a:74},'Max RA volume/BSA',null,'Bredfelt >74'],['pah','simpson',{bsa:1,a:74.1},'Max RA volume/BSA',/pre-capillary PH/,'Bredfelt >74'],
@@ -90,7 +90,7 @@ const VB=[ // id, inputs, row label, expected, prov
  ['tr-calc',{lecv:31.9},'Liver ECV',/<32%/,'Margonato 2025 ≥32'],['tr-calc',{lecv:32},'Liver ECV',/≥32%/,''],
  ['tr-calc',{ra:61.4,rvedv:100},'RACI (RA end-diastolic vol ÷ RVEDV)',/<0.62/,'Zhang 2026'],['tr-calc',{ra:62,rvedv:100},'RACI (RA end-diastolic vol ÷ RVEDV)',/≥0.62/,''],
  ['pr-calc',{fwd:100,rev:19.9},'PR fraction',/Mild/,'Frontiers 2022 review <20'],['pr-calc',{fwd:100,rev:20},'PR fraction',/Moderate/,'20–40'],['pr-calc',{fwd:100,rev:40},'PR fraction',/Moderate/,'40 inclusive'],['pr-calc',{fwd:100,rev:40.1},'PR fraction',/Severe/,'>40'],
- ['pr-calc',{fwd:100,rev:30,bsa:1,rvedv:170},'RVEDV/BSA',/Not interpreted/,'TOF thresholds withheld'],
+ ['pr-calc',{fwd:100,rev:30,bsa:1,rvedv:170},'RVEDV/BSA',/≥160: above the limit for RV normalisation after PVR/,'Oosterhof 2007 ≥160'],
  ['as-calc',{ava:1.0},'Planimetric AVA',/Severe \(≤1.0/,'SCMR 2025 Table 57 ≤1.0'],['as-calc',{ava:1.01},'Planimetric AVA',/does not exclude/,'no grey-zone label'],
  ['as-calc',{ava:0.6,bsa:1},'AVA/BSA',/Severe/,'SCMR Table 57 ≤0.6'],['as-calc',{ava:0.61,bsa:1},'AVA/BSA',/>0.6|&gt;0.6/,''],
  ['as-calc',{vmax:3.94},'Peak velocity (PC)',/does not exclude/,'Table 57 ≥4'],['as-calc',{vmax:4},'Peak velocity (PC)',/Severe \(≥4/,'Table 57'],['as-calc',{vmax:5},'Peak velocity (PC)',/Very severe/,'Table 57 ≥5'],
@@ -239,4 +239,5 @@ for(const [k,v,mg,um,band,pre] of [['l15',8,'3.4','60','Insignificant iron overl
 fs.writeFileSync(`results-v2-${BROWSER}.json`,JSON.stringify(T,null,1));
 await require('./eval12')(H,rec,R,has,av);
 await require('./eval13')(H,rec,R,has,av);
+await require('./eval17')(H,rec,R,has,av);
 const f=T.filter(t=>!t.pass);console.log(BROWSER,'total',T.length,'fail',f.length);for(const t of f)console.log('FAIL',t.id,'|',t.actual.slice(0,160));console.log('pageerrors',H.errs);await H.b.close()})()
