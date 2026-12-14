@@ -360,7 +360,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval16 (evaluation release)';
+const APP_VERSION='2026.12-eval17 (evaluation release)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -942,7 +942,8 @@ function markers(it,k,x,s,r){const ctx=s.ctx||'gen',sex=s.sex,out=[],CUT={lv:{ef
   if(k==='ef'){G('tr','severe TR',x<50?'hi':x<=60?'lo':'ok',x<50?'High risk in severe TR (<50%)':x<=60?'Intermediate risk in severe TR (50–60%)':'Lower risk in severe TR (>60%)','Hinojar 2025 (n=314 severe TR)');
    G('pah','PAH',x<37?'hi':x<=54?'lo':'ok',x<37?'High 1-year risk in PAH (<37%)':x<=54?'Intermediate risk in PAH (37–54%)':'Low risk in PAH (>54%)','ASPIRE, Lewis 2020 (PAH)')}
   if(k==='edvi')G('tr','severe TR',x>150?'hi':x>=100?'lo':'ok',x>150?'High risk in severe TR (>150)':x>=100?'Intermediate risk in severe TR (100–150)':'Lower risk in severe TR (<100)','Hinojar 2025');
-  if(ctx==='tof'&&(k==='edvi'||k==='esvi'||k==='ef'))M('na','Repaired-TOF thresholds withheld','Sources differ by purpose (surveillance vs PVR timing); awaiting clinician adjudication. Grades shown here come from other populations')}
+  if(k==='edvi'&&(x>=160||ctx==='tof'))G('tof','repaired TOF',x>=160?'hi':'ok',x>=160?'≥160 mL/m²: above the limit for RV normalisation after PVR':'&lt;160 mL/m²: RV normalisation after PVR still expected','Oosterhof 2007 Circulation (71 adults with repaired TOF; RV size normalised after pulmonary valve replacement when RVEDVi was &lt;160 or RVESVi &lt;82 mL/m² before surgery; surrogate endpoint)');
+  if(k==='esvi'&&(x>=80||ctx==='tof'))G('tof','repaired TOF',x>95?'hi':x>=80?'lo':'ok',x>95?'&gt;95 mL/m²: higher risk of poor RV outcome and events after PVR':x>=80?'80–95 mL/m²: above the favourable threshold (&lt;80) for PVR timing':'&lt;80 mL/m²: favourable RV outcome after PVR','Bokma 2016 Eur Heart J (65 with pre- and post-PVR CMR; RVESVi &lt;80: favourable mid-to-late RV outcome; &gt;95: suboptimal outcome and more death, VT or HF, HR 2.89). Bokma 2023: PVR linked to fewer deaths or VT when RVESVi &gt;80. Oosterhof 2007: &lt;82 for normalisation')}
  if(it.id==='la-vol'){
   const xi=Q(x,0);if(k==='maxi'&&s.method==='biplane'&&xi>=KHAN[0])M(xi>KHAN[2]?'hi':xi>KHAN[1]?'hi':'lo',xi>KHAN[2]?'Khan: severe enlargement (>73)':xi>KHAN[1]?'Khan: moderate enlargement (63–73)':'Khan: mild enlargement (52–62)','Khan 2019 (10,890 CMR referrals; biplane, appendage excluded; own normal limit 52). Mild not independently prognostic; moderate set as midpoint by the authors. Whole-number bands: graded on '+xi+' mL/m²');
   if(k==='laci')M(x>25?'lo':'ok',x>25?'Above 25% (MESA risk threshold)':'25% or less','Pezel, MESA (adults without CVD; AF/HF/CV events). LACI = LA volume at LV end-diastole ÷ LVEDV')}
@@ -977,7 +978,7 @@ function rvGradeTable(it,s){const ctx=s.ctx||'gen';const row=(l,a,b)=>`<tr><th>$
  h+=row('RV/LV EDV ratio','≥1.27 above published normal limit','Han et al. controls (n=152) as reported by Altmayer 2018; not SCMR');
  h+=row('RV/LV EDV ratio'+(ctx!=='pah'?' · derived in PH':''),'≥2.30 severe','Altmayer 2018 (PH, n=62)')+row('RVEF'+(ctx!=='pah'?' · derived in PAH':''),'&gt;54 low · 37–54 intermediate · &lt;37 high risk','ASPIRE, Lewis 2020 (PAH)');
  h+=row('RVEF'+(ctx!=='tr'?' · derived in severe TR':''),'&gt;60 lower · 50–60 intermediate · &lt;50 high risk','Hinojar 2025 (severe TR)')+row('RVEDV/BSA'+(ctx!=='tr'?' · derived in severe TR':''),'&lt;100 · 100–150 · &gt;150','Hinojar 2025')+row('RV/LV EDV ratio'+(ctx!=='tr'?' · derived in TR':''),'≥1.27 higher mortality','Zhang 2025 (TR)');
- if(ctx==='tof')h+=row('RVEDVi, RVESVi, RVEF','Withheld','Repaired-TOF thresholds serve different purposes (PVR timing, risk) and differ between sources. Awaiting clinician adjudication');
+ h+=row('RVEDVi'+(ctx!=='tof'?' · derived in repaired TOF':''),'&lt;160 normalisation expected after PVR · ≥160 above the limit','Oosterhof 2007 (RV normalisation after PVR; surrogate endpoint)')+row('RVESVi'+(ctx!=='tof'?' · derived in repaired TOF':''),'&lt;80 favourable · 80–95 · &gt;95 higher risk','Bokma 2016 (mid-to-late RV outcome and death, VT or HF after PVR); Bokma 2023 (&gt;80: PVR linked to fewer deaths or VT); Oosterhof 2007 (&lt;82)');
  h+=`</tbody></table></div>
  <span class="ref"><b>Note:</b> outcome-linked grades are shown in every context at the owner's request; a grade marked "derived in …" is applied outside the population it was built in.</span>
  <span class="ref"><b>Not shown:</b> general-population RVEF severity tiers (45/40/30%). Those partitions come from 3D echocardiography (Muraru 2020); CMR studies support single cut-offs in specific diseases only.</span>
@@ -985,6 +986,16 @@ function rvGradeTable(it,s){const ctx=s.ctx||'gen';const row=(l,a,b)=>`<tr><th>$
  return h}
 
 const RV_EV=[
+ {t:'Preoperative thresholds for pulmonary valve replacement in repaired TOF',a:'Oosterhof T, et al. Circulation 2007',doi:'10.1161/CIRCULATIONAHA.106.659664',tag:'Prospective multicentre · repaired TOF',
+  n:'71 adults with repaired tetralogy of Fallot undergoing PVR, CMR before and after',
+  find:'RV volumes fell by a mean of 28%. Normalisation was achieved when preoperative RVEDVi was &lt;160 or RVESVi &lt;82 mL/m² (ROC-derived).',
+  lim:'Surrogate endpoint (RV size), not clinical events; no threshold above which RV volumes failed to decrease.',
+  crit:'Widely adopted for PVR timing; later work moved the RVESVi focus to about 80 mL/m².'},
+ {t:'Preoperative thresholds for mid-to-late outcomes after PVR in repaired TOF',a:'Bokma JP, et al. Eur Heart J 2016',doi:'10.1093/eurheartj/ehv550',tag:'Multicentre · repaired TOF',
+  n:'157 patients after PVR; 65 with CMR before and &gt;3 years after; 106 for clinical events',
+  find:'RVESVi &lt;80 mL/m²: favourable mid-to-late RV outcome (OR 0.04 for a worse class). RVESVi &gt;95: suboptimal RV outcome (OR 25.5) and more death, sustained VT or HF (HR 2.89).',
+  lim:'Retrospective; homografts in 98%; modest event numbers.',
+  crit:'Bokma 2023 (INDICATOR) later linked PVR with fewer deaths or VT only when RVESVi &gt;80.'},
  {t:'Using all-cause mortality to define severe RV dilation with RV/LV volume ratio',a:'Altmayer SPL, …, Han Y. Sci Rep 2018;8:7200',doi:'10.1038/s41598-018-25259-1',tag:'Retrospective · two centres · used for RV/LV grades',
   n:'62 pulmonary hypertension patients (mostly PAH, mostly women), 1.5T bSSFP; 8 deaths',
   find:'RV/LV EDV ratio ≥2.32 predicted death (sensitivity 88%, specificity 87%); severe ≥2.30 carried HR 24 vs non-severe. Proposed mild 1.27–1.69, moderate 1.70–2.29. Optimal RVEDVi cutoff 184 mL/m², RVEF 27%.',
@@ -1064,7 +1075,7 @@ const EV_PAGES={
   <li><b>Echo cutoffs:</b> RF ≥50% under-calls CMR severity; echo RVol runs 8–17 mL higher.</li>
   <li><b>MVP:</b> papillary/inferolateral LGE predicts arrhythmic events; annular disjunction alone does not.</li>
   <li><b>Critiques:</b> no letter disputes the cutoffs directly; editorials stress method dependence and reading RF with scar.</li>`},
- 'av-ev':{list:()=>AV_EV,bottom:`<li><b>AR (used in the calculator):</b> severe RF ≥32% (Hashimoto 2022; Myerson 2012 &gt;33%), LVESVi ≥45 mL/m² (Hashimoto), LVEDV &gt;246 mL (Myerson); RVol &gt;40 mL direct (Polte 2017). Mild &lt;15% from Steeds & Myerson. Moderate is not outcome-derived.</li>
+ 'av-ev':{list:()=>AV_EV,bottom:`<li><b>AR (used in the calculator):</b> severe RF ≥32% (Hashimoto 2022; Myerson 2012 &gt;33%; Bali 2026 meta-analysis &gt;33%, HR 4.12), LVESVi ≥45 mL/m² (Hashimoto), LVEDV &gt;246 mL (Myerson); RVol &gt;40 mL direct (Polte 2017; Harris 2017 &gt;50 mL). Mild &lt;15% from Steeds & Myerson. Moderate is not outcome-derived.</li>
   <li><b>AR alternatives not used:</b> Malahfji 2023 (RF 43%, RVol 47 mL, LVESVi 43, LVEDVi 109) and the echo-borrowed RF ≥50%.</li>
   <li><b>Circularity:</b> most AR studies count surgery as an outcome; Hashimoto and Kammerlander are the cleanest.</li>
   <li><b>AS:</b> no CMR-specific severe cutoff. Planimetry reads larger and phase contrast reads lower than echo, so echo thresholds under-call severity on CMR.</li>
@@ -1072,7 +1083,7 @@ const EV_PAGES={
   <li><b>Critiques:</b> no letters target specific cutoffs. Criticism centres on surgical endpoints, flow-measurement error, indexing in women and borrowed echo numbers.</li>`},
  'rv-ev':{list:()=>RV_EV,bottom:`<li><b>RVEF:</b> the best-supported RV metric. General-population RVEF severity tiers are not shown: the 45/40/30% partitions come from 3D echocardiography. Disease-specific cutoffs are shown in context: TR &lt;50% high risk (Hinojar 2025), PAH &lt;37% high risk (ASPIRE).</li>
   <li><b>RV/LV ratio:</b> only severe (≥2.30) is outcome-derived, from 8 deaths in 62 PH patients; mild and moderate are not outcome-distinct. Not usable with biventricular dilation or a small LV.</li>
-  <li><b>RVEDVi/RVESVi:</b> reference flags only in general; TR (100/150 mL/m²) and repaired TOF (RVESVi &gt;80) have disease-specific thresholds. ARVC volume criteria are diagnostic, not prognostic.</li>
+  <li><b>RVEDVi/RVESVi:</b> reference flags only in general; TR (100/150 mL/m²) and repaired TOF (RVEDVi 160, Oosterhof 2007; RVESVi 80 and 95, Bokma 2016 and 2023) have disease-specific thresholds. ARVC volume criteria are diagnostic, not prognostic.</li>
   <li><b>MESA:</b> RVESVi and RVEF beyond 2 SD did not predict events in asymptomatic adults, so RV grading matters most in known disease.</li>
   <li><b>Critiques:</b> none target Altmayer directly. Badano and Al'Aref debated graded vs single RVEF cutoffs; letters criticise the ARVC volume cutoffs; Pastor 2020 challenges TOF PVR thresholds.</li>`}
 };
@@ -1217,9 +1228,9 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
    add('PR fraction','%',D(rf,1),g,'Grading bands from the 2022 CMR native-regurgitation review (Frontiers CV Med): mild &lt;20, moderate 20–40, severe &gt;40. Convention from repaired-TOF studies; not outcome-derived')}
   if(rv!=null)add('PR volume','mL',D(rv,1),AVP('na','Not graded'),'No CMR PR volume cutoff has been defined (same review)');
   const bsa=n('bsa'),edv=n('rvedv'),esv=n('rvesv'),led=n('lvedv');
-  const NA=AVP('na','Not interpreted: repaired-TOF thresholds awaiting adjudication');
-  if(bsa>0&&edv>0)add('RVEDV/BSA','mL/m²',D((edv/bsa),1),NA,'Geva (≥160) and Bokma 2023 (RVESVi &gt;80) frameworks differ by purpose; see the evidence notes');
-  if(bsa>0&&esv>0)add('RVESV/BSA','mL/m²',D((esv/bsa),1),NA,'');
+  const NA=AVP('na','Not graded here');
+  if(bsa>0&&edv>0){const x=Q(edv/bsa,1);add('RVEDV/BSA','mL/m²',D(x,1),x>=160?AVP('hi','≥160: above the limit for RV normalisation after PVR (repaired TOF)'):AVP('ok','&lt;160: RV normalisation after PVR still expected (repaired TOF)'),'Oosterhof 2007 Circulation (71 adults with repaired TOF; RV size normalised after pulmonary valve replacement when RVEDVi was &lt;160 or RVESVi &lt;82 mL/m² before surgery; surrogate endpoint)')}
+  if(bsa>0&&esv>0){const x=Q(esv/bsa,1);add('RVESV/BSA','mL/m²',D(x,1),x>95?AVP('hi','&gt;95: higher risk of poor RV outcome and events after PVR (repaired TOF)'):x>=80?AVP('lo','80–95: above the favourable threshold for PVR timing (repaired TOF)'):AVP('ok','&lt;80: favourable RV outcome after PVR (repaired TOF)'),'Bokma 2016 Eur Heart J (65 with pre- and post-PVR CMR; RVESVi &lt;80: favourable mid-to-late RV outcome; &gt;95: suboptimal outcome and more death, VT or HF, HR 2.89). Bokma 2023: PVR linked to fewer deaths or VT when RVESVi &gt;80. Oosterhof 2007: &lt;82 for normalisation')}
   if(edv>0&&esv>0&&edv>esv)add('RVEF','%',D(((edv-esv)/edv*100),1),NA,'');
   if(bsa>0&&led>0)add('LVEDV/BSA','mL/m²',D((led/bsa),1),NA,'');
   if(!dir){const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a<l)rows.unshift('<div class="rnote alert" role="alert" data-bad="rvsv,lvsv"><span class="ref"><b>Check inputs:</b> RV stroke volume is smaller than LV stroke volume, so no pulmonary regurgitation is calculated by the indirect method.</span></div>')}
@@ -1265,8 +1276,8 @@ function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const b
    if(l>0&&r>0&&l<r)rows.unshift('<div class="rnote alert" role="alert" data-bad="lvsv,pf"><span class="ref"><b>Check inputs:</b> pulmonary forward flow is larger than LV stroke volume, so no aortic regurgitation is calculated by the indirect method.</span></div>')}
   if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
   if(rf!=null){const g=rf>=32?AVP('hi','≥32%: associated with death or HF events'):rf>=15?AVP('lo','Intermediate (15 to &lt;32%)'):AVP('ok','Mild (&lt;15%)');
-   add('Regurgitant fraction','%',D(rf,1),g,rf>=32?'Hashimoto 2022 (≥32%, chronic ≥moderate AR with no or minimal symptoms; death, HF hospitalisation or NYHA progression). Myerson 2012: &gt;33% progression to surgery':rf>=15?'Between the published CMR mild limit (Steeds & Myerson 2020) and severe limit (Hashimoto 2022); not a separately derived grade':'Steeds & Myerson 2020, Heart (CMR row of Table 3: AR RF &lt;15%)')}
-  if(rv!=null){const lim=st.m==='direct'?40:62;add('Regurgitant volume','mL',D(rv,1),rv>lim?AVP('hi',`Severe range (&gt;${lim} mL)`):AVP('ok',`≤${lim} mL`),`Polte 2017 (${st.m==='direct'?'direct':'indirect'} method; surgical cohort, n=38). Supports RF only`)}
+   add('Regurgitant fraction','%',D(rf,1),g,rf>=32?'Hashimoto 2022 (≥32%, chronic ≥moderate AR with no or minimal symptoms; death, HF hospitalisation or NYHA progression). Myerson 2012: &gt;33% progression to surgery. Bali 2026 meta-analysis (8 studies, n=1,996): RF &gt;33% pooled HR 4.12 for adverse outcomes':rf>=15?'Between the published CMR mild limit (Steeds & Myerson 2020) and severe limit (Hashimoto 2022); not a separately derived grade':'Steeds & Myerson 2020, Heart (CMR row of Table 3: AR RF &lt;15%)')}
+  if(rv!=null){const lim=st.m==='direct'?40:62;add('Regurgitant volume','mL',D(rv,1),rv>lim?AVP('hi',`Severe range (&gt;${lim} mL)`):AVP('ok',`≤${lim} mL`),`Polte 2017 (${st.m==='direct'?'direct':'indirect'} method; surgical cohort, n=38). Harris 2017: &gt;50 mL predicted valve surgery (29 AR patients, 5 events). Supports RF only`)}
   if(bsa>0){const e=n('edv'),es=n('esv');
    if(es>0){const x=Q(es/bsa,1);add('LVESV/BSA','mL/m²',D(x,1),x>=45?AVP('hi','≥45: higher risk in chronic ≥moderate AR, no or minimal symptoms'):AVP('ok','Below 45'),'Hashimoto 2022 ≥45 (death, HF hospitalisation or NYHA progression; censored at surgery)')}}
   {const e=Q(n('edv'),1);if(e>0)add('LVEDV','mL',D(e,1),e>246?AVP('hi','Above 246 mL'):AVP('ok','≤246 mL'),'Myerson 2012 (unindexed, AUC 0.88). Kang tiers not used in AR')}
@@ -1316,7 +1327,9 @@ function avView(it){const st=avState[it.id];
   h+=`<div class="card"><h3>Grading (draft)</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Mild</th><th>Moderate</th><th>Severe</th><th>Based on</th></tr></thead><tbody>
    <tr><th>PR fraction %</th><td>&lt;20</td><td>20–40</td><td>&gt;40</td><td><span class="ref">2022 CMR review (Frontiers CV Med). ≥20% is often used as "significant"</span></td></tr>
    <tr><th>PR volume mL</th><td colspan="3">No CMR cutoff defined</td><td><span class="ref">Same review</span></td></tr>
-   <tr><th>Repaired-TOF timing criteria</th><td colspan="3">Withheld: Geva (PR ≥25% and ≥2 of RVEDVi ≥160, RVESVi ≥70, LVEDVi ≤65, RVEF ≤45%) and Bokma 2023 (RVESVi &gt;80) serve different purposes</td><td><span class="ref">Awaiting clinician adjudication</span></td></tr></tbody></table></div>
+   <tr><th>RVEDVi mL/m² (repaired TOF)</th><td colspan="2">&lt;160</td><td>≥160</td><td><span class="ref">Oosterhof 2007: RV normalisation after PVR (surrogate endpoint)</span></td></tr>
+   <tr><th>RVESVi mL/m² (repaired TOF)</th><td>&lt;80 favourable</td><td>80–95</td><td>&gt;95 higher risk</td><td><span class="ref">Bokma 2016 (RV outcome; death, VT or HF after PVR); Bokma 2023 (&gt;80: PVR linked to fewer deaths or VT)</span></td></tr></tbody></table></div>
+  <span class="ref"><b>Repaired-TOF volumes</b> guide PVR timing in repaired tetralogy of Fallot; the endpoints are RV recovery after PVR and, for Bokma, clinical events. Geva's composite criteria (PR ≥25% with ≥2 of RVEDVi ≥160, RVESVi ≥70, LVEDVi ≤65, RVEF ≤45%) are listed for reference only and are not graded here. Thresholds as summarised in Mehmood 2026 (EHJ Valvular and Structural Heart Disease).</span>
   <span class="ref"><b>Not outcome-derived:</b> these PR bands come from repaired-TOF practice, not from a mortality or event cohort. Severe PR in pulmonary hypertension behaves differently (normal leaflets, pressure-loaded RV).</span>
   <span class="ref"><b>Transcatheter valves:</b> lower thresholds may apply since percutaneous options appeared, but studies are lacking.</span>
   <span class="ref">Source: Frontiers in Cardiovascular Medicine 2022, doi 10.3389/fcvm.2022.881141 (CMR in native valvular regurgitation). Cutoffs were read from that review rather than from each primary study.</span></div>`;
@@ -1359,13 +1372,13 @@ function avView(it){const st=avState[it.id];
  }else if(it.id==='ar-calc'){
   h+=`<div class="card">${sel('m','Flow method',[['direct','Direct: aortic phase contrast'],['indirect','Indirect: LV stroke volume − pulmonary forward flow']])}
   ${st.m==='direct'?f('fwd','Forward flow','mL','90')+f('rev','Reverse flow','mL','30'):f('lvsv','LV stroke volume (volumetric)','mL','120')+f('pf','Pulmonary forward flow','mL','80')}
-  <span class="ref">${st.m==='direct'?'Plane at the sinotubular junction, perpendicular to flow, with background correction. Exclude coronary diastolic flow.':'Valid only without significant MR or shunt. Indirect RF runs a few points higher than direct (Polte 2017).'}</span>
+  <span class="ref">${st.m==='direct'?'Plane at the sinotubular junction, perpendicular to flow, with background correction. Exclude coronary diastolic flow.':'Valid only without significant MR or shunt. Pulmonary forward flow equals net flow only without pulmonary regurgitation: with PR, use net pulmonary flow, or LV minus RV stroke volume. Net aortic minus net pulmonary flow does not quantify AR (Mehmood 2026). Indirect RF runs a few points higher than direct (Polte 2017).'}</span>
   <h3>LV</h3>${f('bsa','BSA','m²','1.90')}${f('edv','LVEDV','mL')}${f('esv','LVESV','mL')}${f('ef','LVEF','%')}
   ${sel('hdr','Holodiastolic reversal, descending aorta',yn)}${sel('lge','LGE (non-ischemic)',yn)}</div>`;
   h+=`<div class="card" id="results">${avResults(it.id)}</div>`;
   h+=`<div class="card"><h3>Grading (draft)</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Mild</th><th>Moderate</th><th>Severe</th><th>Based on</th></tr></thead><tbody>
-   <tr><th>RF %</th><td>&lt;15</td><td>15–31</td><td>≥32</td><td><span class="ref">Severe: Hashimoto 2022 (≥32%) and Myerson 2012 (&gt;33%). Mild: Steeds & Myerson 2020. Moderate: the gap between them, not outcome-derived</span></td></tr>
-   <tr><th>RVol mL</th><td colspan="2">≤40 direct · ≤62 indirect</td><td>&gt;40 direct · &gt;62 indirect</td><td><span class="ref">Polte 2017 (method-specific; surgical cohort). Supportive only</span></td></tr>
+   <tr><th>RF %</th><td>&lt;15</td><td>15–31</td><td>≥32</td><td><span class="ref">Severe: Hashimoto 2022 (≥32%) and Myerson 2012 (&gt;33%); Bali 2026 meta-analysis (RF &gt;33%, HR 4.12). Mild: Steeds & Myerson 2020. Moderate: the gap between them, not outcome-derived</span></td></tr>
+   <tr><th>RVol mL</th><td colspan="2">≤40 direct · ≤62 indirect</td><td>&gt;40 direct · &gt;62 indirect</td><td><span class="ref">Polte 2017 (method-specific; surgical cohort). Harris 2017: &gt;50 mL (n=29). Supportive only</span></td></tr>
    <tr><th>LVESVi mL/m²</th><td colspan="2">&lt;45</td><td>≥45</td><td><span class="ref">Hashimoto 2022</span></td></tr>
    <tr><th>LVEDV mL</th><td colspan="2">≤246</td><td>&gt;246</td><td><span class="ref">Myerson 2012 (unindexed)</span></td></tr></tbody></table></div>
   <span class="ref"><b>Why these studies:</b> Myerson 2012 (113 patients, RF &gt;33%: 85% vs 8% progressed, AUC 0.93) is the most-cited CMR threshold; its endpoint included surgical decisions. Hashimoto 2022 (178 patients, Allina) censored at valve replacement, so its RF ≥32% and LVESVi ≥45 mL/m² rest on death, HF hospitalisation or NYHA progression under medical therapy. Other CMR studies agree: severe RF cutoffs cluster at 30–37% (Polte, Faber, Vejpongsa, Postigo; meta-analysis mean 33.7%).</span>
@@ -1435,6 +1448,21 @@ const MR_EV=[
   n:'22 patients',find:'CMR planimetric area <1.65 cm² matched catheter ≤1.5 cm²; CMR reads 5–8% larger and underestimates gradients.',lim:'Very small; no outcomes.',crit:'—'}
 ];
 const AV_EV=[
+ {t:'CMR in the timing of aortic valve interventions in AR: systematic review and meta-analysis',a:'Bali T, et al. Eur Heart J Cardiovasc Imaging 2026',doi:'10.1093/ehjci/jeaf349',tag:'Meta-analysis · supports severe RF',
+  n:'8 observational studies, 1,996 patients (12 studies reviewed)',
+  find:'Study RF thresholds ranged 30–43% (mean 33.7%). RF &gt;33%: pooled HR 4.12 (95% CI 2.31–7.34) for clinical outcomes.',
+  lim:'Observational studies with mixed endpoints, including surgery (circular); wide range of study HRs (1.04 to 24.59).',
+  crit:'Same group as the 2026 valve-intervention review; pooled threshold is close to Myerson 2012.'},
+ {t:'CMR vs echo for predicting outcomes in chronic AR or MR',a:'Harris AW, et al. Am J Cardiol 2017',doi:'10.1016/j.amjcard.2016.12.017',tag:'Prospective · small · supportive',
+  n:'51 patients (29 AR, 22 primary MR), same-day CMR and echo, mean 4.4 years',
+  find:'AR: CMR RVol &gt;50 mL: 50% had valve surgery vs 0% at ≤50 mL. MR: CMR RVol did not separate outcomes.',
+  lim:'Only 5 AR events (all surgery, a clinical decision); not used for grading.',
+  crit:'Supports CMR over echo for AR; threshold not externally validated.'},
+ {t:'CMR in valvular structural interventions: a practical roadmap',a:'Mehmood Z, et al. Eur Heart J Valvular Struct Heart Dis 2026',doi:'10.1093/ehjvshd/xwag095',tag:'Narrative review · no new thresholds',
+  n:'Review of CMR across aortic, mitral, tricuspid and pulmonary interventions',
+  find:'Cites AR RF &gt;33% (Myerson; Bali), RVol &gt;50 mL (Harris); TR volume ≥45 mL / fraction ≥50% (Zhan), risk from 20% and ≥40% (Margonato); repaired-TOF RVEDVi &lt;160 / RVESVi &lt;82 (Oosterhof), RVESVi &lt;80 and &gt;95 (Bokma 2016). Notes that net aortic minus net pulmonary flow does not quantify AR and that no CMR threshold predicts benefit from mitral or tricuspid TEER.',
+  lim:'Narrative, not systematic; thresholds are quoted from primary studies.',
+  crit:'Several authors report industry relationships (declared in the paper).'},
  {t:'Aortic regurgitant fraction by CMR predicts progression to surgery',a:'Myerson SG, et al. Circulation 2012',doi:'10.1161/CIRCULATIONAHA.111.083600',tag:'Prospective · used for severe RF',
   n:'113 patients with moderate or severe AR on echo, mean 2.6 years',
   find:'RF >33%: 85% progressed to symptoms or surgical indication vs 8% at ≤33% (AUC 0.93). LVEDV >246 mL AUC 0.88.',

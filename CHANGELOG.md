@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12-eval17 (build cmr-ref-56cd39dc15)
+- Valve references from Mehmood et al., EHJ Valvular Struct Heart Dis 2026 (doi 10.1093/ehjvshd/xwag095), checked against PubMed (owner request):
+  - AR: Bali 2026 meta-analysis (RF >33%, pooled HR 4.12; doi 10.1093/ehjci/jeaf349) and Harris 2017 (RVol >50 mL, n=29 AR; doi 10.1016/j.amjcard.2016.12.017) added as supporting references; grading unchanged (RF ≥32%, Polte RVol).
+  - AR indirect method note: pulmonary forward flow equals net flow only without PR; net aortic minus net pulmonary flow does not quantify AR.
+  - Repaired TOF (previously withheld): RVEDVi ≥160 (Oosterhof 2007; doi 10.1161/CIRCULATIONAHA.106.659664) and RVESVi <80 / 80–95 / >95 (Bokma 2016; doi 10.1093/eurheartj/ehv550; with Bokma 2023) graded in the PR calculator and in RV volumes (TOF context; labelled "derived in repaired TOF" elsewhere). Geva composite listed for reference only.
+  - Evidence lists: Bali 2026, Harris 2017, Mehmood 2026 (aortic); Oosterhof 2007, Bokma 2016 (RV).
+- Checks: suite2 298/0 (14 added in tests/eval17.js; 3 TOF tests updated from "withheld"), sweep 119/0, scan_flow 7/7, http_console clean, sw_offline and sw_update (eval16 → eval17) pass, axe 20 states no violations, original suite 26/51 unchanged (Chromium).
+
 ## 2026.12-eval16 (build cmr-ref-74ea9330b5)
 - Home "Calculators" section redesigned as a compact tile card (owner request): three labelled rows (Chambers, Valves, Tissue and aorta) of short tiles (LV, RV, LA, RA; AV, MV, TV, PV; T1, T2*, Ao) with full names as accessible labels; tiles then made smaller (44 px minimum tap height kept). Rest of Home unchanged. Checks: suite2 284/0, sweep 119/0 (incl. 150% zoom), scan_flow 7/7, http_console clean, sw_offline and sw_update (eval15 → eval16) pass, axe 20 states no violations (Chromium).
 
