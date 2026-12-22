@@ -1,3 +1,12 @@
+# Validation addendum: 2026.12-eval18 (branch release/2026.12-eval18, not deployed)
+
+- `index.html` sha256 `97227c17172b6bcc…`, `sw.js` `3d32b811d6481422…`, `src/index.html` `302af803f49102a6…`.
+- Run 21–22 Dec 2026, Chromium only (automated; no real devices, Safari/iOS or screen readers). Results: see CHANGELOG eval18 entry.
+- New expected values in tests/eval18.js were typed from the PubMed abstracts (Villar-Calle 2026, Romano 2021, Salaun 2016) or computed by hand (Uretsky: 70 ÷ 0.60 = 116.7 → 117 mL), not generated with app code.
+- Clinical review (layer 3) remains outstanding; no clinician approval is recorded.
+
+---
+
 # Validation report: 2026.12-eval13 (branch release/2026.12-eval13)
 
 - **Application commit:** `adbe462`. `index.html` sha256 `b0dc51296915f455…`, `sw.js` `5bfe6f2371c4a507…` (`cmr-ref-3bdebbd131`), `THIRD_PARTY_NOTICES.txt` `21b43353f43cc7ae…`, `src/index.html` `d751cf2a35725f02…`. Version `2026.12-eval13 (evaluation release; validation incomplete)`.
