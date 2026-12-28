@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12-eval20 (build cmr-ref-71438be834; branch release/2026.12-eval20; NOT deployed)
+Owner request: make the valve pages concise.
+- Each CMR cutoff row now shows only the cutoffs and author-year citations; the source paragraphs under each row are removed. Supporting markers are one line each (threshold, population in brackets, citations). Each page ends with a numbered reference list with DOI links; tapping a citation scrolls to it. The "Measuring on CMR" card is dropped. Thresholds are unchanged.
+- Added DOIs found in PubMed for Kany 2025, Debl 2005, Malahfji 2020, Margonato 2026, Zhang 2025, Zhang 2026 (RACI), Bombace 2025, Villar-Calle 2025, Constant Dit Beaufils 2021, Geva 2018, Martinez 1992, Vermes 2022 and SCMR 2025.
+- Checks (Chromium): suite2 287/0 (9 new: every citation resolves to a reference with a DOI; no source paragraphs; tapping keeps the page address), sweep 80/0, scan_flow 5/5, OCR under CSP clean, http_console clean, sw_offline pass, sw_update eval19 → eval20 pass, axe no violations, fuzz clean.
+
 ## 2026.12-eval19 (build cmr-ref-f8b84f1313; deployed 28 Dec 2026 23:07 UTC at 186fe53; rollback point 0896e77 = eval18)
 Owner request (28 Dec 2026): replace the valve calculators with cutoff tables, CMR first, echo alongside, "No CMR grading" where none exists.
 - Each valve page (aortic, mitral, tricuspid, pulmonic) now opens on a Cutoffs tab with the same two-row layout (Cutoffs | Evidence, then Regurgitation | Stenosis). Every lesion page shows: CMR cutoffs (mild / moderate / severe, with the source under each row), outcome-linked CMR markers with the population they were derived in, echo cutoffs for comparison, and how to measure on CMR with echo source DOIs.
