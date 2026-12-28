@@ -223,16 +223,18 @@ details.notes .ref{display:block;padding:0 12px 10px}
 .tbl.cut td.nocmr{font-family:inherit;font-style:italic;color:var(--muted)}
 .cutcard.echo .tbl.cut td[data-sev]{font-weight:500}
 .cutcard.echo h3{color:var(--muted)}
-.mklist{list-style:none;margin:0;padding:0}
-.mklist li{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
-.mklist li:last-child{border-bottom:0}
-.mklist b{font-size:14px;font-weight:600}
-.mklist span{font-size:13.5px;font-variant-numeric:tabular-nums}
-.mklist small{font-size:12px;color:var(--muted);line-height:1.45}
+.cites{display:block;margin-top:3px;font-size:11.5px;font-weight:450;line-height:1.35;color:var(--muted)}
+.cites a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+.cites a:hover{color:var(--accent)}
+.tbl.mk{table-layout:fixed}
+.tbl.mk th{width:40%;font-size:13.5px;line-height:1.35}
+.tbl.mk td{font-size:13.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.tbl.mk tr:last-child>*{border-bottom:0}
 .cnote2{font-size:12.5px;color:var(--muted);line-height:1.5;margin:8px 0 0}
-.howl{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5}
-.howl li{margin:4px 0}
-.howl a{overflow-wrap:anywhere}
+.reflist{margin:4px 0 0;padding-left:22px;font-size:12.5px;line-height:1.5}
+.reflist li{margin:5px 0;scroll-margin-top:90px}
+.reflist li:target,.reflist li.flash{background:var(--accent-soft);border-radius:6px}
+.reflist a{overflow-wrap:anywhere}
 
 .tbl:not(.nums) td,.tbl:not(.nums) tbody th{overflow-wrap:anywhere}
 .tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
@@ -399,7 +401,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval19 (evaluation release)';
+const APP_VERSION='2026.12-eval20 (evaluation release)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -1388,133 +1390,162 @@ const AV_EV=[
  {t:'CMR stroke volume and mortality after AVR',a:'Thornton GD, et al. JAMA Cardiol 2022',doi:'10.1001/jamacardio.2022.0340',tag:'Multicentre · AS700',
   n:'674 patients',find:'Lower CMR SVi predicted death; risk rose more steeply below about 45 mL/m².',lim:'Post-AVR population; not proposed as a diagnostic cutoff.',crit:'—'}
 ];
-// ---------- Valve cutoff tables (eval19; replace the valve calculators) ----------
-// r: [parameter, mild, moderate, severe, source]; h: section heading; n: note row.
-// m: outcome-linked markers [marker, threshold and finding, population and source].
-// CMR thresholds are the ones the eval18 calculators used, unchanged. Echo values: ACC/AHA 2020 (Tables 13, 15–18, 20),
-// ASE 2017 regurgitation guideline (Zoghbi), Hahn & Zamorano 2017 (TR massive/torrential proposal), EAE/ASE 2009 (TS, PS).
+// ---------- Valve cutoff tables (eval19; replace the valve calculators; eval20: concise rows, references at page end) ----------
+// r: [parameter, mild, moderate, severe, [ref keys]]; h: section heading; n: short note row.
+// m: outcome-linked markers [marker, cutoff (population), [ref keys]].
 const NOCMR='No CMR grading';
-const ECHO_SRC={aha:'ACC/AHA 2020 valve guideline',ase17:'ASE 2017 regurgitation guideline (Zoghbi et al.)',eae09:'EAE/ASE 2009 stenosis recommendations (Baumgartner et al.)',hahn:'Hahn & Zamorano 2017 proposal (EHJ-CVI)'};
+const VREF={
+ aha:['ACC/AHA 2020','Otto CM, et al. 2020 ACC/AHA guideline for the management of patients with valvular heart disease. Circulation 2021;143:e72–e227.','10.1161/CIR.0000000000000923'],
+ ase17:['ASE 2017','Zoghbi WA, et al. Recommendations for noninvasive evaluation of native valvular regurgitation. J Am Soc Echocardiogr 2017;30:303–71.','10.1016/j.echo.2017.01.007'],
+ eae09:['EAE/ASE 2009','Baumgartner H, et al. Echocardiographic assessment of valve stenosis: EAE/ASE recommendations. J Am Soc Echocardiogr 2009;22:1–23.','10.1016/j.echo.2008.11.029'],
+ hahn:['Hahn 2017','Hahn RT, Zamorano JL. The need for a new tricuspid regurgitation grading scheme. Eur Heart J Cardiovasc Imaging 2017;18:1342–3.','10.1093/ehjci/jex139'],
+ scmr:['SCMR 2025','Kawel-Boehm N, et al. SCMR reference values ("normal values") in CMR: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.','10.1016/j.jocmr.2025.101853'],
+ steeds:['Steeds 2020','Steeds RP, Myerson SG. Imaging assessment of mitral and aortic regurgitation. Heart 2020;106:1769–76.','10.1136/heartjnl-2019-316216'],
+ hashimoto:['Hashimoto 2022','Hashimoto G, et al. CMR thresholds in asymptomatic aortic regurgitation. JAMA Cardiol 2022.','10.1001/jamacardio.2022.2108'],
+ myerson12:['Myerson 2012','Myerson SG, et al. Aortic regurgitation quantification using CMR. Circulation 2012.','10.1161/CIRCULATIONAHA.111.083600'],
+ bali:['Bali 2026','Bali T, et al. CMR in the timing of aortic valve intervention in AR: systematic review. Eur Heart J Cardiovasc Imaging 2026.','10.1093/ehjci/jeaf349'],
+ polte:['Polte 2017','Polte CL, et al. Direct vs indirect CMR quantification of AR and MR. Am J Cardiol 2017;119:2061–8.','10.1016/j.amjcard.2017.03.041'],
+ harris:['Harris 2017','Harris AW, et al. CMR vs echo for predicting outcomes in chronic AR or MR. Am J Cardiol 2017.','10.1016/j.amjcard.2016.12.017'],
+ salaun:['Salaun 2016','Salaun E, et al. CMR for paravalvular AR after TAVI. Eur Heart J Cardiovasc Imaging 2016.','10.1093/ehjci/jev177'],
+ kammer:['Kammerlander 2019','Kammerlander AA, et al. Descending aorta flow reversal and outcomes in AR. JACC Cardiovasc Imaging 2019.','10.1016/j.jcmg.2018.08.036'],
+ malahfji20:['Malahfji 2020','Malahfji M, et al. Myocardial scar and mortality in chronic aortic regurgitation. J Am Heart Assoc 2020;9:e018731.','10.1161/JAHA.120.018731'],
+ kany:['Kany 2025','Kany S, et al. New threshold for defining mild aortic stenosis derived from velocity-encoded MRI. J Am Coll Cardiol 2025;85:1387–99.','10.1016/j.jacc.2025.01.035'],
+ debl:['Debl 2005','Debl K, et al. Planimetry of aortic valve area in aortic stenosis by MRI. Invest Radiol 2005;40:631–6.','10.1097/01.rli.0000178362.67085.fd'],
+ musa:['Musa 2018','Musa TA, et al. Myocardial scar and mortality in severe aortic stenosis. Circulation 2018;138:1935–47.','10.1161/CIRCULATIONAHA.117.032839'],
+ dweck:['Dweck 2011','Dweck MR, et al. Midwall fibrosis is an independent predictor of mortality in AS. J Am Coll Cardiol 2011.','10.1016/j.jacc.2011.03.064'],
+ barone:['Barone-Rochette 2014','Barone-Rochette G, et al. Prognostic significance of LGE in AS before valve replacement. J Am Coll Cardiol 2014.','10.1016/j.jacc.2014.02.612'],
+ evolved:['EVOLVED 2025','Loganath K, et al. Early AVR guided by myocardial fibrosis (EVOLVED). JAMA 2025;333:213.','10.1001/jama.2024.22730'],
+ kwak:['Kwak 2021','Kwak S, et al. Markers of myocardial damage predict mortality in AS. J Am Coll Cardiol 2021.','10.1016/j.jacc.2021.05.047'],
+ treibel:['Treibel 2018','Treibel TA, et al. Reverse myocardial remodelling after AVR for AS. J Am Coll Cardiol 2018.','10.1016/j.jacc.2017.12.035'],
+ thornton:['Thornton 2022','Thornton GD, et al. CMR stroke volume and mortality after AVR. JAMA Cardiol 2022.','10.1001/jamacardio.2022.0340'],
+ myerson16:['Myerson 2016','Myerson SG, et al. Determinants of outcome in asymptomatic primary MR by CMR. Circulation 2016.','10.1161/CIRCULATIONAHA.115.017888'],
+ penicka:['Penicka 2018','Penicka M, et al. Prognostic implications of CMR quantification of MR. Circulation 2018.','10.1161/CIRCULATIONAHA.117.029332'],
+ wang23:['Wang 2023','Wang TKM, et al. Secondary MR by CMR in ischemic and non-ischemic cardiomyopathy. Circ Cardiovasc Imaging 2023.','10.1161/CIRCIMAGING.122.015134'],
+ altes:['Altes 2025','Altes A, et al. LA function and outcome after mitral repair. JACC Adv 2025.','10.1016/j.jacadv.2025.101838'],
+ figliozzi:['Figliozzi 2023','Figliozzi S, et al. LGE in mitral valve prolapse and arrhythmic events. Radiology 2023.','10.1148/radiol.220454'],
+ constant:['Constant Dit Beaufils 2021','Constant Dit Beaufils AL, et al. Replacement myocardial fibrosis in MVP. Circulation 2021;143:1763–74.','10.1161/CIRCULATIONAHA.120.050214'],
+ uretsky20:['Uretsky 2020','Uretsky S, et al. Mitral regurgitant volume by CMR predicts LV remodelling after correction. Am J Cardiol 2020.','10.1016/j.amjcard.2020.02.045'],
+ margonato25:['Margonato 2025','Margonato D, et al. TR fraction across the severity range and outcomes. Circulation 2025.','10.1161/CIRCULATIONAHA.125.074862'],
+ zhan:['Zhan 2020','Zhan Y, et al. Prognostic value of CMR TR quantification. J Am Coll Cardiol 2020.','10.1016/j.jacc.2020.07.036'],
+ wang21:['Wang 2021','Wang TKM, et al. CMR quantification of isolated severe TR. Circ Cardiovasc Imaging 2021.','10.1161/CIRCIMAGING.120.012211'],
+ zhangE:['Zhang 2026a','Zhang RS, et al. Effective RVEF in tricuspid regurgitation. JACC Cardiovasc Imaging 2026;19:810–21.','10.1016/j.jcmg.2026.02.018'],
+ margonato26:['Margonato 2026','Margonato D, et al. RV–arterial coupling by CMR in tricuspid regurgitation. Circ Cardiovasc Imaging 2026;19:e019717.','10.1161/CIRCIMAGING.126.019717'],
+ hinojar:['Hinojar 2025','Hinojar R, et al. RV volumes and function in severe TR. Eur Heart J Cardiovasc Imaging 2025.','10.1093/ehjci/jeaf097'],
+ bombace:['Bombace 2025','Bombace S, et al. RV function after tricuspid TEER. ESC Heart Fail 2025;12:4451–62.','10.1002/ehf2.70001'],
+ zhangRV:['Zhang 2025','Zhang RS, et al. RV-to-LV volume ratio in tricuspid regurgitation. JACC Adv 2025;4:101922.','10.1016/j.jacadv.2025.101922'],
+ zhangRACI:['Zhang 2026b','Zhang RS, et al. RACI in functional tricuspid regurgitation. Circ Cardiovasc Imaging 2026;19:e019813.','10.1161/CIRCIMAGING.126.019813'],
+ villar26:['Villar-Calle 2026','Villar-Calle P, et al. Hepatic ECV by CMR in tricuspid regurgitation. Circ Cardiovasc Imaging 2026.','10.1161/CIRCIMAGING.125.018988'],
+ villar25:['Villar-Calle 2025','Villar-Calle P, et al. Nonischemic septal fibrosis in functional TR. JACC Cardiovasc Imaging 2025;18:959–69.','10.1016/j.jcmg.2025.03.015'],
+ romano:['Romano 2021','Romano S, et al. RV free-wall strain in severe functional TR. JACC Cardiovasc Imaging 2021.','10.1016/j.jcmg.2021.02.009'],
+ vermes:['Vermes 2022','Vermes E, et al. CMR in native valvular regurgitation: comprehensive review. Front Cardiovasc Med 2022;9:881141.','10.3389/fcvm.2022.881141'],
+ oosterhof:['Oosterhof 2007','Oosterhof T, et al. Preoperative thresholds for PVR in repaired TOF. Circulation 2007.','10.1161/CIRCULATIONAHA.106.659664'],
+ bokma16:['Bokma 2016','Bokma JP, et al. Thresholds for outcomes after PVR in repaired TOF. Eur Heart J 2016.','10.1093/eurheartj/ehv550'],
+ bokma23:['Bokma 2023','Bokma JP, et al. PVR and hard outcomes in repaired TOF. J Am Coll Cardiol 2023.','10.1016/j.jacc.2023.02.052'],
+ geva:['Geva 2018','Geva T, et al. Predictors of death and VT after PVR in repaired TOF (INDICATOR). Circulation 2018;138:2106–15.','10.1161/CIRCULATIONAHA.118.034740'],
+ djavidani:['Djavidani 2005','Djavidani B, et al. Planimetry of mitral valve stenosis by MRI. J Am Coll Cardiol 2005.','10.1016/j.jacc.2005.03.036'],
+ martinez:['Martinez 1992','Martinez JE, et al. Obstruction in extracardiac ventriculopulmonary conduits: MRI with velocity mapping. J Am Coll Cardiol 1992;20:338–44.','10.1016/0735-1097(92)90099-9']};
 const CUT={
-'ar-cut':{title:'Aortic regurgitation',lead:'CMR grades AR by phase-contrast regurgitant fraction. CMR outcome thresholds sit well below the echo severe limits (RF ≥32% vs ≥50%).',
+'ar-cut':{lead:'CMR severe AR (RF ≥32%) sits well below the echo limit (≥50%).',
  cmr:[['h','Native aortic valve'],
-  ['r','Regurgitant fraction (%)','<15','15 to <32','≥32','Severe: Hashimoto 2022 (≥32%; death, HF hospitalisation or NYHA progression in chronic ≥moderate AR with no or minimal symptoms); Myerson 2012 >33% (progression to surgery); Bali 2026 meta-analysis RF >33%, pooled HR 4.12. Mild: Steeds & Myerson 2020. Moderate is the gap between the two, not separately derived'],
-  ['r','Regurgitant volume, direct (mL/beat)','—','—','>40','Polte 2017 (direct aortic flow; surgical cohort, n=38). Harris 2017: >50 mL predicted valve surgery (29 AR patients). Supports RF; RF governs'],
-  ['r','Regurgitant volume, indirect (mL/beat)','—','—','>62','Polte 2017 (LV stroke volume − pulmonary forward flow). Valid only without PR or shunt'],
+  ['r','Regurgitant fraction (%)','<15','15 to <32','≥32',['steeds','hashimoto','myerson12','bali']],
+  ['r','Regurgitant volume, direct (mL)','—','—','>40',['polte','harris']],
+  ['r','Regurgitant volume, indirect (mL)','—','—','>62',['polte']],
   ['h','After TAVI (paravalvular AR)'],
-  ['r','Regurgitant fraction (%)','<14','≥14: more than mild','—','Salaun 2016 (n=30; CMR 5 days after TAVI vs echo grade; sensitivity 100%, specificity 82%). Agreement with echo, not an outcome threshold. Regurgitant volume is not graded after TAVI']],
- mk:[['LVESV/BSA','≥45 mL/m²: death, HF hospitalisation or NYHA progression','Hashimoto 2022; chronic ≥moderate AR, no or minimal symptoms; censored at surgery'],
-  ['LVEDV (unindexed)','>246 mL: progression to surgery (AUC 0.88)','Myerson 2012; Kang dilation tiers are not used in AR'],
-  ['LVEF','≤55%: stage C2 criterion if AR is chronic and severe','ACC/AHA 2020 Table 15 (echo-based; not a CMR-derived cut-off)'],
-  ['Descending aorta holodiastolic reversal','Present: supports significant AR (HR 2.77); absence does not exclude','Kammerlander 2019'],
-  ['LGE','Present: higher mortality (adjusted HR 2.53)','Malahfji 2020 JAHA']],
- echo:[['r','Regurgitant fraction (%)','<30','30–49','≥50','aha'],['r','Regurgitant volume (mL/beat)','<30','30–59','≥60','aha'],['r','EROA (cm²)','<0.10','0.10–0.29','≥0.30','aha'],['r','Vena contracta (cm)','<0.3','0.3–0.6','>0.6','aha'],['r','Jet width (% of LVOT)','<25','25–64','≥65','aha'],['r','Holodiastolic flow reversal, proximal abdominal aorta','—','—','Present','aha']],
- echoSrc:'aha',echoNote:'ACC/AHA 2020 Table 15 (stage B mild and moderate; stages C and D severe).',
- how:['RF = regurgitant volume ÷ forward volume from through-plane phase contrast at the sinotubular junction (direct), or (LV stroke volume − pulmonary forward flow) ÷ LV stroke volume (indirect).','The SCMR 2025 Table 57 echo-adapted values (RF ≥50%, RVol ≥60 mL) are replaced here by CMR outcome thresholds.'],ev:'av-ev'},
-
-'as-cut':{title:'Aortic stenosis',lead:'No CMR stenosis cutoff is outcome-validated. Phase contrast under-reads peak velocity and gradient, so a CMR value below the echo severe limit does not exclude severe AS.',
- cmr:[['r','Peak velocity, PC (m/s)','>1.65','—','≥4 (very severe ≥5)','Mild-AS limit 1.65 m/s from Kany 2025 (UK Biobank). Severe ≥4 adopted from echo; PC under-reads'],
-  ['r','Mean gradient, PC (mmHg)','>4.9','—','≥40','Mild-AS limit 4.9 from Kany 2025. Severe ≥40 from ACC/AHA 2020 Table 13; PC can underestimate'],
-  ['r','Planimetric AVA (cm²)','—','—','≤1.0','SCMR 2025 Table 57 (adapted from echo). CMR planimetry reads about 15% larger than TEE (Debl 2005), so a value just above 1.0 can still be severe'],
-  ['r','AVA/BSA (cm²/m²)','—','—','≤0.6','Adopted from echo'],
-  ['n','Small area with low gradient: consider CT aortic valve calcium score (ESC 2025 tiebreaker).']],
- mk:[['LGE (mid-wall or any)','Present: higher mortality (aHR 2.39); mid-wall fibrosis HR 5.35; LGE before surgical AVR HR 2.8','Musa 2018 (severe AS listed for AVR); Dweck 2011; Barone-Rochette 2014. EVOLVED (JAMA 2025): early AVR for fibrosis did not reduce death or AS hospitalisation'],
-  ['ECV','>27%: higher mortality after AVR in severe AS','Kwak 2021 JACC; method and sequence dependent. Not graded after AVR (ECV rises as cells regress faster than matrix; Treibel 2018: 28.2% to 29.9% at 1 year)'],
-  ['SV/BSA','<45 mL/m²: CV mortality after AVR rose more steeply','Thornton 2022 JAMA Cardiol (n=674 severe AS undergoing AVR; risk, not diagnostic). <35 is the echo low-flow definition; CMR SV runs higher than echo']],
- echo:[['r','Peak velocity (m/s)','2.0–2.9','3.0–3.9','≥4.0 (very severe ≥5)','aha'],['r','Mean gradient (mmHg)','<20','20–39','≥40 (very severe ≥60)','aha'],['r','AVA (cm²)','—','—','≤1.0 (typical; not required)','aha'],['r','AVA/BSA (cm²/m²)','—','—','≤0.6','aha'],['r','Low-flow, low-gradient (D3)','—','—','AVA ≤1.0 and SVi <35 mL/m²','aha']],
- echoSrc:'aha',echoNote:'ACC/AHA 2020 Table 13 (stage B mild and moderate; stages C and D severe).',
- how:['Planimetry on a cine slice through the leaflet tips at peak systole; through-plane PC just above the valve with VENC set above the expected peak velocity.'],ev:'av-ev'},
-
-'mr-cut':{title:'Mitral regurgitation',lead:'CMR grades MR by regurgitant volume and fraction from LV stroke volume − aortic forward flow. CMR severe limits differ from echo (primary MR RF >40% vs ≥50%; secondary MR RF ≥35%).',
+  ['r','Regurgitant fraction (%)','<14','≥14: more than mild','—',['salaun']],
+  ['n','Moderate is the gap between published mild and severe limits. RVol is not graded after TAVI.']],
+ mk:[['LVESV/BSA','≥45 mL/m² (chronic ≥moderate AR)',['hashimoto']],
+  ['LVEDV','>246 mL',['myerson12']],
+  ['LVEF','≤55%: stage C2 (chronic severe AR; echo-based)',['aha']],
+  ['Descending aorta holodiastolic reversal','Present',['kammer']],
+  ['LGE','Present',['malahfji20']]],
+ echo:[['r','Regurgitant fraction (%)','<30','30–49','≥50'],['r','Regurgitant volume (mL)','<30','30–59','≥60'],['r','EROA (cm²)','<0.10','0.10–0.29','≥0.30'],['r','Vena contracta (cm)','<0.3','0.3–0.6','>0.6'],['r','Jet width (% of LVOT)','<25','25–64','≥65'],['r','Holodiastolic reversal, abdominal aorta','—','—','Present']],
+ echoRefs:['aha'],ev:'av-ev'},
+'as-cut':{lead:'No CMR stenosis cutoff is outcome-validated. Phase contrast under-reads velocity and gradient, so values below the severe limit do not exclude severe AS.',
+ cmr:[['r','Peak velocity, PC (m/s)','>1.65','—','≥4 (very severe ≥5)',['kany','aha']],
+  ['r','Mean gradient, PC (mmHg)','>4.9','—','≥40',['kany','aha']],
+  ['r','Planimetric AVA (cm²)','—','—','≤1.0',['scmr','debl']],
+  ['r','AVA/BSA (cm²/m²)','—','—','≤0.6',['aha']],
+  ['n','CMR planimetry reads about 15% larger than TEE. Small area with low gradient: consider CT calcium score.']],
+ mk:[['LGE','Present',['musa','dweck','barone','evolved']],
+  ['ECV','>27% (not graded after AVR)',['kwak','treibel']],
+  ['SV/BSA','<45 mL/m² (severe AS before AVR)',['thornton']]],
+ echo:[['r','Peak velocity (m/s)','2.0–2.9','3.0–3.9','≥4.0 (very severe ≥5)'],['r','Mean gradient (mmHg)','<20','20–39','≥40 (very severe ≥60)'],['r','AVA (cm²)','—','—','≤1.0'],['r','AVA/BSA (cm²/m²)','—','—','≤0.6'],['r','Low-flow, low-gradient','—','—','AVA ≤1.0, SVi <35']],
+ echoRefs:['aha'],ev:'av-ev'},
+'mr-cut':{lead:'CMR severe limits differ from echo: primary MR RF >40% (echo ≥50%), secondary MR RF ≥35%.',
  cmr:[['h','Primary MR (LV stroke volume − aortic forward flow)'],
-  ['r','Regurgitant fraction (%)','<20','20–40','>40','Severe: Myerson 2016 (progression to symptoms or surgery). Mild: Steeds & Myerson 2020. Moderate is the gap, not separately derived'],
-  ['r','Regurgitant volume (mL)','—','—','>55 (mortality ≥60)','Myerson 2016 >55 mL; Penicka 2018 ≥60 mL for all-cause death (AUC 0.72)'],
+  ['r','Regurgitant fraction (%)','<20','20–40','>40',['steeds','myerson16']],
+  ['r','Regurgitant volume (mL)','—','—','>55 (mortality ≥60)',['myerson16','penicka']],
   ['h','Primary MR (mitral inflow − aortic forward flow)'],
-  ['r','Regurgitant fraction (%)','—','—','>30','Polte 2017: method-specific threshold'],
-  ['r','Regurgitant volume (mL)','—','—','>40','Polte 2017'],
+  ['r','Regurgitant fraction (%)','—','—','>30',['polte']],
+  ['r','Regurgitant volume (mL)','—','—','>40',['polte']],
   ['h','Secondary MR, LVEF <50%'],
-  ['r','Regurgitant fraction (%)','<20','20 to <35','≥35','Wang 2023 Circ CV Imaging (1,414 ICM/NICM; death, transplant or LVAD). RF is prognostic with scar in ICM'],
-  ['r','Regurgitant volume (mL)',NOCMR,NOCMR,NOCMR,'No CMR outcome volume cut-off in secondary MR']],
- mk:[['LVEDV/BSA (primary MR)','≥100 mL/m²','Myerson 2016; Kang dilation tiers are not used in MR'],
-  ['LA emptying fraction','<30%: higher risk after repair (aHR 3.78)','Altes 2025 (n=284)'],
-  ['Ventricular scar (secondary MR)','Present: RF is prognostic; without scar RF carries less weight (ICM)','Wang 2023 (RF × LGE interaction in ICM, not NICM)'],
-  ['MVP: LGE papillary muscle or inferolateral wall','Present: arrhythmic risk marker (VT, SCD or unexplained syncope HR 4.2; CV events HR 2.6)','Figliozzi 2023 Radiology; Constant Dit Beaufils 2021'],
-  ['Mitral annular disjunction','Descriptive only','Not associated with outcome in Figliozzi 2023'],
-  ['Expected LVEDV fall after correction','≈ regurgitant volume ÷ LVEF (estimate, not a grade)','Uretsky 2020 (n=63; r 0.77, 0.87 with <10 mL residual MR)']],
- echo:[['h','Primary MR'],['r','Regurgitant fraction (%)','<30','30–49','≥50','ase17'],['r','Regurgitant volume (mL)','<30','30–59','≥60','ase17'],['r','EROA (cm²)','<0.20','0.20–0.39','≥0.40','ase17'],['r','Vena contracta (cm)','<0.3','—','≥0.7','aha'],
-  ['h','Secondary MR'],['r','Regurgitant fraction (%)','—','<50 (progressive)','≥50','aha'],['r','Regurgitant volume (mL)','—','<60 (progressive)','≥60','aha'],['r','EROA (cm²)','—','<0.40 (progressive)','≥0.40','aha']],
- echoSrc:'aha',echoNote:'Primary MR: ASE 2017 (mild and moderate split); ACC/AHA 2020 Table 17 gives the same severe limits. Secondary MR: ACC/AHA 2020 Table 18 (2D PISA underestimates EROA in secondary MR).',
- how:['RVol = LV stroke volume (volumetric) − aortic forward flow (PC); RF = RVol ÷ LV stroke volume. With coexisting AR, subtract net aortic flow (forward − regurgitant) instead. Mitral inflow − aortic forward flow has its own thresholds (above).','EROA is an echo measure and is not used on CMR.'],ev:'mr-ev'},
-
-'tr-cut':{title:'Tricuspid regurgitation',lead:'CMR grades TR by the indirect method (RV stroke volume − pulmonary forward flow). The CMR bands are outcome risk strata (Margonato 2025, Zhan 2020), not echo-style grades.',
- cmr:[['r','TR fraction (%)','<20','20 to <40 (elevated risk)','≥40 high risk; ≥50 highest','Margonato 2025 Circulation (hazard ratio >1 from 20%, >2 from 40%); Zhan 2020 JACC (≥50%, functional TR, highest-risk stratum)'],
-  ['r','TR volume (mL)','<35','35 to <45','≥45','Wang 2021 ≥35; Zhan 2020 ≥45. TRF governs when they disagree'],
-  ['n','4D flow reads about 16 mL higher with poor agreement (kappa ≤0.07); these bands assume the indirect method.']],
- mk:[['Effective RVEF (forward flow ÷ RVEDV)','≤25%: higher mortality in ≥moderate functional TR','Zhang 2026 JACC CVI (n=453; externally validated)'],
-  ['Forward SV ÷ RVESV','≤0.57: death or HF hospitalisation (aHR 2.36)','Margonato 2026 Circ CV Imaging (n=631; RV–PA coupling surrogate)'],
-  ['RVEDV/BSA','100–150 intermediate; >150 mL/m² high risk','Hinojar 2025 (≥severe TR by echo, n=314)'],
-  ['RVEF (total)','<50% high risk; 50–60% intermediate. Interpret with caution after T-TEER','Hinojar 2025; Bombace 2025 (RVEF can rise with worse TR after T-TEER)'],
-  ['RV/LV EDV ratio','≥1.27 (weak, HR 1.47)','Zhang 2025 JACC Adv (n=949)'],
-  ['RACI (RA EDV ÷ RVEDV)','≥0.62: higher mortality in functional TR (HR 2.06)','Zhang 2026 Circ CV Imaging (n=633)'],
-  ['Liver ECV','≥32%: right-sided HF and adverse outcomes; tertiles 32.5% and 41.3% (top tertile 3-year survival 57% vs 88–89%)','Margonato 2025 (1.5 T MOLLI, n=371); Villar-Calle 2026 (n=234, ≥moderate TR). Comparable liver ECV method only'],
-  ['RV free-wall longitudinal strain','Magnitude ≤16%: higher mortality in severe functional TR (HR 1.14 per 1% worse)','Romano 2021 JACC CVI (n=544); software-specific'],
-  ['Septal non-ischemic LGE','Present: higher risk','Functional TR cohort, n=663 (presence only)']],
- echo:[['r','EROA (cm²)','<0.20','0.20–0.39','≥0.40','ase17'],['r','Regurgitant volume (mL)','<30','30–44','≥45','ase17'],['r','Vena contracta (cm)','<0.3','0.3–0.69','≥0.7','ase17'],['r','Hepatic vein systolic flow reversal','—','—','Present','aha'],
-  ['h','Proposed extension of severe'],['r','Vena contracta, biplane (mm)','Severe 7–13','Massive 14–20','Torrential ≥21','hahn'],['r','EROA, PISA (mm²)','Severe 40–59','Massive 60–79','Torrential ≥80','hahn']],
- echoSrc:'ase17',echoNote:'ASE 2017; ACC/AHA 2020 Table 20 gives the same severe limits (VC ≥0.7 cm, EROA ≥0.40 cm², RVol ≥45 mL). Massive and torrential: Hahn & Zamorano 2017 proposal (columns read severe, massive, torrential).',
- how:['RVol = RV stroke volume (volumetric) − pulmonary forward flow (PC); TRF = RVol ÷ RV stroke volume. Invalid with significant PR or shunt.'],ev:'tr-ev'},
-
-'pr-cut':{title:'Pulmonic regurgitation',lead:'CMR measures PR fraction directly in the main pulmonary artery. The bands are a repaired-TOF convention, not outcome-derived; RV size drives decisions.',
- cmr:[['r','PR fraction (%)','<20','20–40','>40','2022 CMR native-regurgitation review (Frontiers CV Med); ASE 2017 uses the same bands. Convention from repaired-TOF studies'],
-  ['r','PR volume (mL)',NOCMR,NOCMR,NOCMR,'No CMR PR volume cut-off has been defined']],
- mk:[['RVEDV/BSA (repaired TOF)','≥160 mL/m²: above the limit for RV normalisation after PVR','Oosterhof 2007 Circulation (n=71; surrogate endpoint)'],
-  ['RVESV/BSA (repaired TOF)','<80 favourable; 80–95 above the favourable limit; >95 poorer RV outcome and more death, VT or HF (HR 2.89)','Bokma 2016 Eur Heart J (n=65); Bokma 2023; Oosterhof 2007 <82'],
-  ['RV mass/volume ratio (repaired TOF)','≥0.45 g/mL: higher death or VT risk (HR 4.08)','INDICATOR, Geva 2018 (n=452); mixed pressure and volume load']],
- echo:[['r','Regurgitant fraction (%)','<20','20–40','>40','ase17'],['r','Jet width ÷ pulmonary annulus','—','—','>0.7','ase17'],['r','PR index','—','—','<0.77','ase17'],['r','Pressure half-time of PR jet (ms)','—','—','<100','ase17'],['r','Diastolic flow reversal, main or branch PAs','—','—','Prominent','ase17']],
- echoSrc:'ase17',echoNote:'ASE 2017 Table 16; the RF bands there were borrowed from the CMR literature. PHT is unreliable with high RV end-diastolic pressure.',
- how:['Through-plane PC in the mid main pulmonary artery, perpendicular to flow; branch-PA flow if the main PA is short or turbulent.']},
-
-'ms-cut':{title:'Mitral stenosis',lead:'Only cine planimetry has a CMR cutoff, and it is agreement-based. Phase contrast underestimates mitral gradients, so gradient and pressure half-time are not graded on CMR.',
- cmr:[['r','Planimetric MVA, cine (cm²)','—','—','<1.65 (≈ cath ≤1.5)','Djavidani 2005 JACC (n=22; sensitivity 89%, specificity 75%). CMR reads about 5% larger than cath'],
-  ['r','Mean gradient, PC (mmHg)',NOCMR,NOCMR,NOCMR,'PC-MRI underestimates mitral gradients vs Doppler; heart-rate dependent'],
-  ['r','Pressure half-time, PC (ms)',NOCMR,NOCMR,NOCMR,'Not validated against cath on CMR']],
+  ['r','Regurgitant fraction (%)','<20','20 to <35','≥35',['wang23']],
+  ['r','Regurgitant volume (mL)',NOCMR,NOCMR,NOCMR,[]]],
+ mk:[['LVEDV/BSA','≥100 mL/m² (primary MR)',['myerson16']],
+  ['LA emptying fraction','<30% (after repair)',['altes']],
+  ['LGE (secondary MR)','Present: RF prognostic (ICM)',['wang23']],
+  ['LGE papillary muscle or inferolateral wall','Present (MVP)',['figliozzi','constant']],
+  ['Expected LVEDV fall after correction','≈ RVol ÷ LVEF (estimate)',['uretsky20']]],
+ echo:[['h','Primary MR'],['r','Regurgitant fraction (%)','<30','30–49','≥50'],['r','Regurgitant volume (mL)','<30','30–59','≥60'],['r','EROA (cm²)','<0.20','0.20–0.39','≥0.40'],['r','Vena contracta (cm)','<0.3','—','≥0.7'],
+  ['h','Secondary MR'],['r','Regurgitant fraction (%)','—','<50 (progressive)','≥50'],['r','Regurgitant volume (mL)','—','<60 (progressive)','≥60'],['r','EROA (cm²)','—','<0.40 (progressive)','≥0.40']],
+ echoRefs:['ase17','aha'],ev:'mr-ev'},
+'tr-cut':{lead:'Indirect method (RV stroke volume − pulmonary forward flow). The CMR bands are outcome risk strata.',
+ cmr:[['r','TR fraction (%)','<20','20 to <40 (elevated risk)','≥40 high risk; ≥50 highest',['margonato25','zhan']],
+  ['r','TR volume (mL)','<35','35 to <45','≥45',['wang21','zhan']],
+  ['n','Bands assume the indirect method; 4D flow reads higher.']],
+ mk:[['Effective RVEF (forward flow ÷ RVEDV)','≤25%',['zhangE']],
+  ['Forward SV ÷ RVESV','≤0.57',['margonato26']],
+  ['RVEDV/BSA','100–150 intermediate; >150 mL/m² high (severe TR)',['hinojar']],
+  ['RVEF','<50% high; 50–60% intermediate (caution after T-TEER)',['hinojar','bombace']],
+  ['RV/LV EDV ratio','≥1.27',['zhangRV']],
+  ['RACI (RA EDV ÷ RVEDV)','≥0.62',['zhangRACI']],
+  ['Liver ECV','≥32%; tertiles 32.5% / 41.3% (comparable method only)',['margonato25','villar26']],
+  ['RV free-wall longitudinal strain','Magnitude ≤16% (severe functional TR)',['romano']],
+  ['Septal non-ischemic LGE','Present',['villar25']]],
+ echo:[['r','EROA (cm²)','<0.20','0.20–0.39','≥0.40'],['r','Regurgitant volume (mL)','<30','30–44','≥45'],['r','Vena contracta (cm)','<0.3','0.3–0.69','≥0.7'],['r','Hepatic vein systolic flow reversal','—','—','Present'],
+  ['h','Proposed extension (severe · massive · torrential)'],['r','Vena contracta, biplane (mm)','7–13','14–20','≥21'],['r','EROA, PISA (mm²)','40–59','60–79','≥80']],
+ echoRefs:['ase17','aha','hahn'],ev:'tr-ev'},
+'pr-cut':{lead:'PR fraction bands are a repaired-TOF convention, not outcome-derived; RV size drives decisions.',
+ cmr:[['r','PR fraction (%)','<20','20–40','>40',['vermes','ase17']],
+  ['r','PR volume (mL)',NOCMR,NOCMR,NOCMR,[]]],
+ mk:[['RVEDV/BSA','≥160 mL/m² (repaired TOF)',['oosterhof']],
+  ['RVESV/BSA','<80 favourable; 80–95; >95 mL/m² adverse (repaired TOF)',['bokma16','bokma23']],
+  ['RV mass/volume','≥0.45 g/mL (repaired TOF)',['geva']]],
+ echo:[['r','Regurgitant fraction (%)','<20','20–40','>40'],['r','Jet width ÷ annulus','—','—','>0.7'],['r','PR index','—','—','<0.77'],['r','Pressure half-time (ms)','—','—','<100'],['r','Diastolic flow reversal, PAs','—','—','Prominent']],
+ echoRefs:['ase17']},
+'ms-cut':{lead:'Only cine planimetry has a CMR cutoff (agreement-based). Phase contrast underestimates mitral gradients.',
+ cmr:[['r','Planimetric MVA, cine (cm²)','—','—','<1.65 (≈ cath ≤1.5)',['djavidani']],
+  ['r','Mean gradient, PC (mmHg)',NOCMR,NOCMR,NOCMR,[]],
+  ['r','Pressure half-time, PC (ms)',NOCMR,NOCMR,NOCMR,[]]],
  mk:[],
- echo:[['r','MVA, planimetered or PHT (cm²)','—','>1.5 (progressive)','≤1.5 (very severe ≤1.0)','aha'],['r','Pressure half-time (ms)','—','<150 (progressive)','≥150','aha'],['r','Mean gradient (mmHg)','<5','5–10','>10','eae09'],['r','PA systolic pressure (mmHg)','<30','30–50','>50','eae09']],
- echoSrc:'aha',echoNote:'ACC/AHA 2020 Table 16 (area and PHT; ASE now defers to it for MS). Mean gradient and PA pressure: EAE/ASE 2009 Table 9, supportive only, at heart rate 60–80 in sinus rhythm.',
- how:['Planimetry on a stack of thin cine slices through the leaflet tips in mid-diastole; take the smallest orifice.']},
-
-'ts-cut':{title:'Tricuspid stenosis',lead:'No CMR validation exists (case reports only). Use echo. CMR can show leaflet morphology, RA size and carcinoid or rheumatic involvement.',
- cmr:[['r','Any CMR measure',NOCMR,NOCMR,NOCMR,'No CMR validation study']],mk:[],
- echo:[['r','Mean gradient (mmHg)','—','—','≥5','eae09'],['r','Inflow time–velocity integral (cm)','—','—','>60','eae09'],['r','Pressure half-time (ms)','—','—','≥190','eae09'],['r','Valve area, continuity (cm²)','—','—','≤1.0','eae09']],
- echoSrc:'eae09',echoNote:'EAE/ASE 2009 Table 10: findings of haemodynamically significant TS. More than mild TR makes the continuity area underestimate. Supportive: RA at least moderately enlarged, dilated IVC.',how:[]},
-
-'ps-cut':{title:'Pulmonic stenosis',lead:'CMR values are adapted from echo or anatomic; none is outcome-validated. 2D phase contrast reads below Doppler.',
- cmr:[['r','Peak velocity, PC (m/s)','—','—','>4','SCMR 2025 Table 57 (adapted from echo); ≤4 is not graded because PC may under-read'],
-  ['r','Conduit minimal diameter (mm)','—','—','<18: obstruction likely','Martinez/Mohiaddin 1992 (n=52; anatomic, not outcome-based; calcified obstruction can be missed)']],
- mk:[['RV mass/volume ratio (repaired TOF)','≥0.45 g/mL: higher death or VT risk (HR 4.08)','INDICATOR, Geva 2018 (n=452); mixed pressure and volume load']],
- echo:[['r','Peak velocity (m/s)','<3','3–4','>4','eae09'],['r','Peak gradient (mmHg)','<36','36–64','>64','eae09']],
- echoSrc:'eae09',echoNote:'EAE/ASE 2009 Table 11.',
- how:['Through-plane PC at the level of the highest velocity (in-plane localiser first); VENC above the expected peak.']}};
-const ECHO_REF={aha:['Otto CM, et al. 2020 ACC/AHA guideline for the management of patients with valvular heart disease. Circulation 2021;143:e72–e227.','10.1161/CIR.0000000000000923'],
- ase17:['Zoghbi WA, et al. Recommendations for noninvasive evaluation of native valvular regurgitation. J Am Soc Echocardiogr 2017;30:303–71.','10.1016/j.echo.2017.01.007'],
- eae09:['Baumgartner H, et al. Echocardiographic assessment of valve stenosis: EAE/ASE recommendations for clinical practice. J Am Soc Echocardiogr 2009;22:1–23.','10.1016/j.echo.2008.11.029'],
- hahn:['Hahn RT, Zamorano JL. The need for a new tricuspid regurgitation grading scheme. Eur Heart J Cardiovasc Imaging 2017;18:1342–3.','10.1093/ehjci/jex139']};
+ echo:[['r','MVA (cm²)','—','>1.5 (progressive)','≤1.5 (very severe ≤1.0)'],['r','Pressure half-time (ms)','—','<150 (progressive)','≥150'],['r','Mean gradient (mmHg)','<5','5–10','>10'],['r','PA systolic pressure (mmHg)','<30','30–50','>50']],
+ echoRefs:['aha','eae09']},
+'ts-cut':{lead:'No CMR validation exists. Use echo; CMR shows leaflet morphology and RA size.',
+ cmr:[['r','Any CMR measure',NOCMR,NOCMR,NOCMR,[]]],mk:[],
+ echo:[['r','Mean gradient (mmHg)','—','—','≥5'],['r','Inflow VTI (cm)','—','—','>60'],['r','Pressure half-time (ms)','—','—','≥190'],['r','Valve area (cm²)','—','—','≤1.0']],
+ echoRefs:['eae09']},
+'ps-cut':{lead:'CMR values are adapted from echo or anatomic; none is outcome-validated. Phase contrast reads below Doppler.',
+ cmr:[['r','Peak velocity, PC (m/s)','—','—','>4',['scmr']],
+  ['r','Conduit minimal diameter (mm)','—','—','<18',['martinez']]],
+ mk:[['RV mass/volume','≥0.45 g/mL (repaired TOF)',['geva']]],
+ echo:[['r','Peak velocity (m/s)','<3','3–4','>4'],['r','Peak gradient (mmHg)','<36','36–64','>64']],
+ echoRefs:['eae09']}};
 function cutView(it){const c=CUT[it.id];
  let h=`<div class="dhead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>${esc(it.title)}</h2><button class="fav ${isFav(it.id)?'on':''}" data-fav="${it.id}" aria-pressed="${isFav(it.id)?'true':'false'}" aria-label="Favorite: ${esc(it.title)}">${isFav(it.id)?HEART_ON:HEART}</button></div><div class="wrap">`;
+ const order=[];const num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
+ const cite=ks=>ks&&ks.length?`<span class="cites">${ks.map(k=>`<a href="#ref-${it.id}-${num(k)}" data-cite>${esc(VREF[k][0])}</a>`).join(', ')}</span>`:'';
  h+=`<p class="cutlead">${esc(c.lead)}</p>`;
  const grid=(rows,cap,echo)=>{let t=`<div class="card cutcard${echo?' echo':''}"><h3>${cap}</h3><div class="scroll"><table class="tbl cut"><thead><tr><th scope="col">Parameter</th><th scope="col">Mild</th><th scope="col">Moderate</th><th scope="col">Severe</th></tr></thead><tbody>`;
   for(const r of rows){if(r[0]==='h')t+=`<tr class="sub"><th colspan="4" scope="colgroup">${esc(r[1])}</th></tr>`;
    else if(r[0]==='n')t+=`<tr class="cnote"><td colspan="4">${esc(r[1])}</td></tr>`;
-   else{const na=x=>x===NOCMR?` class="nocmr"`:x==='—'?` class="dash"`:'';
-    if(r[2]===NOCMR&&r[3]===NOCMR&&r[4]===NOCMR)t+=`<tr><th scope="row">${esc(r[1])}</th><td colspan="3" class="nocmr">${NOCMR}</td></tr>`;
-    else t+=`<tr><th scope="row">${esc(r[1])}</th><td${na(r[2])}>${esc(r[2])}</td><td${na(r[3])}>${esc(r[3])}</td><td${na(r[4])} data-sev>${esc(r[4])}</td></tr>`;
-    if(!echo&&r[5])t+=`<tr class="csrc"><td colspan="4">${esc(r[5])}</td></tr>`}}
+   else{const na=x=>x==='—'?` class="dash"`:'';const lab=`<th scope="row">${esc(r[1])}${cite(r[5])}</th>`;
+    if(r[2]===NOCMR&&r[3]===NOCMR&&r[4]===NOCMR)t+=`<tr>${lab}<td colspan="3" class="nocmr">${NOCMR}</td></tr>`;
+    else t+=`<tr>${lab}<td${na(r[2])}>${esc(r[2])}</td><td${na(r[3])}>${esc(r[3])}</td><td${na(r[4])} data-sev>${esc(r[4])}</td></tr>`}}
   return t+'</tbody></table></div>'};
  h+=grid(c.cmr,'CMR cutoffs')+'</div>';
- if(c.mk&&c.mk.length){h+=`<div class="card cutcard"><h3>Outcome-linked CMR markers</h3><ul class="mklist">${c.mk.map(m=>`<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span><small>${esc(m[2])}</small></li>`).join('')}</ul><p class="cnote2">Each marker was derived in the population named; applied elsewhere it is outside its derivation population.</p></div>`}
- h+=grid(c.echo,'Echo cutoffs (for comparison)',1)+`<p class="cnote2">${esc(c.echoNote)}</p></div>`;
- const refs=[...new Set([c.echoSrc,...c.echo.filter(r=>r[0]==='r').map(r=>r[5])])].map(k=>ECHO_REF[k]);
- h+=`<div class="card cutcard"><h3>Measuring on CMR</h3>${c.how.length?`<ul class="howl">${c.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="cnote2">CMR sources are listed under each cutoff${c.ev?'; full citations with DOIs are on the Evidence tab':''}. Echo sources:</p><ul class="howl">${refs.map(([t,d])=>`<li>${esc(t)} <a href="https://doi.org/${d}" target="_blank" rel="noopener">doi:${d}</a></li>`).join('')}</ul></div>`;
+ if(c.mk&&c.mk.length)h+=`<div class="card cutcard"><h3>Supporting CMR markers</h3><table class="tbl mk"><tbody>${c.mk.map(m=>`<tr><th scope="row">${esc(m[0])}</th><td>${esc(m[1])}${cite(m[2])}</td></tr>`).join('')}</tbody></table><p class="cnote2">Outcome-linked thresholds from the cited cohorts; outside those populations they are applied beyond their derivation.</p></div>`;
+ h+=grid(c.echo,'Echo cutoffs (for comparison)',1)+`<p class="cnote2">Echo: ${c.echoRefs.map(k=>cite([k])).join(' · ')}</p></div>`;
+ h+=`<div class="card cutcard refs"><h3>References</h3><ol class="reflist">${order.map((k,i)=>`<li id="ref-${it.id}-${i+1}">${esc(VREF[k][1])} <a href="https://doi.org/${VREF[k][2]}" target="_blank" rel="noopener">doi:${esc(VREF[k][2])}</a></li>`).join('')}</ol>${c.ev?`<p class="cnote2"><button class="tlink" data-vtab="${c.ev}">Evidence tab</button>: study details and critiques.</p>`:''}</div>`;
  return h+'</div>'}
 
 function raGradeTable(it,s){const ctx=s.ctx||'gen';const row=(l,a,b)=>`<tr><th>${l}</th><td>${a}</td><td><span class="ref">${b}</span></td></tr>`;
@@ -1927,6 +1958,7 @@ function openItem(id){current=resolveId(id);pushRecent(current);try{history.repl
 function goBack(){current=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}render()}
 
 app.addEventListener('click',e=>{
+ {const ct=e.target.closest('[data-cite]');if(ct){e.preventDefault();const li=document.getElementById(ct.getAttribute('href').slice(1));if(li){li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1600)}return}}
  const vt=e.target.closest('[data-vtab]');if(vt){current=vt.dataset.vtab;try{history.replaceState(null,'','#'+current)}catch(x){}render();return}
  const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
  const sec=e.target.closest('[data-sec]');if(sec){const k=sec.dataset.sec;openSecs=openSecs.includes(k)?openSecs.filter(x=>x!==k):[...openSecs,k];try{localStorage.setItem('cmr-open',JSON.stringify(openSecs))}catch(_){}render();return}

@@ -1,15 +1,15 @@
 // eval19: valve calculators replaced by cutoff tables. Expected cells typed from the sources (CMR: the thresholds the eval18
 // calculators used; echo: ACC/AHA 2020 Tables 13, 15–18, 20; ASE 2017; EAE/ASE 2009 Tables 9–11; Hahn & Zamorano 2017).
 module.exports=async function(H,rec,R,has,av){const {p}=H;
-const grab=async id=>{await H.open(id);return p.evaluate(()=>[...document.querySelectorAll('.cutcard')].map(c=>({cap:c.querySelector('h3').textContent,sec:(()=>{let s='',o=[];for(const tr of c.querySelectorAll('table.cut tbody tr')){if(tr.classList.contains('sub')){s=tr.textContent.trim();continue}if(tr.classList.contains('csrc')||tr.classList.contains('cnote'))continue;o.push([s,...[...tr.children].map(x=>x.textContent.trim())])}return o})(),txt:c.textContent})))};
+const grab=async id=>{await H.open(id);return p.evaluate(()=>[...document.querySelectorAll('.cutcard')].map(c=>({cap:c.querySelector('h3').textContent,sec:(()=>{let s='',o=[];for(const tr of c.querySelectorAll('table.cut tbody tr')){if(tr.classList.contains('sub')){s=tr.textContent.trim();continue}if(tr.classList.contains('csrc')||tr.classList.contains('cnote'))continue;o.push([s,...[...tr.children].map((x,i)=>(i===0?x.childNodes[0].textContent:x.textContent).trim())])}return o})(),txt:c.textContent})))};
 const E=(cards,cap,sub,param)=>{const c=cards.find(x=>x.cap.startsWith(cap));if(!c)return null;const r=c.sec.find(x=>(sub==null||x[0]===sub)&&x[1]===param);return r?r.slice(2).join(' | '):null};
 const C=[
  ['ar-cut','CMR','Native aortic valve','Regurgitant fraction (%)','<15 | 15 to <32 | ≥32','Steeds & Myerson / Hashimoto 2022'],
- ['ar-cut','CMR','Native aortic valve','Regurgitant volume, direct (mL/beat)','— | — | >40','Polte 2017'],
- ['ar-cut','CMR','Native aortic valve','Regurgitant volume, indirect (mL/beat)','— | — | >62','Polte 2017'],
+ ['ar-cut','CMR','Native aortic valve','Regurgitant volume, direct (mL)','— | — | >40','Polte 2017'],
+ ['ar-cut','CMR','Native aortic valve','Regurgitant volume, indirect (mL)','— | — | >62','Polte 2017'],
  ['ar-cut','CMR','After TAVI (paravalvular AR)','Regurgitant fraction (%)','<14 | ≥14: more than mild | —','Salaun 2016'],
  ['ar-cut','Echo',null,'Regurgitant fraction (%)','<30 | 30–49 | ≥50','ACC/AHA Table 15'],
- ['ar-cut','Echo',null,'Regurgitant volume (mL/beat)','<30 | 30–59 | ≥60','ACC/AHA Table 15'],
+ ['ar-cut','Echo',null,'Regurgitant volume (mL)','<30 | 30–59 | ≥60','ACC/AHA Table 15'],
  ['ar-cut','Echo',null,'EROA (cm²)','<0.10 | 0.10–0.29 | ≥0.30','ACC/AHA Table 15'],
  ['ar-cut','Echo',null,'Vena contracta (cm)','<0.3 | 0.3–0.6 | >0.6','ACC/AHA Table 15'],
  ['ar-cut','Echo',null,'Jet width (% of LVOT)','<25 | 25–64 | ≥65','ACC/AHA Table 15'],
@@ -33,28 +33,28 @@ const C=[
  ['tr-cut','CMR',null,'TR volume (mL)','<35 | 35 to <45 | ≥45','Wang 2021; Zhan 2020'],
  ['tr-cut','Echo',null,'EROA (cm²)','<0.20 | 0.20–0.39 | ≥0.40','ASE 2017'],
  ['tr-cut','Echo',null,'Regurgitant volume (mL)','<30 | 30–44 | ≥45','ASE 2017'],
- ['tr-cut','Echo','Proposed extension of severe','Vena contracta, biplane (mm)','Severe 7–13 | Massive 14–20 | Torrential ≥21','Hahn 2017'],
- ['tr-cut','Echo','Proposed extension of severe','EROA, PISA (mm²)','Severe 40–59 | Massive 60–79 | Torrential ≥80','Hahn 2017'],
+ ['tr-cut','Echo','Proposed extension (severe · massive · torrential)','Vena contracta, biplane (mm)','7–13 | 14–20 | ≥21','Hahn 2017'],
+ ['tr-cut','Echo','Proposed extension (severe · massive · torrential)','EROA, PISA (mm²)','40–59 | 60–79 | ≥80','Hahn 2017'],
  ['pr-cut','CMR',null,'PR fraction (%)','<20 | 20–40 | >40','review/ASE 2017'],
  ['pr-cut','CMR',null,'PR volume (mL)','No CMR grading','none'],
  ['pr-cut','Echo',null,'PR index','— | — | <0.77','ASE 2017 Table 16'],
  ['ms-cut','CMR',null,'Planimetric MVA, cine (cm²)','— | — | <1.65 (≈ cath ≤1.5)','Djavidani 2005'],
  ['ms-cut','CMR',null,'Mean gradient, PC (mmHg)','No CMR grading','none'],
- ['ms-cut','Echo',null,'MVA, planimetered or PHT (cm²)','— | >1.5 (progressive) | ≤1.5 (very severe ≤1.0)','ACC/AHA Table 16'],
+ ['ms-cut','Echo',null,'MVA (cm²)','— | >1.5 (progressive) | ≤1.5 (very severe ≤1.0)','ACC/AHA Table 16'],
  ['ms-cut','Echo',null,'Pressure half-time (ms)','— | <150 (progressive) | ≥150','ACC/AHA Table 16'],
  ['ms-cut','Echo',null,'Mean gradient (mmHg)','<5 | 5–10 | >10','EAE/ASE 2009 Table 9'],
  ['ts-cut','CMR',null,'Any CMR measure','No CMR grading','none'],
  ['ts-cut','Echo',null,'Mean gradient (mmHg)','— | — | ≥5','EAE/ASE 2009 Table 10'],
  ['ts-cut','Echo',null,'Pressure half-time (ms)','— | — | ≥190','EAE/ASE 2009 Table 10'],
- ['ts-cut','Echo',null,'Valve area, continuity (cm²)','— | — | ≤1.0','EAE/ASE 2009 Table 10'],
+ ['ts-cut','Echo',null,'Valve area (cm²)','— | — | ≤1.0','EAE/ASE 2009 Table 10'],
  ['ps-cut','CMR',null,'Peak velocity, PC (m/s)','— | — | >4','SCMR Table 57'],
- ['ps-cut','CMR',null,'Conduit minimal diameter (mm)','— | — | <18: obstruction likely','Martinez 1992'],
+ ['ps-cut','CMR',null,'Conduit minimal diameter (mm)','— | — | <18','Martinez 1992'],
  ['ps-cut','Echo',null,'Peak velocity (m/s)','<3 | 3–4 | >4','EAE/ASE 2009 Table 11'],
  ['ps-cut','Echo',null,'Peak gradient (mmHg)','<36 | 36–64 | >64','EAE/ASE 2009 Table 11']];
 const cache={};for(const [id,cap,sub,par,exp,prov] of C){cache[id]=cache[id]||await grab(id);const got=E(cache[id],cap,sub,par);rec(2,`CUT-${id}-${cap}-${sub||''}-${par}`,id,par,exp,prov,String(got),got===exp)}
 // outcome markers present with population/source
-for(const [id,mk] of [['ar-cut','LVESV/BSA'],['ar-cut','LGE'],['as-cut','ECV'],['mr-cut','LA emptying fraction'],['tr-cut','Liver ECV'],['tr-cut','RV free-wall longitudinal strain'],['pr-cut','RVESV/BSA (repaired TOF)']]){
- const t=(cache[id].find(c=>c.cap.startsWith('Outcome'))||{}).txt||'';rec(1,`MK-${id}-${mk}`,id,mk,'marker listed','eval18 thresholds carried over',t.includes(mk)?'present':'missing',t.includes(mk))}
+for(const [id,mk] of [['ar-cut','LVESV/BSA'],['ar-cut','LGE'],['as-cut','ECV'],['mr-cut','LA emptying fraction'],['tr-cut','Liver ECV'],['tr-cut','RV free-wall longitudinal strain'],['pr-cut','RVESV/BSA']]){
+ const t=(cache[id].find(c=>c.cap.startsWith('Supporting'))||{}).txt||'';rec(1,`MK-${id}-${mk}`,id,mk,'marker listed','eval18 thresholds carried over',t.includes(mk)?'present':'missing',t.includes(mk))}
 // no calculator inputs anywhere on valve pages
 for(const id of ['ar-cut','as-cut','mr-cut','tr-cut','pr-cut','ms-cut','ts-cut','ps-cut']){await H.open(id);const n=await p.$$eval('.app input,.app select',a=>a.length);rec(1,`NOINPUT-${id}`,id,'valve page','no inputs','owner: tables, not calculators',n,n===0)}
 // tabs
@@ -72,4 +72,8 @@ for(const [old,exp] of [['ar-calc','ar-cut'],['mr-calc','mr-cut'],['sten-calc','
  rec(1,'SCAN-no-valve','scan','aortic flows + LV EDV','only LV EDV mapped','no valve calculator to fill',JSON.stringify(ks),ks.includes('lvedv')&&!ks.some(k=>/^ao(fwd|rev)$/.test(k)))}
 // echo source DOIs listed on each page
 for(const [id,d] of [['ar-cut','10.1161/CIR.0000000000000923'],['mr-cut','10.1016/j.echo.2017.01.007'],['tr-cut','10.1093/ehjci/jex139'],['ps-cut','10.1016/j.echo.2008.11.029']]){await H.open(id);const h=await p.evaluate(()=>document.querySelector('.app').innerHTML);rec(1,`DOI-${id}`,id,'echo sources',d,'citation present',h.includes(d)?'present':'missing',h.includes(d))}
+// eval20: every citation resolves to a numbered reference with a DOI; no long source text under rows
+for(const id of ['ar-cut','as-cut','mr-cut','tr-cut','pr-cut','ms-cut','ts-cut','ps-cut']){await H.open(id);const o=await p.evaluate(()=>{const c=[...document.querySelectorAll('[data-cite]')];const bad=c.filter(a=>{const li=document.getElementById(a.getAttribute('href').slice(1));return !li||!li.querySelector('a[href^="https://doi.org/10."]')});const refs=document.querySelectorAll('.reflist li').length;const long=[...document.querySelectorAll('tr.csrc')].length;return {cites:c.length,bad:bad.length,refs,long}});
+ rec(1,`REF-${id}`,id,'citations','all link to a reference with a DOI; no source paragraphs','owner: citations only, DOIs at page end',JSON.stringify(o),o.cites>0&&o.bad===0&&o.refs>0&&o.long===0)}
+{await H.open('ar-cut');await p.evaluate(()=>document.querySelector('[data-cite]').click());await p.waitForTimeout(600);const h=await p.evaluate(()=>location.hash);rec(1,'REF-click-keeps-page','ar-cut','tap a citation','page address unchanged','scroll only',h,h==='#ar-cut')}
 }
