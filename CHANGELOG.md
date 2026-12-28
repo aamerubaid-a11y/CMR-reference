@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12-eval18 (build cmr-ref-04917c7d3c; branch release/2026.12-eval18; NOT deployed, awaiting owner approval)
+## 2026.12-eval18 (build cmr-ref-04917c7d3c; deployed 28 Dec 2026 22:27 UTC at ce9e80d; rollback point 657fd74 = eval17)
 End-to-end review (technical, scientific, CMR-reader, aesthetic). All existing include/exclude decisions kept.
 - Wording: out-of-population grades now say "Applied outside the population it was derived in (…)"; the "at the owner's request" phrase is removed from public text. "Grading (draft)" section renamed "Grading thresholds and sources". Kang band labels made exact ("mild >90 to <130", "moderate 150 to <200").
 - New outcome or quantification references (abstracts checked in PubMed):

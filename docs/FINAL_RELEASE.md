@@ -1,3 +1,7 @@
+# Deployed: 2026.12-eval18
+
+Owner approved "Deploy" on 28 Dec 2026. Merge commit ce9e80d, GitHub Pages deployment 8915959158 succeeded 22:27 UTC. Rollback point 657fd74 (eval17).
+
 # Final evaluation release: 2026.12-eval13
 
 See PUBLIC_RELEASE_REVIEW.md for the public-release decision and open questions.
