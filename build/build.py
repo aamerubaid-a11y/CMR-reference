@@ -41,9 +41,20 @@ head=f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 {title.strip()}
 <meta name="description" content="CMR normal values (SCMR 2025), outcome-based severity grading and calculators. Works offline.">
 <meta name="theme-color" content="#1c2559">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CMR Reference">
+<meta property="og:description" content="Free cardiac MRI reference for clinicians: SCMR 2025 normal values, outcome-based severity grading with sources, and calculators. Works offline. Evaluation release.">
+<meta property="og:url" content="https://aamerubaid-a11y.github.io/CMR-reference/">
+<meta property="og:image" content="https://aamerubaid-a11y.github.io/CMR-reference/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CMR Reference: SCMR 2025 normal values, outcome-based grading and calculators">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -65,7 +76,7 @@ O=os.path.join(D,'ocr');shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'/lang
 N=os.path.join(S,'ocrpkg/node_modules')
 for a,b in [('tesseract.js/dist/tesseract.min.js','tesseract.min.js'),('tesseract.js/dist/worker.min.js','worker.min.js'),('tesseract.js-core/tesseract-core-simd-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js'),('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz','lang/eng.traineddata.gz')]:
     shutil.copy(os.path.join(N,a),os.path.join(O,b))
-json.dump({"name":"CMR Reference","short_name":"CMR Ref","description":"CMR normal values, severity grading and calculators","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f1f1f6","theme_color":"#1c2559",
+json.dump({"name":"CMR Reference","short_name":"CMR Ref","description":"CMR normal values, severity grading and calculators","id":"./","lang":"en","dir":"ltr","categories":["medical","education","utilities"],"start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#f1f1f6","theme_color":"#1c2559",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(os.path.join(D,'manifest.webmanifest'),'w'),indent=1)
 open(os.path.join(D,'sw.js'),'w').write(f"""// CMR Reference service worker: caches the whole app for offline use
 const CACHE='cmr-ref-{ver}';

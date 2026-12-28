@@ -2,10 +2,18 @@
  "name": "CMR Reference",
  "short_name": "CMR Ref",
  "description": "CMR normal values, severity grading and calculators",
+ "id": "./",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "medical",
+  "education",
+  "utilities"
+ ],
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
+ "orientation": "any",
  "background_color": "#f1f1f6",
  "theme_color": "#1c2559",
  "icons": [

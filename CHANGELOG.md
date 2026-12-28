@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12-eval18 (build cmr-ref-04917c7d3c; branch release/2026.12-eval18; NOT deployed, awaiting owner approval)
+End-to-end review (technical, scientific, CMR-reader, aesthetic). All existing include/exclude decisions kept.
+- Wording: out-of-population grades now say "Applied outside the population it was derived in (…)"; the "at the owner's request" phrase is removed from public text. "Grading (draft)" section renamed "Grading thresholds and sources". Kang band labels made exact ("mild >90 to <130", "moderate 150 to <200").
+- New outcome or quantification references (abstracts checked in PubMed):
+  - TR: liver ECV tertiles 32.5% / 41.3% (Villar-Calle 2026, n=234, doi 10.1161/CIRCIMAGING.125.018988); RV free-wall longitudinal strain magnitude ≤16% vs >16% (Romano 2021, n=544 severe functional TR, doi 10.1016/j.jcmg.2021.02.009). Seo 2023 (TRF, continuous HR) and Park 2016 (RVEF, continuous HR) added to evidence only; no threshold invented.
+  - MR: expected LVEDV fall after correction = RVol ÷ LVEF (Uretsky 2020, doi 10.1016/j.amjcard.2020.02.045), shown as an estimate, not a grade.
+  - AR: "After TAVI" option; RF <14% vs ≥14% for paravalvular AR (Salaun 2016, doi 10.1093/ehjci/jev177; agreement with echo, not outcome); RVol not graded after TAVI; native-AR LV grades labelled "derived in native AR". Merten 2013 added.
+  - AS: LGE outcome HRs (Dweck 2011, doi 10.1016/j.jacc.2011.03.064; Barone-Rochette 2014, doi 10.1016/j.jacc.2014.02.612); post-AVR ECV note (Treibel 2018, doi 10.1016/j.jacc.2017.12.035).
+- Usability: valve calculators offer "Use values from the LV/RV pages" (fills only empty, visible fields; nothing stored).
+- Wide screens (≥1500 px): results sit in a sticky column beside the inputs. Below 1500 px the layout is unchanged.
+- Hardening and sharing: Content-Security-Policy and no-referrer meta (OCR verified under it); Open Graph / Twitter preview with og-image.png; manifest id, lang, categories and orientation "any" (iPad landscape); noscript message.
+- Checks (Chromium): suite2 319/0 (21 added in tests/eval18.js; 5 label checks updated), sweep 119/0, scan_flow 7/7, OCR under CSP clean (tests/csp_ocr.js), http_console clean with no external requests, sw_offline pass, sw_update eval17 → eval18 pass, aorta_sweep no mismatch, axe 20 states plus 1600/1920/390 wide-layout states no violations, fuzz 18 pages clean, original suite 26/51 unchanged.
+
 ## 2026.12-eval17 (build cmr-ref-56cd39dc15)
 - Valve references from Mehmood et al., EHJ Valvular Struct Heart Dis 2026 (doi 10.1093/ehjvshd/xwag095), checked against PubMed (owner request):
   - AR: Bali 2026 meta-analysis (RF >33%, pooled HR 4.12; doi 10.1093/ehjci/jeaf349) and Harris 2017 (RVol >50 mL, n=29 AR; doi 10.1016/j.amjcard.2016.12.017) added as supporting references; grading unchanged (RF ≥32%, Polte RVol).
