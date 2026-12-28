@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12-eval19 (build cmr-ref-f8b84f1313; branch release/2026.12-eval19; NOT deployed, awaiting owner review)
+## 2026.12-eval19 (build cmr-ref-f8b84f1313; deployed 28 Dec 2026 23:07 UTC at 186fe53; rollback point 0896e77 = eval18)
 Owner request (28 Dec 2026): replace the valve calculators with cutoff tables, CMR first, echo alongside, "No CMR grading" where none exists.
 - Each valve page (aortic, mitral, tricuspid, pulmonic) now opens on a Cutoffs tab with the same two-row layout (Cutoffs | Evidence, then Regurgitation | Stenosis). Every lesion page shows: CMR cutoffs (mild / moderate / severe, with the source under each row), outcome-linked CMR markers with the population they were derived in, echo cutoffs for comparison, and how to measure on CMR with echo source DOIs.
 - CMR thresholds and sources are exactly those the eval18 calculators used (no threshold added, changed or dropped).
