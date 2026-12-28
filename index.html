@@ -241,6 +241,33 @@ details.notes .ref{display:block;padding:0 12px 10px}
 .tbl.nums td{font-family:var(--mono);white-space:nowrap}
 .tbl:not(.nums){table-layout:fixed}
 .tbl:not(.nums) thead th{white-space:normal}
+.cutlead{margin:2px 2px 14px;font-size:14.5px;line-height:1.5;color:var(--fg)}
+.tbl.cut{table-layout:fixed}
+.tbl.cut th[scope=col]:first-child{width:31%}
+@media (min-width:700px){.tbl.cut th[scope=col]:first-child{width:36%}.tbl.cut td{font-size:13.5px}}
+.tbl.cut td{font-family:inherit;font-variant-numeric:tabular-nums;font-size:13px;white-space:normal;overflow-wrap:break-word;padding-left:6px;padding-right:6px}
+.tbl.cut thead th{font-size:10.5px;letter-spacing:.03em;padding-left:6px;padding-right:6px;white-space:normal}
+.tbl.cut th[scope=row]{padding-right:6px}
+.tbl.cut tbody th[scope=row]{font-size:13.5px;line-height:1.35}
+.tbl.cut tr:has(+tr.csrc)>*{border-bottom:0;padding-bottom:3px}
+.tbl.cut tr.csrc td,.tbl.cut tr.cnote td{font-family:inherit;font-size:12px;line-height:1.45;color:var(--muted);padding-top:0}
+.tbl.cut tr.cnote td{padding-top:9px;font-style:italic}
+.tbl.cut td[data-sev]{font-weight:650}
+.tbl.cut td.dash{color:var(--muted)}
+.tbl.cut td.nocmr{font-family:inherit;font-style:italic;color:var(--muted)}
+.cutcard.echo .tbl.cut td[data-sev]{font-weight:500}
+.cutcard.echo h3{color:var(--muted)}
+.mklist{list-style:none;margin:0;padding:0}
+.mklist li{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mklist li:last-child{border-bottom:0}
+.mklist b{font-size:14px;font-weight:600}
+.mklist span{font-size:13.5px;font-variant-numeric:tabular-nums}
+.mklist small{font-size:12px;color:var(--muted);line-height:1.45}
+.cnote2{font-size:12.5px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.howl{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5}
+.howl li{margin:4px 0}
+.howl a{overflow-wrap:anywhere}
+
 .tbl:not(.nums) td,.tbl:not(.nums) tbody th{overflow-wrap:anywhere}
 .tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
 .tbl tr.sub th{background:var(--accent-soft);color:var(--accent);font-family:var(--display);font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-bottom:0;border-radius:8px}
@@ -353,8 +380,6 @@ details.inter{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 /* sticky result summary above the bottom bar (phones) */
 #rsum{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;max-width:604px;margin:0 auto;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);font:13px var(--body,inherit);text-align:left;cursor:pointer}
 #rsum[hidden]{display:none}
-.usech{display:block;width:100%;text-align:left;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--accent);font:600 13.5px/1.35 var(--body,inherit);cursor:pointer}
-.usech:hover{border-style:solid}
 
 #rsum .si{display:inline-flex;gap:6px;align-items:center}
 #rsum .si b{font-weight:600}
@@ -408,7 +433,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval18 (evaluation release)';
+const APP_VERSION='2026.12-eval19 (evaluation release)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -490,20 +515,19 @@ const ITEMS=[
  {id:'ao-thor',sec:'ao',kind:'table',title:'Thoracic aorta levels',sub:'Ascending and descending · Tables 64, 66',
   head:['Level','Men','Women'],rows:[['All ages, cross-sectional bSSFP (Table 64)',null,null],['Ascending aorta (mm)','26.7 ± 3.9 (19–35)','25.5 ± 3.7 (18–33)'],['Proximal descending (mm)','20.6 ± 2.8 (15–26)','18.9 ± 2.0 (15–23)'],['Distal descending (mm)','17.6 ± 2.6 (12–23)','16.4 ± 2.0 (12–20)'],['Young adults 25–35, black-blood 3D (Table 66)',null,null],['Descending, luminal diameter (mm)','19 (17–21)','17 (16–19)'],['Descending, total diameter (mm)','22 (20–24)','20 (19–22)'],['Descending, luminal area (cm²)','2.9 (2.2–3.5)','2.3 (2.0–2.8)'],['Descending, wall thickness (mm)','1.5 (1.4–1.8)','1.5 (1.4–1.9)']],
   table:'Tables 64 and 66',howto:['Table 64 values are mean ± SD (lower–upper limit), from cross-sectional bSSFP at diastole in 447 adults aged 19–70.','Table 66 values are median (10th–90th percentile) in 124 young adults aged 25–35.','Measure on double-oblique reformats perpendicular to the centerline, with ECG gating. Use outer diameter for aneurysms and inner diameter for narrowing.'],keys:'thoracic aorta descending ascending wall thickness'},
- {id:'valves',sec:'valves',kind:'table',title:'Valve disease grading',sub:'Table 57 · AR, MR, TR from CMR outcome studies',
-  head:['Parameter','Mild / moderate','Severe'],rows:[['Aortic stenosis',null,null],['Peak velocity, PC (m/s)','Mild >1.65 (CMR, Kany 2025)','≥4 echo; PC under-reads, <4 does not exclude'],['Mean gradient, PC (mmHg)','Mild >4.9 (CMR, Kany 2025)','≥40 (ACC/AHA 2020 Table 13); PC can underestimate'],['Planimetric AVA (cm²)','>1.0 does not exclude severe (CMR planimetry reads about 15% larger than TEE)','≤1.0 (SCMR Table 57, adapted from echo)'],['AVA/BSA (cm²/m²)','—','≤0.6 (echo)'],['Aortic regurgitation (CMR outcome studies)',null,null],['Regurgitant fraction (%)','Mild <15 · intermediate 15 to <32','≥32: associated with death or HF events (Hashimoto 2022, chronic ≥moderate AR)'],['Regurgitant volume (mL/beat)','≤40 (direct flow)','>40 direct · >62 indirect (Polte 2017)'],['LVESV/BSA (mL/m²)','<45','≥45 high risk (no or minimal symptoms)'],['LVEDV (mL)','≤246','>246 progression to surgery'],['Primary mitral regurgitation (CMR outcome studies)',null,null],['Regurgitant fraction (%)','Mild <20 · intermediate 20–40','>40'],['Regurgitant volume (mL)','≤55','>55 (≥60 mortality)'],['Secondary mitral regurgitation, LVEF <50% (CMR outcome studies)',null,null],['Regurgitant fraction (%)','Mild <20 · Mod 20–34','≥35'],['Regurgitant volume (mL)','Not graded','Not graded'],['Tricuspid regurgitation (CMR outcome studies)',null,null],['TR fraction (%), risk strata','Below 20 · elevated risk 20 to <40','High risk ≥40 (highest ≥50)'],['TR volume (mL)','<35 · elevated 35–44','≥45 highest risk'],['Pulmonic regurgitation (consensus)',null,null],['Regurgitant fraction (%)','Mild <20 · Mod 20–40','>40'],['Other',null,null],['Mitral stenosis, CMR planimetric area (cm²)','≥1.65','<1.65 ≈ cath ≤1.5 (Djavidani 2005); very severe ≤1.0 echo only'],['Mitral stenosis, pressure half-time (ms)','Not graded on CMR','Not graded on CMR'],['Pulmonic stenosis, peak velocity (m/s)','≤4: not graded','>4 (SCMR Table 57); 2D PC under-reads'],['RVOT conduit minimal diameter (mm)','≥18','<18 obstruction likely (Martinez 1992)'],['Tricuspid stenosis, area (cm²)','—','≤1.0, mean gradient ≥5 (echo; no CMR data)'],['RV mass/volume, repaired TOF (g/mL)','<0.45','≥0.45 death/VT risk (INDICATOR)']],
-  table:'Table 57',howto:['Aortic regurgitation uses CMR outcome studies: regurgitant fraction ≥32% (Hashimoto 2022; Myerson 2012 >33%), LVESVi ≥45 mL/m² (Hashimoto), LVEDV >246 mL (Myerson) and regurgitant volume >40 mL by direct flow (Polte 2017; the Myerson volume cutoff is not in its abstract and is reported inconsistently, so it is not used). Mild <15% is from Steeds & Myerson 2020; the moderate band is not outcome-derived. The SCMR Table 57 echo values (RF ≥50%, RVol ≥60 mL, EROA ≥0.30 cm²) are replaced. See the aortic regurgitation calculator.','Mitral regurgitation uses CMR outcome studies (LV stroke volume − aortic forward flow): primary severe RF >40% / RVol >55 mL (Myerson 2016), RVol ≥60 mL for mortality (Penicka 2018), mild <20% from Steeds & Myerson 2020 (moderate is the gap, not outcome-derived); secondary RF ≥20% moderate and ≥35% severe (Wang 2023). EROA is an echo measure and is not used. See the mitral regurgitation calculator.','Tricuspid regurgitation uses CMR outcome studies (indirect method): TRF 20% and 40% from Margonato 2025, ≥50% / ≥45 mL highest risk from Zhan 2020. Pulmonic regurgitation uses the ASE 2017 CMR consensus (not outcome-derived); in repaired tetralogy see the RV page. See the tricuspid regurgitation calculator.','Stenosis: no CMR cutoff for any valve is outcome-validated. CMR-specific numbers shown are agreement-based (MS <1.65 cm²; conduit <18 mm) or from UK Biobank mild AS (Kany 2025). Phase contrast under-reads velocity and gradient, so a low value never excludes severe stenosis. See the stenosis calculators.','All other grades are borrowed from echocardiography (2014/2017 AHA/ACC valve guidelines), not derived from CMR outcome data.','CMR-specific regurgitation thresholds are a priority for the outcomes layer of this app.'],keys:'valve regurgitation stenosis mitral aortic tricuspid grading severity'},
  {id:'t1',sec:'tissue',kind:'table',title:'Native T1 and ECV',sub:'Mid-ventricular septum · Tables 89, 90',
   head:['Field · vendor · sequence','Native T1 LL–UL (ms)','ECV LL–UL (%)'],rows:[['1.5T',null,null],['GE · MOLLI 3(3)3(3)5b','956–1098','—'],['Philips · MOLLI 3b(2s)5b','884–1064','—'],['Philips · MOLLI 3(3)3(3)5b','911–1023','15.9–39.5'],['Siemens · MOLLI 5b(4b)2b','933–1059','—'],['Siemens · MOLLI 5s(3s)3s','946–1102','21.9–32.7'],['Siemens · MOLLI 3(3)3(3)5b','883–1020','19.0–31.0'],['Siemens · ShMOLLI','874–1034','22.4–34.4'],['Siemens · SASHA','1054–1234','18.3–29.9'],['3T',null,null],['Philips · MOLLI 3(3)3(3)5b','1011–1103','—'],['Siemens · MOLLI 5s(3s)3s','1138–1289','22.5–32.1'],['Siemens · MOLLI 5b(3s)3b','1126–1234','—'],['Siemens · ShMOLLI','1035–1215','19.6–29.6'],['Siemens · SASHA','1408–1580','16.2–23.4']],
   table:'Tables 89 and 90',howto:['Draw the ROI in the septum of a mid-cavity short-axis map, away from blood pool and adjacent tissue.','Values depend on field strength, vendor, sequence and software version. The paper is clear that each site should build its own reference range.','Draw blood hematocrit close to the scan for ECV.'],keys:'t1 mapping ecv extracellular volume molli shmolli sasha tissue'},
- {id:'ar-calc',sec:'valves',kind:'avcalc',title:'Aortic regurgitation calculator',sub:'RF, RVol, LV remodeling · outcome-based',keys:'aortic regurgitation ar regurgitant fraction volume phase contrast lvesvi malahfji myerson severity'},
- {id:'as-calc',sec:'valves',kind:'avcalc',title:'Aortic stenosis calculator',sub:'Planimetry, flow, myocardium',keys:'aortic stenosis as valve area planimetry velocity gradient stroke volume low flow lge ecv severity'},
- {id:'mr-calc',sec:'valves',kind:'avcalc',title:'Mitral regurgitation calculator',sub:'Primary and secondary MR · MVP',keys:'mitral regurgitation mr primary secondary functional regurgitant fraction volume myerson penicka wang mvp prolapse annular disjunction lge'},
+ {id:'ar-cut',sec:'valves',kind:'cut',title:'Aortic regurgitation cutoffs',sub:'CMR RF and RVol bands · echo for comparison',keys:'aortic regurgitation ar regurgitant fraction volume phase contrast lvesvi tavi paravalvular hashimoto myerson polte severity cutoff mild moderate severe echo'},
+ {id:'as-cut',sec:'valves',kind:'cut',title:'Aortic stenosis cutoffs',sub:'Planimetry, PC velocity and gradient · echo',keys:'aortic stenosis as valve area planimetry velocity gradient stroke volume low flow lge ecv severity cutoff echo'},
+ {id:'mr-cut',sec:'valves',kind:'cut',title:'Mitral regurgitation cutoffs',sub:'Primary and secondary MR · echo',keys:'mitral regurgitation mr primary secondary functional regurgitant fraction volume myerson penicka wang mvp prolapse annular disjunction lge cutoff echo'},
+ {id:'tr-cut',sec:'valves',kind:'cut',title:'Tricuspid regurgitation cutoffs',sub:'TRF risk strata, RV markers · echo',keys:'tricuspid regurgitation tr regurgitant fraction volume margonato zhan hinojar effective rvef liver ecv massive torrential cutoff echo'},
+ {id:'pr-cut',sec:'valves',kind:'cut',title:'Pulmonic regurgitation cutoffs',sub:'PR fraction · repaired TOF · echo',keys:'pulmonic pulmonary regurgitation pr regurgitant fraction tetralogy fallot tof pvr rvedvi rvesvi geva cutoff echo'},
+ {id:'ms-cut',sec:'valves',kind:'cut',title:'Mitral stenosis cutoffs',sub:'Planimetry · echo',keys:'mitral stenosis ms planimetry valve area pressure half time djavidani cutoff echo'},
+ {id:'ts-cut',sec:'valves',kind:'cut',title:'Tricuspid stenosis cutoffs',sub:'Echo only',keys:'tricuspid stenosis ts cutoff echo'},
+ {id:'ps-cut',sec:'valves',kind:'cut',title:'Pulmonic stenosis cutoffs',sub:'PC velocity, conduit · echo',keys:'pulmonic pulmonary stenosis ps rvot conduit velocity cutoff echo'},
  {id:'mr-ev',sec:'valves',kind:'evidence',title:'Mitral valve: evidence',sub:'Outcome studies, thresholds, critiques',keys:'mitral regurgitation evidence outcome myerson penicka wang mvp'},
- {id:'pr-calc',sec:'valves',kind:'avcalc',title:'Pulmonic regurgitation calculator',sub:'PR fraction, RV volumes · repaired TOF',keys:'pulmonic pulmonary regurgitation pr regurgitant fraction volume tetralogy fallot tof rvot valve replacement pvr rvedvi rvesvi geva phase contrast'},
- {id:'tr-calc',sec:'valves',kind:'avcalc',title:'Tricuspid regurgitation calculator',sub:'TRF, RV coupling, RA, liver ECV',keys:'tricuspid regurgitation tr regurgitant fraction volume margonato zhan hinojar effective rvef forward stroke volume liver ecv'},
  {id:'tr-ev',sec:'valves',kind:'evidence',title:'Tricuspid valve: evidence',sub:'Outcome studies, thresholds, critiques',keys:'tricuspid regurgitation evidence outcome margonato zhan wang hinojar teer'},
- {id:'sten-calc',sec:'valves',kind:'avcalc',title:'Mitral, pulmonic and tricuspid stenosis',sub:'Planimetry, phase contrast, RV load',keys:'mitral stenosis pulmonic pulmonary stenosis rvot conduit tricuspid stenosis planimetry pressure half time djavidani indicator'},
  {id:'av-ev',sec:'valves',kind:'evidence',title:'Aortic valve: evidence',sub:'Outcome studies, thresholds, critiques',keys:'aortic valve regurgitation stenosis evidence outcome evolved myerson malahfji'},
  {id:'ecv',sec:'tissue',kind:'ecvcalc',title:'ECV calculator',sub:'0.55, 1.5 and 3 T · measured hematocrit',keys:'ecv extracellular volume t1 mapping hematocrit partition coefficient lambda 0.55 1.5 3 tesla'},
  {id:'iron',sec:'tissue',kind:'iron',title:'Iron overload calculator',sub:'Cardiac and liver iron from T2* / R2*',
@@ -514,10 +538,10 @@ const ITEMS=[
 ];
 const SECTIONS=[['lv','Left Ventricle'],['rv','Right Ventricle'],['la','Left Atrium'],['ra','Right Atrium'],['ao','Aorta'],['valves','Valves'],['tissue','Tissue Mapping']];
 
-const VG={aortic:{id:'aortic-valve',title:'Aortic valve',sub:'Regurgitation · stenosis · evidence',tabs:[['Regurgitation','ar-calc'],['Stenosis','as-calc'],['Evidence','av-ev']]},
- mitral:{id:'mitral-valve',title:'Mitral valve',sub:'Regurgitation · stenosis · evidence',tabs:[['Regurgitation','mr-calc'],['Stenosis','sten-calc','ms'],['Evidence','mr-ev']]},
- tricuspid:{id:'tricuspid-valve',title:'Tricuspid valve',sub:'Regurgitation · stenosis · evidence',tabs:[['Regurgitation','tr-calc'],['Stenosis','sten-calc','ts'],['Evidence','tr-ev']]},
- pulmonic:{id:'pulmonic-valve',title:'Pulmonic valve',sub:'Regurgitation · stenosis · RVOT and conduit',tabs:[['Regurgitation','pr-calc'],['Stenosis','sten-calc','ps']]},
+const VG={aortic:{id:'aortic-valve',title:'Aortic valve',sub:'Cutoff tables: regurgitation · stenosis · evidence',tabs:[['Regurgitation','ar-cut'],['Stenosis','as-cut'],['Evidence','av-ev']]},
+ mitral:{id:'mitral-valve',title:'Mitral valve',sub:'Cutoff tables: regurgitation · stenosis · evidence',tabs:[['Regurgitation','mr-cut'],['Stenosis','ms-cut'],['Evidence','mr-ev']]},
+ tricuspid:{id:'tricuspid-valve',title:'Tricuspid valve',sub:'Cutoff tables: regurgitation · stenosis · evidence',tabs:[['Regurgitation','tr-cut'],['Stenosis','ts-cut'],['Evidence','tr-ev']]},
+ pulmonic:{id:'pulmonic-valve',title:'Pulmonic valve',sub:'Cutoff tables: regurgitation · stenosis · RVOT and conduit',tabs:[['Regurgitation','pr-cut'],['Stenosis','ps-cut']]},
  lv:{own:1,tabs:[['Calculate','lv-vol'],['Evidence','lv-ev']]},
  rv:{own:1,tabs:[['Calculate','rv-vol'],['Evidence','rv-ev']]},
  la:{own:1,tabs:[['Calculate','la-vol'],['Evidence','la-ev']]},
@@ -527,22 +551,24 @@ const VG={aortic:{id:'aortic-valve',title:'Aortic valve',sub:'Regurgitation · s
  if(g.id==='pulmonic-valve')keys+=' pulmonic pulmonary valve stenosis rvot conduit tetralogy';
  ITEMS.push({id:g.id,sec:'valves',kind:'valvegroup',title:g.title,sub:g.sub,keys:g.title.toLowerCase()+' '+keys})}
  ITEMS.forEach(i=>{if(subs.has(i.id))i.hide=true})})();
-function vgOf(id){if(id==='sten-calc'){const v=avState['sten-calc'].v;return Object.values(VG).find(g=>g.tabs.some(t=>t[1]==='sten-calc'&&t[2]===v))}return Object.values(VG).find(g=>g.tabs.some(t=>t[1]===id))}
-function resolveId(id){const g=Object.values(VG).find(g=>g.id===id);if(g){const t=g.tabs[0];if(t[2])avState['sten-calc'].v=t[2];return t[1]}return id}
+function vgOf(id){return Object.values(VG).find(g=>g.tabs.some(t=>t[1]===id))}
+const LEGACY={'ar-calc':'ar-cut','as-calc':'as-cut','mr-calc':'mr-cut','tr-calc':'tr-cut','pr-calc':'pr-cut','sten-calc':'ms-cut','valves':'ar-cut'};
+function resolveId(id){id=LEGACY[id]||id;const g=Object.values(VG).find(g=>g.id===id);if(g)return g.tabs[0][1];return id}
 function vgWrap(h,id){const g=vgOf(id);if(!g)return h;if(!g.own)h=h.replace(/<h2>.*?<\/h2>/,'<h2>'+g.title+'</h2>');
- if(g.tabs.length>1){const sv=avState['sten-calc'].v;const isOn=([l,sid,v])=>sid===id&&(!v||sv===v);
+ if(g.tabs.length>1){const isOn=([l,sid])=>sid===id;
   const ev=g.tabs.filter(t=>/^(Evidence|Reference tables)$/.test(t[0])),calc=g.tabs.filter(t=>!ev.includes(t));
-  const btn=(t,lab,on)=>`<button role="tab" aria-selected="${on}" data-vtab="${t[1]}" ${t[2]?`data-vv="${t[2]}"`:''} class="${on?'on':''}">${lab}</button>`;
+  const btn=(t,lab,on)=>`<button role="tab" aria-selected="${on}" data-vtab="${t[1]}" class="${on?'on':''}">${lab}</button>`;
   let bar;
   if(calc.length>1){const cur=calc.find(isOn),onCalc=!!cur;
-   bar='<div class="seg vtabs" role="tablist">'+btn(cur||calc[0],'Calculate',onCalc)+ev.map(t=>btn(t,t[0],isOn(t))).join('')+'</div>';
-   if(onCalc)bar+='<div class="seg vsub" role="group" aria-label="Lesion">'+calc.map(t=>`<button data-vtab="${t[1]}" ${t[2]?`data-vv="${t[2]}"`:''} aria-pressed="${isOn(t)}" class="${isOn(t)?'on':''}">${t[0]}</button>`).join('')+'</div>'}
+   bar='<div class="seg vtabs" role="tablist">'+btn(cur||calc[0],g.own?'Calculate':'Cutoffs',onCalc)+ev.map(t=>btn(t,t[0],isOn(t))).join('')+'</div>';
+   if(onCalc)bar+='<div class="seg vsub" role="group" aria-label="Lesion">'+calc.map(t=>`<button data-vtab="${t[1]}" aria-pressed="${isOn(t)}" class="${isOn(t)?'on':''}">${t[0]}</button>`).join('')+'</div>'}
   else bar='<div class="seg vtabs" role="tablist">'+g.tabs.map(t=>btn(t,t[0],isOn(t))).join('')+'</div>';
   h=h.replace('<div class="wrap">','<div class="wrap">'+bar)}return h}
 
 // favorites
 const CASE={sex:'',bsa:''}; // current case: sex '' = not selected, 'm','f' adult (≥18 y, the SCMR adult study age range), 'p' under 18 (no adult reference)
 let favs=[];try{favs=JSON.parse(localStorage.getItem('cmr-favs')||'[]')}catch(e){favs=[]}
+favs=[...new Set(favs.map(x=>({'ar-calc':'aortic-valve','as-calc':'aortic-valve','mr-calc':'mitral-valve','tr-calc':'tricuspid-valve','pr-calc':'pulmonic-valve','sten-calc':'mitral-valve','valves':'aortic-valve'})[x]||x))];
 const saveFavs=()=>{try{localStorage.setItem('cmr-favs',JSON.stringify(favs))}catch(e){}};
 const isFav=id=>favs.includes(id);
 function toggleFav(id){const had=document.activeElement&&document.activeElement.matches&&document.activeElement.matches('[data-fav]');favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];saveFavs();render();if(had){const b=document.querySelector('[data-fav="'+id+'"]');if(b)b.focus()}}
@@ -570,9 +596,9 @@ const SICON={lv:HEART4('lv'),rv:HEART4('rv'),la:HEART4('la'),ra:HEART4('ra'),
  tissue:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="6.5" fill="currentColor" fill-opacity=".35"/><path d="M18 5v6.5M18 24.5V31M5 18h6.5M24.5 18H31" stroke-linecap="round"/></svg>'};
 const QUICK=[['lv-vol','LV'],['rv-vol','RV'],['la-vol','LA'],['ra-vol','RA'],['ao-calc','Ao z'],['aortic-valve','AV'],['mitral-valve','MV'],['tricuspid-valve','TV'],['pulmonic-valve','PV'],['ecv','ECV'],['iron','T2*']];
 const CGROUPS=[['Chambers',['lv-vol','rv-vol','la-vol','ra-vol']],['Valves',['aortic-valve','mitral-valve','tricuspid-valve','pulmonic-valve']],['Tissue',['ecv','iron']],['Aorta',['ao-calc']]];
-const QGROUPS=[['Chambers',['lv-vol','rv-vol','la-vol','ra-vol']],['Valves',['aortic-valve','mitral-valve','tricuspid-valve','pulmonic-valve']],['Tissue and aorta',['ecv','iron','ao-calc']]];
+const QGROUPS=[['Chambers',['lv-vol','rv-vol','la-vol','ra-vol']],['Valve cutoffs',['aortic-valve','mitral-valve','tricuspid-valve','pulmonic-valve']],['Tissue and aorta',['ecv','iron','ao-calc']]];
 const QT={'lv-vol':['LV','Volumes'],'rv-vol':['RV','Volumes'],'la-vol':['LA','Volumes'],'ra-vol':['RA','Volumes'],'aortic-valve':['AV','Aortic'],'mitral-valve':['MV','Mitral'],'tricuspid-valve':['TV','Tricuspid'],'pulmonic-valve':['PV','Pulmonic'],'ecv':['T1','T2 · ECV'],'iron':['T2*','Iron'],'ao-calc':['Ao','Size']};
-const QNAME={'lv-vol':'LV volumes','rv-vol':'RV volumes','la-vol':'LA volumes','ra-vol':'RA volumes','ao-calc':'Aortic size (z-score)','aortic-valve':'Aortic','mitral-valve':'Mitral','tricuspid-valve':'Tricuspid','pulmonic-valve':'Pulmonic','ecv':'T1, T2 and ECV','iron':'Iron (T2*)'};
+const QNAME={'lv-vol':'LV volumes','rv-vol':'RV volumes','la-vol':'LA volumes','ra-vol':'RA volumes','ao-calc':'Aortic size (z-score)','aortic-valve':'Aortic valve cutoffs','mitral-valve':'Mitral valve cutoffs','tricuspid-valve':'Tricuspid valve cutoffs','pulmonic-valve':'Pulmonic valve cutoffs','ecv':'T1, T2 and ECV','iron':'Iron (T2*)'};
 const SEARCH_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 function enhance(){app.querySelectorAll('table.tbl').forEach(t=>{const hs=t.querySelectorAll('thead th');if(!hs.length||hs[hs.length-1].textContent.trim()!=='Based on')return;hs[hs.length-1].remove();const n=hs.length-1;t.querySelectorAll('tbody tr').forEach(tr=>{const last=tr.lastElementChild;if(!last||tr.children.length<2)return;const b=document.createElement('tr');b.className='basis';const td=document.createElement('td');td.colSpan=n;td.innerHTML=last.innerHTML;b.appendChild(td);last.remove();tr.classList.add('hasb');tr.after(b)})});app.querySelectorAll('.card').forEach(c=>{if(c.id==='results')return;const refs=[...c.children].filter(e=>e.tagName==='SPAN'&&e.classList.contains('ref'));if(refs.length<2)return;const d=document.createElement('details');d.className='notes';const sm=document.createElement('summary');sm.textContent='Why these cutoffs: sources and caveats';d.appendChild(sm);c.insertBefore(d,refs[0]);refs.forEach(r=>d.appendChild(r))})}
 function header(withSearch){return `<div class="band"><div class="brand">${MARK}<div><h1>CMR Reference</h1><p>Normal values · grading · sources</p></div></div>${withSearch?`<div class="hsearch">${SEARCH_SVG}<input id="hq" type="search" placeholder="Search LVEF, TR fraction, ECV…" aria-label="Search"></div>`:''}</div>`}
@@ -580,6 +606,7 @@ function itemRow(it){const isT=(it.kind==='table'||it.kind==='evidence');const i
  return `<div class="item"><button type="button" class="open" data-open="${it.id}"><span class="ico ${isT?'':'calc'}" aria-hidden="true">${ic}</span><span class="t"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></span><span class="kind">${kd}</span></button><button type="button" class="fav ${isFav(it.id)?'on':''}" data-fav="${it.id}" aria-pressed="${isFav(it.id)?'true':'false'}" aria-label="Favorite: ${esc(it.title)}">${isFav(it.id)?HEART_ON:HEART}</button></div>`}
 
 let recents=[];try{recents=JSON.parse(localStorage.getItem('cmr-recent')||'[]')}catch(e){recents=[]}
+recents=recents.filter(x=>!/-calc$/.test(x)||x==='ao-calc');
 function pushRecent(id){const it=ITEMS.find(i=>i.id===id);if(!it||it.kind==='table'||it.kind==='evidence')return;recents=[id,...recents.filter(x=>x!==id)].slice(0,5);try{localStorage.setItem('cmr-recent',JSON.stringify(recents))}catch(e){}}
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(!current&&tab==='home')render()});
 function installTip(){let done=false;try{done=localStorage.getItem('cmr-tip')==='1'}catch(e){}
@@ -593,7 +620,7 @@ function home(){
  const rc=recents.filter(id=>ITEMS.some(i=>i.id===id));
  if(rc.length)h+=`<div class="eyebrow">Recent</div><div class="chips">${rc.map(id=>{const it=ITEMS.find(i=>i.id===id);return `<button class="chip" data-open="${id}">${esc(QNAME[id]||it.title)}</button>`}).join('')}</div>`;
  const fv=favs.filter(id=>ITEMS.some(i=>i.id===id));if(fv.length)h+=`<div class="eyebrow">Favorites</div><div class="chips">${fv.map(id=>{const it=ITEMS.find(i=>i.id===id);return `<button class="chip" data-open="${id}">${esc(QNAME[id]||it.title)}</button>`}).join('')}</div>`;
- h+=`<div class="eyebrow">Calculators</div><div class="cgrid">${QGROUPS.map(([g,ids])=>`<div class="qg" role="group" aria-label="${g}"><span class="qgn">${g}</span><div class="qtiles">${ids.map(id=>`<button class="qt" data-open="${id}" aria-label="${esc(QNAME[id])}"><b>${QT[id][0]}</b><small>${QT[id][1]}</small></button>`).join('')}</div></div>`).join('')}</div>`;
+ h+=`<div class="eyebrow">Calculators and valve cutoffs</div><div class="cgrid">${QGROUPS.map(([g,ids])=>`<div class="qg" role="group" aria-label="${g}"><span class="qgn">${g}</span><div class="qtiles">${ids.map(id=>`<button class="qt" data-open="${id}" aria-label="${esc(QNAME[id])}"><b>${QT[id][0]}</b><small>${QT[id][1]}</small></button>`).join('')}</div></div>`).join('')}</div>`;
  h+=`<div class="eyebrow">All pages by structure <span class="hint">calculators, reference tables and evidence</span></div>`;
  for(const [k,name] of SECTIONS){const its=ITEMS.filter(i=>i.sec===k&&!i.hide);const op=openSecs.includes(k);const nc=its.filter(i=>i.kind!=='table'&&i.kind!=='evidence').length;
   h+=`<div class="group ${op?'open':''}"><button data-sec="${k}" aria-expanded="${op}"><span class="sicon">${SICON[k]}</span><span class="gt"><b>${name}</b><small>${nc} calculator${nc===1?'':'s'} ${its.length-nc?` · ${its.length-nc} reference page${its.length-nc===1?'':'s'}`:''}</small></span>${CHEV}</button><div class="items">${its.map(itemRow).join('')}</div></div>`}
@@ -1252,221 +1279,7 @@ function ecvView(it){const st=ecvState;
  return h+'</div>'}
 
 // ---------- aortic valve calculators ----------
-const avState={'pr-calc':{m:'direct',fwd:'',rev:'',rvsv:'',lvsv:'',bsa:'',rvedv:'',rvesv:'',lvedv:''},'sten-calc':{v:'ms',mva:'',pht:'',mg:'',pv:'',cd:'',rvm:'',rvedv:''},'tr-calc':{m:'ind',rvsv:'',pf:'',bsa:'',rvedv:'',rvesv:'',lvedv:'',ra:'',rvfwls:'',lecv:'',lge:'',teer:''},'mr-calc':{t:'p',m:'std',lvsv:'',mi:'',fwd:'',bsa:'',edv:'',ef:'',laef:'',lge:'',mvp:'',mad:''},'ar-calc':{pv:'',m:'direct',fwd:'',rev:'',lvsv:'',pf:'',bsa:'',edv:'',esv:'',ef:'',hdr:'',lge:''},'as-calc':{ava:'',bsa:'',vmax:'',mg:'',sv:'',lge:'',ecv:'',post:''}};
 const AVP=(c,l)=>`<span class="pill ${c}">${l}</span>`;
-const VCUT={'Planimetric MVA (cine)':[1.65],'Peak velocity (PC)':[1.65,4,5],'Conduit minimal diameter':[18],'RV mass/volume ratio':[0.45],'PR fraction':[20,40],'TR fraction':[20,40,50],'TR volume':[35,45],
- 'Effective RVEF (forward flow ÷ RVEDV)':[25],'Forward SV ÷ RVESV':[0.57],'RVEDV/BSA':[100,150],'RVEF (total)':[50,60],'RV/LV EDV ratio':[1.27],'RACI (RA end-diastolic vol ÷ RVEDV)':[0.62],'Liver ECV':[32],
- 'Regurgitant fraction':[15,20,30,32,35,40],'Regurgitant volume':[40,55,60,62],'LVEDV/BSA':[100],'LA emptying fraction':[30],'LVESV/BSA':[45],'LVEDV':[246],'LVEF':[55],'Planimetric AVA':[1.0],'AVA/BSA':[0.6],'Mean gradient (PC)':[4.9,40],'SV/BSA':[35,45],'ECV':[27]};
-function avResults(id){const st=avState[id];const n=k=>parseFloat(st[k]);const bsa=n('bsa');const rows=[];
- const add=(l,u,v,pill,b)=>rows.push(`<div class="rrow"><div class="rl"><b>${l}</b><small>${u}</small></div><div class="rv${/^[\d.\-−]+$/.test(String(v))?'':' txt'}">${v}</div><div class="rs">${pill}<span class="ref">${b}</span></div></div>`);
- if(id==='sten-calc'){
-  if(st.v==='ms'){const a=Q(n('mva'),2);if(a>0)add('Planimetric MVA (cine)','cm²',D(a,2),a<1.65?AVP('hi','&lt;1.65: corresponds to cath MVA ≤1.5'):AVP('ok','≥1.65'),'Djavidani 2005 JACC (n=22; sens 89%, spec 75%). CMR reads about 5% larger than cath');
-   const ph=n('pht');if(ph>0){const x=220/ph;add('Pressure half-time (PC)','ms',D(ph,1),AVP('na','Not graded on CMR'),`Area by 220/PHT = ${x.toFixed(2)} cm² (echo formula). CMR pressure half-time is not validated against cath`)}
-   const g=n('mg');if(g>0)add('Mean gradient (PC)','mmHg',D(g,1),AVP('na','Not graded on CMR'),'PC-MRI underestimates mitral gradients vs Doppler; heart-rate dependent')}
-  else if(st.v==='ps'){const v=Q(n('pv'),1);if(v>0)add('Peak velocity (PC)','m/s',D(v,1),v>4?AVP('hi','Severe (&gt;4 m/s)'):AVP('na','≤4 m/s: not graded; PC may under-read'),'SCMR 2025 Table 57 (adapted from echo). 2D PC reads below Doppler');
-   const c=Q(n('cd'),1);if(c>0)add('Conduit minimal diameter','mm',D(c,1),c<18?AVP('hi','&lt;18 mm: obstruction likely'):AVP('ok','≥18 mm'),'Martinez/Mohiaddin 1992 (n=52; spin-echo; anatomic, not outcome-based; calcified obstruction can be missed)');
-   const m=n('rvm'),e=n('rvedv');if(m>0&&e>0){const x=Q(m/e,2);add('RV mass/volume ratio','g/mL',D(x,2),x>=0.45?AVP('hi','≥0.45: higher death/VT risk after PVR in repaired TOF'):AVP('ok','&lt;0.45'),'INDICATOR (Geva 2018, repaired TOF, n=452, HR 4.08); mixed pressure and volume load')}}
-  else rows.push('<div class="rnote"><span class="ref"><b>Tricuspid stenosis:</b> no CMR validation exists (case reports only). Use echo: mean gradient ≥5 mmHg, area ≤1.0 cm², pressure half-time ≥190 ms. CMR can show leaflet morphology, RA size and carcinoid or rheumatic involvement.</span></div>');
-}else if(id==='pr-calc'){const dir=st.m==='direct';let rv=null,rf=null;
-  if(dir){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)&&r<=f){rv=r;rf=r/f*100}
-   if(f>0&&r>f)rows.unshift('<div class="rnote alert" role="alert" data-bad="fwd,rev"><span class="ref"><b>Check inputs:</b> regurgitant volume is larger than forward flow, which would give a fraction above 100%. No result or grade is shown.</span></div>')}
-  else{const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a>=l){rv=a-l;rf=rv/a*100}}
-  if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
-  if(rf!=null){const g=rf>40?AVP('hi','Severe (&gt;40%)'):rf>=20?AVP('lo','Moderate (20–40%)'):AVP('ok','Mild (&lt;20%)');
-   add('PR fraction','%',D(rf,1),g,'Grading bands from the 2022 CMR native-regurgitation review (Frontiers CV Med): mild &lt;20, moderate 20–40, severe &gt;40. Convention from repaired-TOF studies; not outcome-derived')}
-  if(rv!=null)add('PR volume','mL',D(rv,1),AVP('na','Not graded'),'No CMR PR volume cutoff has been defined (same review)');
-  const bsa=n('bsa'),edv=n('rvedv'),esv=n('rvesv'),led=n('lvedv');
-  const NA=AVP('na','Not graded here');
-  if(bsa>0&&edv>0){const x=Q(edv/bsa,1);add('RVEDV/BSA','mL/m²',D(x,1),x>=160?AVP('hi','≥160: above the limit for RV normalisation after PVR (repaired TOF)'):AVP('ok','&lt;160: RV normalisation after PVR still expected (repaired TOF)'),'Oosterhof 2007 Circulation (71 adults with repaired TOF; RV size normalised after pulmonary valve replacement when RVEDVi was &lt;160 or RVESVi &lt;82 mL/m² before surgery; surrogate endpoint)')}
-  if(bsa>0&&esv>0){const x=Q(esv/bsa,1);add('RVESV/BSA','mL/m²',D(x,1),x>95?AVP('hi','&gt;95: higher risk of poor RV outcome and events after PVR (repaired TOF)'):x>=80?AVP('lo','80–95: above the favourable threshold for PVR timing (repaired TOF)'):AVP('ok','&lt;80: favourable RV outcome after PVR (repaired TOF)'),'Bokma 2016 Eur Heart J (65 with pre- and post-PVR CMR; RVESVi &lt;80: favourable mid-to-late RV outcome; &gt;95: suboptimal outcome and more death, VT or HF, HR 2.89). Bokma 2023: PVR linked to fewer deaths or VT when RVESVi &gt;80. Oosterhof 2007: &lt;82 for normalisation')}
-  if(edv>0&&esv>0&&edv>esv)add('RVEF','%',D(((edv-esv)/edv*100),1),NA,'');
-  if(bsa>0&&led>0)add('LVEDV/BSA','mL/m²',D((led/bsa),1),NA,'');
-  if(!dir){const a=n('rvsv'),l=n('lvsv');if(a>0&&l>0&&a<l)rows.unshift('<div class="rnote alert" role="alert" data-bad="rvsv,lvsv"><span class="ref"><b>Check inputs:</b> RV stroke volume is smaller than LV stroke volume, so no pulmonary regurgitation is calculated by the indirect method.</span></div>')}
- }else if(id==='tr-calc'){const rvsv=n('rvsv'),pf=n('pf'),rvedv=n('rvedv'),rvesv=n('rvesv');const ind=true;let rv=null,rf=null;
-  if(rvsv>0&&pf>0&&rvsv>=pf){rv=rvsv-pf;rf=rv/rvsv*100}
-  if(rvsv>0&&pf>0&&rvsv<pf)rows.unshift('<div class="rnote alert" role="alert" data-bad="rvsv,pf"><span class="ref"><b>Check inputs:</b> pulmonary forward flow is larger than RV stroke volume, so no tricuspid regurgitation is calculated.</span></div>')
-  if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
-  if(rf!=null){if(!ind)add('TR fraction','%',D(rf,1),AVP('na','Not graded (4D flow)'),'Cutoffs assume the indirect method; 4D flow reads ~16 mL higher, kappa ≤0.07');
-   else{const g=rf>=50?AVP('hi','Highest-risk stratum (≥50%)'):rf>=40?AVP('hi','High risk (≥40%)'):rf>=20?AVP('lo','Elevated risk (20 to &lt;40%)'):AVP('ok','Below the 20% risk threshold');
-    add('TR fraction','%',D(rf,1),g,rf>=50?'Zhan 2020 JACC (functional TR; highest-risk stratum)':rf>=20?'Margonato 2025 Circulation (hazard ratio &gt;1 from 20%, &gt;2 from 40%)':'Margonato 2025')}}
-  if(rv!=null&&ind)add('TR volume','mL',D(rv,1),rv>=45?AVP('hi','Highest risk (≥45 mL)'):rv>=35?AVP('lo','Elevated (35 to &lt;45 mL)'):AVP('ok','&lt;35 mL'),'Zhan 2020 ≥45; Wang 2021 ≥35. TRF governs when they disagree');
-  if(pf>0&&rvedv>0){const x=Q(pf/rvedv*100,1);add('Effective RVEF (forward flow ÷ RVEDV)','%',D(x,1),x<=25?AVP('hi','≤25%: higher mortality in ≥moderate functional TR'):AVP('ok','&gt;25%'),'Zhang 2026 JACC CVI (derivation n=453; external validation in 2 cohorts)')}
-  if(pf>0&&rvesv>0){const x=Q(pf/rvesv,2);add('Forward SV ÷ RVESV','',D(x,2),x<=0.57?AVP('hi','≤0.57: higher risk of death or HF hospitalisation in TR'):AVP('ok','&gt;0.57'),'Margonato 2026 Circ CV Imaging (n=631; CMR surrogate of RV–PA coupling; aHR 2.36)')}
-  const bsa=n('bsa');if(bsa>0&&rvedv>0){const x=Q(rvedv/bsa,1);add('RVEDV/BSA','mL/m²',D(x,1),x>150?AVP('hi','High risk in severe TR (&gt;150)'):x>=100?AVP('lo','Intermediate risk in severe TR (100–150)'):AVP('ok','&lt;100'),'Hinojar 2025 (≥severe TR by echo, n=314; death or HF hospitalisation)')}
-  if(rvedv>0&&rvesv>0&&rvedv>rvesv){const x=Q((rvedv-rvesv)/rvedv*100,1);add('RVEF (total)','%',D(x,1),st.teer==='post'?AVP('na','Interpret with caution after T-TEER'):x<50?AVP('hi','High risk in severe TR (&lt;50%)'):x<=60?AVP('lo','Intermediate risk in severe TR (50–60%)'):AVP('ok','&gt;60%'),st.teer==='post'?'A rise in RVEF after T-TEER can mean residual/worse TR (Bombace 2025)':'Hinojar 2025. Volume loading inflates RVEF')}
-  const lv=n('lvedv');if(rvedv>0&&lv>0){const x=Q(rvedv/lv,2);add('RV/LV EDV ratio','',D(x,2),x>=1.27?AVP('lo','≥1.27 (weak, HR 1.47)'):AVP('ok','&lt;1.27'),'Zhang 2025, JACC Adv (n=949)')}
-  const ra=n('ra');if(ra>0&&rvedv>0){const x=Q(ra/rvedv,2);add('RACI (RA end-diastolic vol ÷ RVEDV)','',D(x,2),x>=0.62?AVP('hi','≥0.62: higher mortality in functional TR'):AVP('ok','&lt;0.62'),'Zhang 2026, Circ CV Imaging (n=633; Youden cut-off; HR 2.06)')}
-  const le=Q(n('lecv'),1);if(le>0)add('Liver ECV','%',D(le,1),le>=32?AVP('hi','≥32%: associated with right-sided HF and adverse outcomes in TR (source method: 1.5 T MOLLI)'):AVP('ok','&lt;32% (source method: 1.5 T MOLLI)'),'Margonato 2025 Circulation (n=371 with liver mapping; 1.5 T Siemens MOLLI inline ECV, same-day hematocrit; spline-derived, not externally validated). Applies only to a comparable liver ECV method');
-  if(le>0)add('Liver ECV · tertile','%',D(le,1),le>41.3?AVP('hi','Top tertile (&gt;41.3%): higher mortality in ≥moderate TR'):le>32.5?AVP('lo','Middle tertile (32.5–41.3%)'):AVP('ok','Lowest tertile (≤32.5%)'),'Villar-Calle 2026 Circ CV Imaging (n=234 with ≥moderate TR; tertile cut-offs 32.5% and 41.3%; 3-year survival 57% in the top tertile vs 88–89%; adjusted HR 1.62 per tertile). Single centre; applies only to a comparable liver ECV method');
-  {const sw=Q(n('rvfwls'),1);if(!isNaN(sw)&&sw!==0){const m=Math.abs(sw);add('RV free-wall longitudinal strain','%',D(sw,1),m<=16?AVP('hi','Magnitude ≤16% (cohort median or worse): higher mortality in severe functional TR'):AVP('ok','Magnitude &gt;16% (better than the cohort median)'),'Romano 2021 JACC CV Imaging (n=544 severe functional TR, 4 US centres; median split at −16%; HR 1.14 per 1% worse, adjusted for RV size and EF). Feature-tracking strain is software-specific')}}
-  if(st.lge)add('Septal non-ischemic LGE','',st.lge==='y'?'Present':'Absent',st.lge==='y'?AVP('hi','Associated with higher risk'):AVP('ok','None'),'Functional TR cohort, n=663 (single centre; presence only)');
- }else if(id==='mr-calc'){const fwd=n('fwd');const src=st.m==='std'?n('lvsv'):n('mi');let rv=null,rf=null;
-  if(src>0&&fwd>0&&src>=fwd){rv=src-fwd;rf=rv/src*100}
-  if(src>0&&fwd>0&&src<fwd)rows.unshift(`<div class="rnote alert" role="alert" data-bad="${st.m==='std'?'lvsv':'mi'},fwd"><span class="ref"><b>Check inputs:</b> aortic forward flow is larger than ${st.m==='std'?'LV stroke volume':'mitral inflow'}, so no mitral regurgitation is calculated.</span></div>`)
-  if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
-  const prim=st.t==='p',inflow=st.m==='inflow';
-  if(rf!=null){let g,b;
-   if(!prim){g=rf>=35?AVP('hi','Severe (≥35%; functional MR with LVEF &lt;50%)'):rf>=20?AVP('lo','Moderate (20 to &lt;35%; functional MR with LVEF &lt;50%)'):AVP('ok','Mild (&lt;20%)');b='Wang 2023 Circ CV Imaging (1,414 ICM/NICM with LVEF &lt;50%; death, transplant, LVAD). Read with scar'}
-   else if(inflow){g=rf>30?AVP('hi','Severe (&gt;30%, inflow method)'):AVP('ok','Not severe (≤30%)');b='Polte 2017: method-specific threshold for mitral inflow − aortic flow'}
-   else{g=rf>40?AVP('hi','Severe (&gt;40%)'):rf>=20?AVP('lo','Intermediate (20–40%)'):AVP('ok','Mild (&lt;20%)');
-    b=rf>40?'Myerson 2016 (&gt;40%; progression to symptoms or surgery)':rf>=20?'Between the published CMR mild limit (Steeds & Myerson 2020) and severe limit (Myerson 2016); not a separately derived grade':'Steeds & Myerson 2020, Heart (CMR row of Table 3: MR RF &lt;20%)'}
-   add('Regurgitant fraction','%',D(rf,1),g,b)}
-  if(rv!=null){if(!prim)add('Regurgitant volume','mL',D(rv,1),AVP('na','Not graded'),'No CMR outcome RVol cutoff in secondary MR');
-   else if(inflow)add('Regurgitant volume','mL',D(rv,1),rv>40?AVP('hi','Severe (&gt;40 mL, inflow method)'):AVP('ok','≤40 mL'),'Polte 2017');
-   else add('Regurgitant volume','mL',D(rv,1),rv>=60?AVP('hi','Severe (≥60 mL: mortality)'):rv>55?AVP('hi','Severe (&gt;55 mL)'):AVP('ok','≤55 mL'),rv>=60?'Penicka 2018 (all-cause death, AUC 0.72; cutoff pre-set)':'Myerson 2016 (&gt;55 mL; circular endpoint)')}
-  const bsa2=n('bsa'),edv=n('edv');if(prim&&bsa2>0&&edv>0){const x=Q(edv/bsa2,1);add('LVEDV/BSA','mL/m²',D(x,1),x>=100?AVP('hi','≥100'):AVP('ok','&lt;100'),'Myerson 2016 (primary MR). Kang tiers not used in MR')}
-  {const ef=Q(n('ef'),1);if(rv!=null&&rv>0&&ef>0&&ef<=100){const fall=Q(rv/(ef/100),0);add('Expected LVEDV fall after MR correction','mL',D(fall,0),AVP('na','Estimate, not a grade'),'Uretsky 2020 Am J Cardiol (n=63, CMR before and after mitral correction): predicted fall = regurgitant volume ÷ LVEF; r = 0.77 overall, 0.87 with &lt;10 mL residual MR'+(edv>fall?`. Expected LVEDV after correction about ${D(Q(edv-fall,0),0)} mL`:''))}}
-  const la=Q(n('laef'),1);if(la>0)add('LA emptying fraction','%',D(la,1),la<30?AVP('hi','&lt;30%: higher risk after repair'):AVP('ok','≥30%'),'Altes 2025 (n=284, aHR 3.78)');
-  if(st.lge&&!prim)add('Ventricular scar (LGE)','',st.lge==='y'?'Present':'Absent',st.lge==='y'?AVP('hi','RF is prognostic with scar'):AVP('lo','RF prognostic weight lower without scar (ICM)'),'Wang 2023 (RF × LGE interaction in ICM, not NICM)');
-  if(st.mvp)add('LGE papillary muscle / inferolateral wall','',st.mvp==='y'?'Present':'Absent',st.mvp==='y'?AVP('hi','Arrhythmic risk marker'):AVP('ok','Absent'),'Figliozzi 2023 Radiology (any LGE; VT, SCD or unexplained syncope; HR 4.2); Constant Dit Beaufils 2021 (any LGE; CV events; HR 2.6)');
-  if(st.mad)add('Mitral annular disjunction','',st.mad==='y'?'Present':'Absent',AVP('na','Descriptive only'),'Not associated with outcome in Figliozzi 2023');
- }else if(id==='ar-calc'){let rv=null,rf=null;
-  if(st.m==='direct'){const f=n('fwd'),r=n('rev');if(f>0&&r>=0&&!isNaN(r)&&r<=f){rv=r;rf=r/f*100}
-   if(f>0&&r>f)rows.unshift('<div class="rnote alert" role="alert" data-bad="fwd,rev"><span class="ref"><b>Check inputs:</b> regurgitant volume is larger than forward flow, which would give a fraction above 100%. No result or grade is shown.</span></div>')}
-  else{const l=n('lvsv'),r=n('pf');if(l>0&&r>0&&l>=r){rv=l-r;rf=(l-r)/l*100}
-   if(l>0&&r>0&&l<r)rows.unshift('<div class="rnote alert" role="alert" data-bad="lvsv,pf"><span class="ref"><b>Check inputs:</b> pulmonary forward flow is larger than LV stroke volume, so no aortic regurgitation is calculated by the indirect method.</span></div>')}
-  if(rf!=null)rf=Q(rf,1);if(rv!=null)rv=Q(rv,1);
-  const tavi=st.pv==='tavi',NAT=tavi?' · derived in native AR':'';
-  if(rf!=null&&tavi){add('Regurgitant fraction','%',D(rf,1),rf<14?AVP('ok','&lt;14%: consistent with mild paravalvular AR'):AVP('hi','≥14%: more than mild paravalvular AR likely'),'Salaun 2016 EHJ-CVI (n=30, CMR 5 days after TAVI; RF &lt;14% separated mild from moderate or severe paravalvular AR by echo: sensitivity 100%, specificity 82%). Agreement with echo, not an outcome threshold. Merten 2013: more than mild AR after TAVI limited LV recovery');if(rv!=null)add('Regurgitant volume','mL',D(rv,1),AVP('na','Not graded after TAVI'),'No CMR regurgitant volume cut-off after TAVI');rf=null;rv=null}
-  if(rf!=null){const g=rf>=32?AVP('hi','≥32%: associated with death or HF events'):rf>=15?AVP('lo','Intermediate (15 to &lt;32%)'):AVP('ok','Mild (&lt;15%)');
-   add('Regurgitant fraction','%',D(rf,1),g,rf>=32?'Hashimoto 2022 (≥32%, chronic ≥moderate AR with no or minimal symptoms; death, HF hospitalisation or NYHA progression). Myerson 2012: &gt;33% progression to surgery. Bali 2026 meta-analysis (8 studies, n=1,996): RF &gt;33% pooled HR 4.12 for adverse outcomes':rf>=15?'Between the published CMR mild limit (Steeds & Myerson 2020) and severe limit (Hashimoto 2022); not a separately derived grade':'Steeds & Myerson 2020, Heart (CMR row of Table 3: AR RF &lt;15%)')}
-  if(rv!=null){const lim=st.m==='direct'?40:62;add('Regurgitant volume','mL',D(rv,1),rv>lim?AVP('hi',`Severe range (&gt;${lim} mL)`):AVP('ok',`≤${lim} mL`),`Polte 2017 (${st.m==='direct'?'direct':'indirect'} method; surgical cohort, n=38). Harris 2017: &gt;50 mL predicted valve surgery (29 AR patients, 5 events). Supports RF only`)}
-  if(bsa>0){const e=n('edv'),es=n('esv');
-   if(es>0){const x=Q(es/bsa,1);add('LVESV/BSA','mL/m²',D(x,1),x>=45?AVP('hi','≥45: higher risk in chronic ≥moderate AR, no or minimal symptoms'+NAT):AVP('ok','Below 45'),'Hashimoto 2022 ≥45 (death, HF hospitalisation or NYHA progression; censored at surgery)')}}
-  {const e=Q(n('edv'),1);if(e>0)add('LVEDV','mL',D(e,1),e>246?AVP('hi','Above 246 mL'+NAT):AVP('ok','≤246 mL'),'Myerson 2012 (unindexed, AUC 0.88). Kang tiers not used in AR')}
-  const ef=Q(n('ef'),1);if(ef>0)add('LVEF','%',D(ef,1),ef<=55?AVP(tavi?'na':'hi',tavi?'Stage C2 criterion is for native chronic severe AR':'≤55%: meets the stage C2 LVEF criterion if AR is chronic and severe'):AVP('ok','&gt;55%'),'ACC/AHA 2020 valve guideline, Table 15 (stage C2: LVEF ≤55%). Echo-based; applies only to chronic severe AR. Not a recommendation');
-  if(st.hdr)add('Descending aorta holodiastolic reversal','',st.hdr==='y'?'Present':'Absent',st.hdr==='y'?AVP('hi','Supports significant AR'):AVP('na','Absence does not exclude'),'Kammerlander 2019 (significant AR defined by holodiastolic reversal; HR 2.77)');
-  if(st.lge)add('LGE','',st.lge==='y'?'Present':'Absent',st.lge==='y'?AVP('hi','Higher mortality'+NAT):AVP('ok','None'),'Malahfji 2020 JAHA (myocardial scar; adjusted HR 2.53)');
- }else{
-  const ava=Q(n('ava'),2);if(ava>0){add('Planimetric AVA','cm²',D(ava,2),ava<=1?AVP('hi','Severe (≤1.0)'):AVP('na','&gt;1.0: does not exclude severe'),'SCMR 2025 Table 57 (≤1.0, adapted from echo). CMR planimetry overestimates TEE by about 15% (Debl 2005), so a value just above 1.0 can still be severe');
-   if(bsa>0){const x=Q(ava/bsa,2);add('AVA/BSA','cm²/m²',D(x,2),x<=0.6?AVP('hi','Severe (≤0.6)'):AVP('ok','&gt;0.6'),'Echo-adopted')}}
-  const v=Q(n('vmax'),1);if(v>0)add('Peak velocity (PC)','m/s',D(v,1),v>=5?AVP('hi','Very severe (≥5)'):v>=4?AVP('hi','Severe (≥4)'):v>1.65?AVP('lo','&lt;4: does not exclude severe'):AVP('ok','≤1.65: below the mild-AS limit'),v>1.65&&v<4?'Above Kany 2025 CMR mild-AS limit (&gt;1.65 m/s). Severe ≥4 echo-adopted; PC-MRI under-reads':'Severe ≥4 echo-adopted. Mild-AS limit 1.65 m/s from Kany 2025 (UK Biobank)');
-  const mg=Q(n('mg'),1);if(mg>0)add('Mean gradient (PC)','mmHg',D(mg,1),mg>=40?AVP('hi','Severe (≥40 mmHg)'):mg>4.9?AVP('lo','&lt;40: does not exclude severe'):AVP('ok','≤4.9: below the mild-AS limit'),'Severe ≥40 mmHg: ACC/AHA 2020 Table 13. PC-MRI can underestimate the gradient. Mild-AS limit 4.9 from Kany 2025');
-  const sv=n('sv');let svi=null;if(sv>0&&bsa>0){svi=Q(sv/bsa,1);add('SV/BSA','mL/m²',D(svi,1),svi<35?AVP('hi','&lt;35: below the echo low-flow definition'):svi<45?AVP('lo','35 to &lt;45: CV mortality after AVR rose more steeply below 45 (severe AS)'):AVP('ok','≥45'),'&lt;35 is the echo low-flow definition (CMR SV runs higher than echo); &lt;45 from Thornton 2022 JAMA Cardiol (n=674 severe AS undergoing AVR; risk, not diagnostic)')}
-  if(ava>0&&ava<=1.3&&(mg>0&&mg<40)){rows.push(`<div class="rnote"><span class="ref"><b>Discordant grading:</b> small valve area with low gradient${svi!=null&&svi<35?' and low flow':''}. Consider CT calcium score (ESC 2025 tiebreaker).</span></div>`)}
-  if(st.lge)add('LGE','',st.lge==='y'?'Present':'Absent',st.lge==='y'?AVP('hi','Higher mortality'):AVP('ok','None'),'Musa 2018 (severe AS listed for AVR; aHR 2.39); also Dweck 2011 (mid-wall fibrosis, HR 5.35) and Barone-Rochette 2014 (LGE before surgical AVR, HR 2.8). EVOLVED (JAMA 2025): early AVR for fibrosis did not reduce death or AS hospitalisation');
-  const ecv=Q(n('ecv'),1);if(ecv>0){const post=st.post==='y';add('ECV','%',D(ecv,1),post?AVP('na','Not graded after AVR'):ecv>27?AVP('hi','Higher post-AVR mortality in severe AS (&gt;27%)'):AVP('ok','≤27%'),post?'ECV rises after AVR as cell volume regresses faster than matrix (Treibel 2018: 28.2% to 29.9% at 1 year)':'Kwak 2021 JACC (AS; mortality rose above 27%). Method- and sequence-dependent')}
- }
- let h='<h3>Results</h3>';if(!rows.length)return h+'<p class="empty">Enter any of the values above.</p>';
- return h+`<div class="rlist">${rows.join('')}</div>`}
-const CHFILL={'ar-calc':{lvsv:'lvsv',edv:'lvedv',esv:'lvesv',ef:'lvef'},'mr-calc':{lvsv:'lvsv',edv:'lvedv',ef:'lvef'},'tr-calc':{rvsv:'rvsv',rvedv:'rvedv',rvesv:'rvesv',lvedv:'lvedv'},'pr-calc':{rvsv:'rvsv',lvsv:'lvsv',rvedv:'rvedv',rvesv:'rvesv',lvedv:'lvedv'},'as-calc':{sv:'lvsv'}};
-const CHLAB={lvsv:'LVSV',lvedv:'LVEDV',lvesv:'LVESV',lvef:'LVEF',rvsv:'RVSV',rvedv:'RVEDV',rvesv:'RVESV'};
-function chamberSrc(){const v={},num=x=>parseFloat(x);for(const [id,c] of [['lv-vol','lv'],['rv-vol','rv']]){const S=state[id];if(!S)continue;const a=num(S.a),b=num(S.b);
-  if(a>0)v[c+'edv']=a;if(b>0)v[c+'esv']=b;if(a>0&&b>0&&a>b){v[c+'sv']=Q(a-b,1);if(c==='lv')v.lvef=Q((a-b)/a*100,1)}}return v}
-function usechText(fl){return 'Use values from the LV/RV pages: '+fl.map(([k,f,v])=>esc(CHLAB[f]+' '+D(v,f==='lvef'?1:0)+(f==='lvef'?'%':' mL'))).join(', ')}
-function chamberFill(id,apply){const map=CHFILL[id],st=avState[id];if(!map||!st)return [];const src=chamberSrc(),out=[];
- const shown=k=>!((id==='ar-calc'&&k==='lvsv'&&st.m==='direct')||(id==='pr-calc'&&(k==='rvsv'||k==='lvsv')&&st.m==='direct')||(id==='mr-calc'&&k==='lvsv'&&st.m!=='std'));
- for(const [k,from] of Object.entries(map)){if(!(k in st)||!shown(k))continue;if(src[from]==null||String(st[k]).trim()!=='')continue;out.push([k,from,src[from]]);if(apply)st[k]=String(src[from])}return out}
-function avView(it){const st=avState[it.id];
- const f=(k,l,u,ph)=>`<div class="row"><label for="av-${k}">${l}</label><input id="av-${k}" type="number" inputmode="decimal" step="any" data-av="${k}" value="${esc(st[k])}" placeholder="${ph?'e.g. '+ph:''}"><span class="u">${u}</span></div>${k==='bsa'&&CASE.bsa&&st.bsa===CASE.bsa?'<span class="ref carry">Shared with the other pages for this patient. New patient clears it.</span>':''}`;
- const sel=(k,l,o)=>`<div class="field"><label class="lbl" for="av-${k}">${l}</label><select id="av-${k}" data-av="${k}">${o.map(([v,t])=>`<option value="${v}" ${st[k]===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
- const yn=[['','Not assessed'],['y','Present'],['n','Absent']];
- let h=`<div class="dhead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>${esc(it.title)}</h2><button class="fav ${isFav(it.id)?'on':''}" data-fav="${it.id}" aria-pressed="${isFav(it.id)?'true':'false'}" aria-label="Favorite: ${esc(it.title)}">${isFav(it.id)?HEART_ON:HEART}</button></div><div class="wrap">`;
- if(it.id==='sten-calc'){
-  h+=`<div class="card">
-  ${st.v==='ms'?f('mva','Planimetric MVA (cine, leaf tips)','cm²','1.4')+f('pht','Pressure half-time (PC)','ms','160')+f('mg','Mean gradient (PC)','mmHg','8'):st.v==='ps'?f('pv','Peak velocity (PC)','m/s','3.5')+f('cd','Conduit minimal diameter','mm','16')+f('rvm','RV mass','g')+f('rvedv','RVEDV','mL'):''}</div>`;
-  h+=`<div class="card" id="results">${avResults(it.id)}</div>`;
-  h+=`<div class="card"><h3>What the evidence supports</h3><ul class="howto">
-   <li><b>No CMR stenosis cutoff for any valve has been validated against outcomes</b>, and no society endorses one. Severe-stenosis numbers are echo-borrowed unless stated.</li>
-   <li><b>Mitral:</b> CMR planimetry is reliable and slightly larger than cath (5–8%). The only CMR-specific number is MVA &lt;1.65 cm² ≈ cath ≤1.5 (Djavidani 2005, small). Lanjewar 2010 repeats Djavidani's numbers and is not independent evidence. Very severe (≤1.0 cm²) has no CMR equivalent.</li>
-   <li><b>Pulmonic:</b> velocity bands are echo-borrowed (&gt;4 m/s severe). CMR-native markers: conduit diameter &lt;18 mm and RV mass/volume ≥0.45 g/mL (repaired TOF).</li>
-   <li><b>Tricuspid:</b> case reports only; grade by echo.</li></ul>
-  <h3>Phase-contrast checklist for stenotic jets</h3><ul class="howto">
-   <li>Lowest VENC without aliasing; repeat higher if aliased (4D flow: start ~250 cm/s).</li>
-   <li>Shortest TE to limit turbulent signal loss.</li>
-   <li>Through-plane slice at the vena contracta, located on two orthogonal long-axis cines; consider several slices.</li>
-   <li>Temporal resolution ≤50 ms (acquired frames); 8–16 pixels across the jet.</li>
-   <li>Read peak from a small pixel cluster: single pixels are noisy, wide ROIs under-read.</li>
-   <li>2D PC usually under-reads Doppler (about 10%); a low value never excludes severe stenosis.</li>
-   <li>Planimetry is more reliable than velocity on CMR; use it as the primary CMR measure.</li></ul></div>`;
-}else if(it.id==='pr-calc'){
-  h+=`<div class="card">${sel('m','Quantification method',[['direct','Direct: phase contrast, main pulmonary artery'],['indirect','Indirect: RV stroke volume − LV stroke volume']])}
-  ${st.m==='direct'?f('fwd','Forward flow','mL','80')+f('rev','Backward flow','mL','30'):f('rvsv','RV stroke volume (volumetric)','mL','120')+f('lvsv','LV stroke volume (volumetric)','mL','80')}
-  <span class="ref">${st.m==='direct'?'Through-plane slice 5 mm to 1 cm above the valve, perpendicular to flow, retrospective gating. In a dilated or turbulent pulmonary artery PR can be underestimated: confirm with RV/LV volumes or phase contrast in each branch pulmonary artery.':'Valid only without significant tricuspid regurgitation or an intracardiac shunt: RV minus LV stroke volume then includes those flows.'}</span>
-  <h3>Ventricles</h3>${f('bsa','BSA','m²','1.90')}${f('rvedv','RVEDV','mL')}${f('rvesv','RVESV','mL')}${f('lvedv','LVEDV','mL')}</div>`;
-  h+=`<div class="card" id="results">${avResults(it.id)}</div>`;
-  h+=`<div class="card"><h3>Grading thresholds and sources</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Mild</th><th>Moderate</th><th>Severe</th><th>Based on</th></tr></thead><tbody>
-   <tr><th>PR fraction %</th><td>&lt;20</td><td>20–40</td><td>&gt;40</td><td><span class="ref">2022 CMR review (Frontiers CV Med). ≥20% is often used as "significant"</span></td></tr>
-   <tr><th>PR volume mL</th><td colspan="3">No CMR cutoff defined</td><td><span class="ref">Same review</span></td></tr>
-   <tr><th>RVEDVi mL/m² (repaired TOF)</th><td colspan="2">&lt;160</td><td>≥160</td><td><span class="ref">Oosterhof 2007: RV normalisation after PVR (surrogate endpoint)</span></td></tr>
-   <tr><th>RVESVi mL/m² (repaired TOF)</th><td>&lt;80 favourable</td><td>80–95</td><td>&gt;95 higher risk</td><td><span class="ref">Bokma 2016 (RV outcome; death, VT or HF after PVR); Bokma 2023 (&gt;80: PVR linked to fewer deaths or VT)</span></td></tr></tbody></table></div>
-  <span class="ref"><b>Repaired-TOF volumes</b> guide PVR timing in repaired tetralogy of Fallot; the endpoints are RV recovery after PVR and, for Bokma, clinical events. Geva's composite criteria (PR ≥25% with ≥2 of RVEDVi ≥160, RVESVi ≥70, LVEDVi ≤65, RVEF ≤45%) are listed for reference only and are not graded here. Thresholds as summarised in Mehmood 2026 (EHJ Valvular and Structural Heart Disease).</span>
-  <span class="ref"><b>Not outcome-derived:</b> these PR bands come from repaired-TOF practice, not from a mortality or event cohort. Severe PR in pulmonary hypertension behaves differently (normal leaflets, pressure-loaded RV).</span>
-  <span class="ref"><b>Transcatheter valves:</b> lower thresholds may apply since percutaneous options appeared, but studies are lacking.</span>
-  <span class="ref">Source: Frontiers in Cardiovascular Medicine 2022, doi 10.3389/fcvm.2022.881141 (CMR in native valvular regurgitation). Cutoffs were read from that review rather than from each primary study.</span></div>`;
- }else if(it.id==='tr-calc'){
-  h+=`<div class="card"><div class="field"><span class="lbl">Quantification method</span><div>Indirect only: RV stroke volume − pulmonary forward flow. Direct 4D-flow TR quantification is not supported.</div></div>
-  ${f('rvsv','RV stroke volume (volumetric)','mL','120')}${f('pf','Pulmonary forward flow','mL','70')}
-  <span class="ref">All outcome cutoffs used the indirect method. Invalid with significant pulmonic regurgitation or a shunt; RV basal slice and trabeculation handling drive error.</span>
-  <h3>RV and RA</h3>${f('bsa','BSA','m²','1.90')}${f('rvedv','RVEDV','mL')}${f('rvesv','RVESV','mL')}${f('lvedv','LVEDV (for RV/LV)','mL')}${f('ra','RA volume at ventricular end-diastole (RA min)','mL')}${f('rvfwls','RV free-wall longitudinal strain (feature tracking)','%','−18')}
-  <h3>Tissue and timing</h3>${f('lecv','Liver ECV','%','28')}${sel('lge','Septal non-ischemic LGE',yn)}${sel('teer','Timing',[['','No intervention'],['pre','Before transcatheter repair'],['post','After transcatheter repair']])}</div>`;
-  h+=`<div class="card" id="results">${avResults(it.id)}</div>`;
-  h+=`<div class="card"><h3>Risk strata from outcome studies (not severity grades)</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Lower risk</th><th>Intermediate risk</th><th>Higher risk</th><th>Based on</th></tr></thead><tbody>
-   <tr><th>TRF %</th><td>&lt;20 below threshold</td><td>20 to &lt;40 elevated</td><td>≥40 high · ≥50 highest</td><td><span class="ref">20/40: Margonato 2025 (full range, censored at intervention). ≥50: Zhan 2020</span></td></tr>
-   <tr><th>TR volume mL</th><td colspan="2">&lt;35 · elevated 35–44</td><td>≥45 highest risk</td><td><span class="ref">Wang 2021; Zhan 2020. Supportive only</span></td></tr>
-   <tr><th>Effective RVEF %</th><td colspan="2">&gt;25</td><td>≤25</td><td><span class="ref">Zhang 2026, externally validated</span></td></tr>
-   <tr><th>RVEDVi mL/m²</th><td>&lt;100</td><td>100–150</td><td>&gt;150</td><td><span class="ref">Hinojar 2025</span></td></tr>
-   <tr><th>RVEF %</th><td>&gt;60</td><td>50–60</td><td>&lt;50</td><td><span class="ref">Hinojar 2025</span></td></tr></tbody></table></div>
-  <span class="ref"><b>Why this scale:</b> CMR cohorts disagree (Zhan ≥50%/45 mL; Wang ≥30%/35 mL; Hinojar 2021 ≥40%/42 mL; Margonato ≥20% and ≥40%). Margonato is the only full-range cohort with intervention censored, so it sets the bands; Zhan's ≥50% is kept as a top tier. Wang's 30% came from echo-severe TR only, so it is a flag, not a boundary. No TRF cutoff has been replicated in an independent cohort.</span>
-  <span class="ref"><b>Not used:</b> ASE 2017 CMR tiers (≤15/16–25/26–48/&gt;48%), which ASE says were borrowed from MR. Zhan's lower bands are not verified.</span>
-  <span class="ref"><b>Overlapping cohorts:</b> Weill Cornell papers (effective RVEF, RA/RV, RV/LV) share one database; Minneapolis papers (TRF, forward SV/RVESV, liver ECV) share another.</span>
-  <span class="ref"><b>RVEF caveat:</b> volume loading inflates RVEF, so a "normal" RVEF can be high risk in severe TR. Forward-flow measures (effective RVEF, forward SV/RVESV) avoid this.</span>
-  <button class="link" data-open="tr-ev">See the evidence and critiques</button></div>`;
- }else if(it.id==='mr-calc'){
-  h+=`<div class="card">${sel('t','MR type',[['p','Primary (degenerative)'],['s','Secondary (functional)']])}${sel('m','Quantification method',[['std','LV stroke volume − aortic forward flow (standard)'],['inflow','Mitral inflow − aortic forward flow']])}
-  ${st.m==='std'?f('lvsv','LV stroke volume (volumetric)','mL','120'):f('mi','Mitral inflow (phase contrast)','mL','110')}${f('fwd','Aortic forward flow','mL','70')}
-  <span class="ref">${st.m==='std'?'The method used in nearly all outcome studies. Overestimates slightly: about 12 mL apparent "regurgitation" in volunteers. Invalid with significant AR.':'Polte 2017 thresholds apply (severe RF &gt;30%, RVol &gt;40 mL). Unreliable with irregular rhythm.'}</span>
-  <h3>Remodeling</h3>${f('bsa','BSA','m²','1.90')}${f('edv','LVEDV','mL')}${f('ef','LVEF','%','60')}${f('laef','LA emptying fraction','%','40')}
-  ${st.t==='s'?sel('lge','Ventricular scar (LGE)',yn):''}
-  <h3>Mitral valve prolapse</h3>${sel('mvp','LGE papillary muscle / basal inferolateral',yn)}${sel('mad','Mitral annular disjunction',yn)}</div>`;
-  h+=`<div class="card" id="results">${avResults(it.id)}</div>`;
-  h+=`<div class="card"><h3>Grading thresholds and sources</h3><div class="scroll"><table class="tbl"><thead><tr><th>Type</th><th>Mild</th><th>Moderate</th><th>Severe</th><th>Based on</th></tr></thead><tbody>
-   <tr><th>Primary RF %</th><td>&lt;20</td><td>20–40</td><td>&gt;40</td><td><span class="ref">Severe: Myerson 2016 (outcome, circular). Mild &lt;20%: Steeds & Myerson 2020. Moderate: the gap between them</span></td></tr>
-   <tr><th>Primary RVol mL</th><td colspan="2">≤55</td><td>&gt;55 · ≥60 mortality</td><td><span class="ref">Myerson 2016; Penicka 2018 (death; cutoff pre-set)</span></td></tr>
-   <tr><th>Primary, inflow method</th><td colspan="2">RF ≤30 · RVol ≤40</td><td>RF &gt;30 · RVol &gt;40</td><td><span class="ref">Polte 2017</span></td></tr>
-   <tr><th>Secondary RF %</th><td>&lt;20</td><td>20–34</td><td>≥35</td><td><span class="ref">Wang 2023 (outcome-derived moderate and severe)</span></td></tr></tbody></table></div>
-  <span class="ref"><b>Primary MR:</b> Myerson 2016 (109 asymptomatic patients, 4 UK/NZ centres): 5-year surgery-free survival 91% with RVol ≤55 mL vs 21% above; RF &gt;40% separated similarly. Endpoint was progression to surgery, so partly circular. Penicka 2018 (258, single centre) tested RVol ≥60 mL against death. Echo RVol runs 8–17 mL higher than CMR, so echo cutoffs (RF ≥50%, RVol ≥60 mL) under-call CMR severity; RF ≥50% captured only 32–76% of surgically treated severe MR (Polte 2015).</span>
-  <span class="ref"><b>Secondary MR:</b> Wang 2023 (1,414 ICM/NICM, Cleveland Clinic) derived RF ≥20% moderate and ≥35% severe against death, transplant or LVAD. Cavalcante 2019 and later Cleveland papers share the same cohort; Houston (Tayal 2021, n=441) found RF ≥30% predictive only with scar. RVol is not graded: it scales with LV size and has no CMR outcome cutoff.</span>
-  <span class="ref"><b>MVP:</b> papillary or inferolateral LGE is the consistent arrhythmic marker. Annular disjunction is common and was not prognostic in the largest multicentre study, so it is reported descriptively. No MAD length cutoff is outcome-validated.</span>
-  <span class="ref"><b>Not used:</b> Kang LVEDVi tiers and the AR LV-volume cutoffs (MR remodels the LV less than AR at the same RF).</span>
-  <button class="link" data-open="mr-ev">See the evidence and critiques</button></div>`;
- }else if(it.id==='ar-calc'){
-  h+=`<div class="card">${sel('pv','Valve',[['','Native aortic valve'],['tavi','After TAVI (paravalvular regurgitation)']])}${sel('m','Flow method',[['direct','Direct: aortic phase contrast'],['indirect','Indirect: LV stroke volume − pulmonary forward flow']])}
-  ${st.m==='direct'?f('fwd','Forward flow','mL','90')+f('rev','Reverse flow','mL','30'):f('lvsv','LV stroke volume (volumetric)','mL','120')+f('pf','Pulmonary forward flow','mL','80')}
-  <span class="ref">${st.m==='direct'?'Plane at the sinotubular junction, perpendicular to flow, with background correction. Exclude coronary diastolic flow.':'Valid only without significant MR or shunt. Pulmonary forward flow equals net flow only without pulmonary regurgitation: with PR, use net pulmonary flow, or LV minus RV stroke volume. Net aortic minus net pulmonary flow does not quantify AR (Mehmood 2026). Indirect RF runs a few points higher than direct (Polte 2017).'}</span>
-  <h3>LV</h3>${f('bsa','BSA','m²','1.90')}${f('edv','LVEDV','mL')}${f('esv','LVESV','mL')}${f('ef','LVEF','%')}
-  ${sel('hdr','Holodiastolic reversal, descending aorta',yn)}${sel('lge','LGE (non-ischemic)',yn)}</div>`;
-  h+=`<div class="card" id="results">${avResults(it.id)}</div>`;
-  h+=`<div class="card"><h3>Grading thresholds and sources</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Mild</th><th>Moderate</th><th>Severe</th><th>Based on</th></tr></thead><tbody>
-   <tr><th>RF %</th><td>&lt;15</td><td>15–31</td><td>≥32</td><td><span class="ref">Severe: Hashimoto 2022 (≥32%) and Myerson 2012 (&gt;33%); Bali 2026 meta-analysis (RF &gt;33%, HR 4.12). Mild: Steeds & Myerson 2020. Moderate: the gap between them, not outcome-derived</span></td></tr>
-   <tr><th>RVol mL</th><td colspan="2">≤40 direct · ≤62 indirect</td><td>&gt;40 direct · &gt;62 indirect</td><td><span class="ref">Polte 2017 (method-specific; surgical cohort). Harris 2017: &gt;50 mL (n=29). Supportive only</span></td></tr>
-   <tr><th>LVESVi mL/m²</th><td colspan="2">&lt;45</td><td>≥45</td><td><span class="ref">Hashimoto 2022</span></td></tr>
-   <tr><th>LVEDV mL</th><td colspan="2">≤246</td><td>&gt;246</td><td><span class="ref">Myerson 2012 (unindexed)</span></td></tr>
-   <tr><th>After TAVI: RF %</th><td>&lt;14</td><td colspan="2">≥14 more than mild</td><td><span class="ref">Salaun 2016 (n=30; agreement with echo paravalvular grading, not outcome)</span></td></tr></tbody></table></div>
-  <span class="ref"><b>Why these studies:</b> Myerson 2012 (113 patients, RF &gt;33%: 85% vs 8% progressed, AUC 0.93) is the most-cited CMR threshold; its endpoint included surgical decisions. Hashimoto 2022 (178 patients, Allina) censored at valve replacement, so its RF ≥32% and LVESVi ≥45 mL/m² rest on death, HF hospitalisation or NYHA progression under medical therapy. Other CMR studies agree: severe RF cutoffs cluster at 30–37% (Polte, Faber, Vejpongsa, Postigo; meta-analysis mean 33.7%).</span>
-  <span class="ref"><b>Not used:</b> the echo-guideline RF ≥50% / RVol ≥60 mL (adopted for CMR by consensus, not CMR data), and Malahfji 2023's higher cutoffs (RF 43%, RVol 47 mL, LVESVi 43, LVEDVi 109 mL/m²; partly circular endpoint, AUC about 0.64). Direct flow is assumed; indirect RF runs a few points higher (Polte: &gt;36% indirect vs &gt;30% direct).</span>
-  <span class="ref"><b>Tissue and strain:</b> in AR use indexed ECV (≥24 mL/m², Senapati 2021), not ECV %. GLS cutoffs (≥ −14%, Hashimoto 2026) are software-specific.</span>
-  <button class="link" data-open="av-ev">See the evidence and critiques</button></div>`;
- }else{
-  h+=`<div class="card">${f('ava','Planimetric AVA','cm²','0.9')}${f('bsa','BSA','m²','1.90')}${f('vmax','Peak velocity (PC)','m/s','4.0')}${f('mg','Mean gradient (PC)','mmHg','40')}${f('sv','Stroke volume','mL','80')}
-  <span class="ref">Stroke volume: LVOT phase contrast or volumetric. In AS, LVOT PC agrees with volumetric SV better than ascending-aorta PC (Guzzetti 2021).</span>
-  <h3>Myocardium</h3>${sel('lge','LGE (mid-wall or infarct)',yn)}${f('ecv','ECV','%','28')}${sel('post','Scan timing',[['','Before AVR'],['y','After AVR']])}</div>`;
-  h+=`<div class="card" id="results">${avResults(it.id)}</div>`;
-  h+=`<div class="card"><h3>Grading thresholds and sources</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Severe</th><th>Based on</th></tr></thead><tbody>
-   <tr><th>Planimetric AVA cm²</th><td>≤1.0 (SCMR Table 57)</td><td><span class="ref">Echo-adopted; CMR reads larger (Woldendorp 2020 meta-analysis: +0.14 cm²)</span></td></tr>
-   <tr><th>AVAi cm²/m²</th><td>≤0.6</td><td><span class="ref">Echo-adopted</span></td></tr>
-   <tr><th>Peak velocity m/s</th><td>≥4 (very severe ≥5)</td><td><span class="ref">Echo-adopted; PC-MRI underestimates</span></td></tr>
-   <tr><th>Mean gradient mmHg</th><td>≥40</td><td><span class="ref">Echo-adopted; PC-MRI underestimates</span></td></tr>
-   <tr><th>SVi mL/m²</th><td>&lt;35 low flow</td><td><span class="ref">Echo-adopted; CMR LVOT area reclassifies many paradoxical low-flow cases (Maes 2017)</span></td></tr>
-   <tr><th>LGE</th><td>Present = higher risk</td><td><span class="ref">Outcome (Musa 2018, n=674); not an AVR trigger</span></td></tr>
-   <tr><th>ECV %</th><td>&gt;27 higher risk</td><td><span class="ref">Outcome (Kwak 2021; Everett 2020 per-1% HR 1.10)</span></td></tr></tbody></table></div>
-  <span class="ref"><b>No CMR-specific severe-AS cutoff</b> has been validated against outcomes. Use CMR mainly when echo is discordant: CMR stroke volume for flow, planimetry for anatomy, CT calcium score as the tiebreaker.</span>
-  <span class="ref"><b>EVOLVED</b> (JAMA 2025, n=224): early AVR for asymptomatic severe AS with mid-wall fibrosis did not reduce death or unplanned AS hospitalisation (HR 0.79, 0.44–1.43), though AS hospitalisations and symptoms fell. LGE stays a risk marker, not an indication.</span>
-  <span class="ref"><b>Not graded:</b> LVEF, strain and native T1 have no outcome-validated CMR cutoff in AS. About 12–15% of TAVR candidates have cardiac amyloid; very high ECV should prompt bone scintigraphy.</span>
-  <button class="link" data-open="av-ev">See the evidence and critiques</button></div>`;
- }
- {const fl=CHFILL[it.id]?chamberFill(it.id,false):[];if(fl.length){const b=`<button class="usech" data-usech>${usechText(fl)}</button>`;h=h.replace('<div class="card">','<div class="card">'+b)}}
- return h+'</div>'}
 const TR_EV=[
 {t:'Hepatic ECV by CMR: a prognostic marker in tricuspid regurgitation',a:'Villar-Calle P, et al. Circ Cardiovasc Imaging 2026',doi:'10.1161/CIRCIMAGING.125.018988',tag:'Single centre · used for liver ECV tertiles',
   n:'234 patients with ≥moderate TR and hepatic T1 mapping, mean 2.2 years',
@@ -1609,8 +1422,135 @@ const AV_EV=[
  {t:'CMR stroke volume and mortality after AVR',a:'Thornton GD, et al. JAMA Cardiol 2022',doi:'10.1001/jamacardio.2022.0340',tag:'Multicentre · AS700',
   n:'674 patients',find:'Lower CMR SVi predicted death; risk rose more steeply below about 45 mL/m².',lim:'Post-AVR population; not proposed as a diagnostic cutoff.',crit:'—'}
 ];
+// ---------- Valve cutoff tables (eval19; replace the valve calculators) ----------
+// r: [parameter, mild, moderate, severe, source]; h: section heading; n: note row.
+// m: outcome-linked markers [marker, threshold and finding, population and source].
+// CMR thresholds are the ones the eval18 calculators used, unchanged. Echo values: ACC/AHA 2020 (Tables 13, 15–18, 20),
+// ASE 2017 regurgitation guideline (Zoghbi), Hahn & Zamorano 2017 (TR massive/torrential proposal), EAE/ASE 2009 (TS, PS).
+const NOCMR='No CMR grading';
+const ECHO_SRC={aha:'ACC/AHA 2020 valve guideline',ase17:'ASE 2017 regurgitation guideline (Zoghbi et al.)',eae09:'EAE/ASE 2009 stenosis recommendations (Baumgartner et al.)',hahn:'Hahn & Zamorano 2017 proposal (EHJ-CVI)'};
+const CUT={
+'ar-cut':{title:'Aortic regurgitation',lead:'CMR grades AR by phase-contrast regurgitant fraction. CMR outcome thresholds sit well below the echo severe limits (RF ≥32% vs ≥50%).',
+ cmr:[['h','Native aortic valve'],
+  ['r','Regurgitant fraction (%)','<15','15 to <32','≥32','Severe: Hashimoto 2022 (≥32%; death, HF hospitalisation or NYHA progression in chronic ≥moderate AR with no or minimal symptoms); Myerson 2012 >33% (progression to surgery); Bali 2026 meta-analysis RF >33%, pooled HR 4.12. Mild: Steeds & Myerson 2020. Moderate is the gap between the two, not separately derived'],
+  ['r','Regurgitant volume, direct (mL/beat)','—','—','>40','Polte 2017 (direct aortic flow; surgical cohort, n=38). Harris 2017: >50 mL predicted valve surgery (29 AR patients). Supports RF; RF governs'],
+  ['r','Regurgitant volume, indirect (mL/beat)','—','—','>62','Polte 2017 (LV stroke volume − pulmonary forward flow). Valid only without PR or shunt'],
+  ['h','After TAVI (paravalvular AR)'],
+  ['r','Regurgitant fraction (%)','<14','≥14: more than mild','—','Salaun 2016 (n=30; CMR 5 days after TAVI vs echo grade; sensitivity 100%, specificity 82%). Agreement with echo, not an outcome threshold. Regurgitant volume is not graded after TAVI']],
+ mk:[['LVESV/BSA','≥45 mL/m²: death, HF hospitalisation or NYHA progression','Hashimoto 2022; chronic ≥moderate AR, no or minimal symptoms; censored at surgery'],
+  ['LVEDV (unindexed)','>246 mL: progression to surgery (AUC 0.88)','Myerson 2012; Kang dilation tiers are not used in AR'],
+  ['LVEF','≤55%: stage C2 criterion if AR is chronic and severe','ACC/AHA 2020 Table 15 (echo-based; not a CMR-derived cut-off)'],
+  ['Descending aorta holodiastolic reversal','Present: supports significant AR (HR 2.77); absence does not exclude','Kammerlander 2019'],
+  ['LGE','Present: higher mortality (adjusted HR 2.53)','Malahfji 2020 JAHA']],
+ echo:[['r','Regurgitant fraction (%)','<30','30–49','≥50','aha'],['r','Regurgitant volume (mL/beat)','<30','30–59','≥60','aha'],['r','EROA (cm²)','<0.10','0.10–0.29','≥0.30','aha'],['r','Vena contracta (cm)','<0.3','0.3–0.6','>0.6','aha'],['r','Jet width (% of LVOT)','<25','25–64','≥65','aha'],['r','Holodiastolic flow reversal, proximal abdominal aorta','—','—','Present','aha']],
+ echoSrc:'aha',echoNote:'ACC/AHA 2020 Table 15 (stage B mild and moderate; stages C and D severe).',
+ how:['RF = regurgitant volume ÷ forward volume from through-plane phase contrast at the sinotubular junction (direct), or (LV stroke volume − pulmonary forward flow) ÷ LV stroke volume (indirect).','The SCMR 2025 Table 57 echo-adapted values (RF ≥50%, RVol ≥60 mL) are replaced here by CMR outcome thresholds.'],ev:'av-ev'},
 
-const RAP=(c,l)=>`<span class="pill ${c}">${l}</span>`;
+'as-cut':{title:'Aortic stenosis',lead:'No CMR stenosis cutoff is outcome-validated. Phase contrast under-reads peak velocity and gradient, so a CMR value below the echo severe limit does not exclude severe AS.',
+ cmr:[['r','Peak velocity, PC (m/s)','>1.65','—','≥4 (very severe ≥5)','Mild-AS limit 1.65 m/s from Kany 2025 (UK Biobank). Severe ≥4 adopted from echo; PC under-reads'],
+  ['r','Mean gradient, PC (mmHg)','>4.9','—','≥40','Mild-AS limit 4.9 from Kany 2025. Severe ≥40 from ACC/AHA 2020 Table 13; PC can underestimate'],
+  ['r','Planimetric AVA (cm²)','—','—','≤1.0','SCMR 2025 Table 57 (adapted from echo). CMR planimetry reads about 15% larger than TEE (Debl 2005), so a value just above 1.0 can still be severe'],
+  ['r','AVA/BSA (cm²/m²)','—','—','≤0.6','Adopted from echo'],
+  ['n','Small area with low gradient: consider CT aortic valve calcium score (ESC 2025 tiebreaker).']],
+ mk:[['LGE (mid-wall or any)','Present: higher mortality (aHR 2.39); mid-wall fibrosis HR 5.35; LGE before surgical AVR HR 2.8','Musa 2018 (severe AS listed for AVR); Dweck 2011; Barone-Rochette 2014. EVOLVED (JAMA 2025): early AVR for fibrosis did not reduce death or AS hospitalisation'],
+  ['ECV','>27%: higher mortality after AVR in severe AS','Kwak 2021 JACC; method and sequence dependent. Not graded after AVR (ECV rises as cells regress faster than matrix; Treibel 2018: 28.2% to 29.9% at 1 year)'],
+  ['SV/BSA','<45 mL/m²: CV mortality after AVR rose more steeply','Thornton 2022 JAMA Cardiol (n=674 severe AS undergoing AVR; risk, not diagnostic). <35 is the echo low-flow definition; CMR SV runs higher than echo']],
+ echo:[['r','Peak velocity (m/s)','2.0–2.9','3.0–3.9','≥4.0 (very severe ≥5)','aha'],['r','Mean gradient (mmHg)','<20','20–39','≥40 (very severe ≥60)','aha'],['r','AVA (cm²)','—','—','≤1.0 (typical; not required)','aha'],['r','AVA/BSA (cm²/m²)','—','—','≤0.6','aha'],['r','Low-flow, low-gradient (D3)','—','—','AVA ≤1.0 and SVi <35 mL/m²','aha']],
+ echoSrc:'aha',echoNote:'ACC/AHA 2020 Table 13 (stage B mild and moderate; stages C and D severe).',
+ how:['Planimetry on a cine slice through the leaflet tips at peak systole; through-plane PC just above the valve with VENC set above the expected peak velocity.'],ev:'av-ev'},
+
+'mr-cut':{title:'Mitral regurgitation',lead:'CMR grades MR by regurgitant volume and fraction from LV stroke volume − aortic forward flow. CMR severe limits differ from echo (primary MR RF >40% vs ≥50%; secondary MR RF ≥35%).',
+ cmr:[['h','Primary MR (LV stroke volume − aortic forward flow)'],
+  ['r','Regurgitant fraction (%)','<20','20–40','>40','Severe: Myerson 2016 (progression to symptoms or surgery). Mild: Steeds & Myerson 2020. Moderate is the gap, not separately derived'],
+  ['r','Regurgitant volume (mL)','—','—','>55 (mortality ≥60)','Myerson 2016 >55 mL; Penicka 2018 ≥60 mL for all-cause death (AUC 0.72)'],
+  ['h','Primary MR (mitral inflow − aortic forward flow)'],
+  ['r','Regurgitant fraction (%)','—','—','>30','Polte 2017: method-specific threshold'],
+  ['r','Regurgitant volume (mL)','—','—','>40','Polte 2017'],
+  ['h','Secondary MR, LVEF <50%'],
+  ['r','Regurgitant fraction (%)','<20','20 to <35','≥35','Wang 2023 Circ CV Imaging (1,414 ICM/NICM; death, transplant or LVAD). RF is prognostic with scar in ICM'],
+  ['r','Regurgitant volume (mL)',NOCMR,NOCMR,NOCMR,'No CMR outcome volume cut-off in secondary MR']],
+ mk:[['LVEDV/BSA (primary MR)','≥100 mL/m²','Myerson 2016; Kang dilation tiers are not used in MR'],
+  ['LA emptying fraction','<30%: higher risk after repair (aHR 3.78)','Altes 2025 (n=284)'],
+  ['Ventricular scar (secondary MR)','Present: RF is prognostic; without scar RF carries less weight (ICM)','Wang 2023 (RF × LGE interaction in ICM, not NICM)'],
+  ['MVP: LGE papillary muscle or inferolateral wall','Present: arrhythmic risk marker (VT, SCD or unexplained syncope HR 4.2; CV events HR 2.6)','Figliozzi 2023 Radiology; Constant Dit Beaufils 2021'],
+  ['Mitral annular disjunction','Descriptive only','Not associated with outcome in Figliozzi 2023'],
+  ['Expected LVEDV fall after correction','≈ regurgitant volume ÷ LVEF (estimate, not a grade)','Uretsky 2020 (n=63; r 0.77, 0.87 with <10 mL residual MR)']],
+ echo:[['h','Primary MR'],['r','Regurgitant fraction (%)','<30','30–49','≥50','ase17'],['r','Regurgitant volume (mL)','<30','30–59','≥60','ase17'],['r','EROA (cm²)','<0.20','0.20–0.39','≥0.40','ase17'],['r','Vena contracta (cm)','<0.3','—','≥0.7','aha'],
+  ['h','Secondary MR'],['r','Regurgitant fraction (%)','—','<50 (progressive)','≥50','aha'],['r','Regurgitant volume (mL)','—','<60 (progressive)','≥60','aha'],['r','EROA (cm²)','—','<0.40 (progressive)','≥0.40','aha']],
+ echoSrc:'aha',echoNote:'Primary MR: ASE 2017 (mild and moderate split); ACC/AHA 2020 Table 17 gives the same severe limits. Secondary MR: ACC/AHA 2020 Table 18 (2D PISA underestimates EROA in secondary MR).',
+ how:['RVol = LV stroke volume (volumetric) − aortic forward flow (PC); RF = RVol ÷ LV stroke volume. With coexisting AR, subtract net aortic flow (forward − regurgitant) instead. Mitral inflow − aortic forward flow has its own thresholds (above).','EROA is an echo measure and is not used on CMR.'],ev:'mr-ev'},
+
+'tr-cut':{title:'Tricuspid regurgitation',lead:'CMR grades TR by the indirect method (RV stroke volume − pulmonary forward flow). The CMR bands are outcome risk strata (Margonato 2025, Zhan 2020), not echo-style grades.',
+ cmr:[['r','TR fraction (%)','<20','20 to <40 (elevated risk)','≥40 high risk; ≥50 highest','Margonato 2025 Circulation (hazard ratio >1 from 20%, >2 from 40%); Zhan 2020 JACC (≥50%, functional TR, highest-risk stratum)'],
+  ['r','TR volume (mL)','<35','35 to <45','≥45','Wang 2021 ≥35; Zhan 2020 ≥45. TRF governs when they disagree'],
+  ['n','4D flow reads about 16 mL higher with poor agreement (kappa ≤0.07); these bands assume the indirect method.']],
+ mk:[['Effective RVEF (forward flow ÷ RVEDV)','≤25%: higher mortality in ≥moderate functional TR','Zhang 2026 JACC CVI (n=453; externally validated)'],
+  ['Forward SV ÷ RVESV','≤0.57: death or HF hospitalisation (aHR 2.36)','Margonato 2026 Circ CV Imaging (n=631; RV–PA coupling surrogate)'],
+  ['RVEDV/BSA','100–150 intermediate; >150 mL/m² high risk','Hinojar 2025 (≥severe TR by echo, n=314)'],
+  ['RVEF (total)','<50% high risk; 50–60% intermediate. Interpret with caution after T-TEER','Hinojar 2025; Bombace 2025 (RVEF can rise with worse TR after T-TEER)'],
+  ['RV/LV EDV ratio','≥1.27 (weak, HR 1.47)','Zhang 2025 JACC Adv (n=949)'],
+  ['RACI (RA EDV ÷ RVEDV)','≥0.62: higher mortality in functional TR (HR 2.06)','Zhang 2026 Circ CV Imaging (n=633)'],
+  ['Liver ECV','≥32%: right-sided HF and adverse outcomes; tertiles 32.5% and 41.3% (top tertile 3-year survival 57% vs 88–89%)','Margonato 2025 (1.5 T MOLLI, n=371); Villar-Calle 2026 (n=234, ≥moderate TR). Comparable liver ECV method only'],
+  ['RV free-wall longitudinal strain','Magnitude ≤16%: higher mortality in severe functional TR (HR 1.14 per 1% worse)','Romano 2021 JACC CVI (n=544); software-specific'],
+  ['Septal non-ischemic LGE','Present: higher risk','Functional TR cohort, n=663 (presence only)']],
+ echo:[['r','EROA (cm²)','<0.20','0.20–0.39','≥0.40','ase17'],['r','Regurgitant volume (mL)','<30','30–44','≥45','ase17'],['r','Vena contracta (cm)','<0.3','0.3–0.69','≥0.7','ase17'],['r','Hepatic vein systolic flow reversal','—','—','Present','aha'],
+  ['h','Proposed extension of severe'],['r','Vena contracta, biplane (mm)','Severe 7–13','Massive 14–20','Torrential ≥21','hahn'],['r','EROA, PISA (mm²)','Severe 40–59','Massive 60–79','Torrential ≥80','hahn']],
+ echoSrc:'ase17',echoNote:'ASE 2017; ACC/AHA 2020 Table 20 gives the same severe limits (VC ≥0.7 cm, EROA ≥0.40 cm², RVol ≥45 mL). Massive and torrential: Hahn & Zamorano 2017 proposal (columns read severe, massive, torrential).',
+ how:['RVol = RV stroke volume (volumetric) − pulmonary forward flow (PC); TRF = RVol ÷ RV stroke volume. Invalid with significant PR or shunt.'],ev:'tr-ev'},
+
+'pr-cut':{title:'Pulmonic regurgitation',lead:'CMR measures PR fraction directly in the main pulmonary artery. The bands are a repaired-TOF convention, not outcome-derived; RV size drives decisions.',
+ cmr:[['r','PR fraction (%)','<20','20–40','>40','2022 CMR native-regurgitation review (Frontiers CV Med); ASE 2017 uses the same bands. Convention from repaired-TOF studies'],
+  ['r','PR volume (mL)',NOCMR,NOCMR,NOCMR,'No CMR PR volume cut-off has been defined']],
+ mk:[['RVEDV/BSA (repaired TOF)','≥160 mL/m²: above the limit for RV normalisation after PVR','Oosterhof 2007 Circulation (n=71; surrogate endpoint)'],
+  ['RVESV/BSA (repaired TOF)','<80 favourable; 80–95 above the favourable limit; >95 poorer RV outcome and more death, VT or HF (HR 2.89)','Bokma 2016 Eur Heart J (n=65); Bokma 2023; Oosterhof 2007 <82'],
+  ['RV mass/volume ratio (repaired TOF)','≥0.45 g/mL: higher death or VT risk (HR 4.08)','INDICATOR, Geva 2018 (n=452); mixed pressure and volume load']],
+ echo:[['r','Regurgitant fraction (%)','<20','20–40','>40','ase17'],['r','Jet width ÷ pulmonary annulus','—','—','>0.7','ase17'],['r','PR index','—','—','<0.77','ase17'],['r','Pressure half-time of PR jet (ms)','—','—','<100','ase17'],['r','Diastolic flow reversal, main or branch PAs','—','—','Prominent','ase17']],
+ echoSrc:'ase17',echoNote:'ASE 2017 Table 16; the RF bands there were borrowed from the CMR literature. PHT is unreliable with high RV end-diastolic pressure.',
+ how:['Through-plane PC in the mid main pulmonary artery, perpendicular to flow; branch-PA flow if the main PA is short or turbulent.']},
+
+'ms-cut':{title:'Mitral stenosis',lead:'Only cine planimetry has a CMR cutoff, and it is agreement-based. Phase contrast underestimates mitral gradients, so gradient and pressure half-time are not graded on CMR.',
+ cmr:[['r','Planimetric MVA, cine (cm²)','—','—','<1.65 (≈ cath ≤1.5)','Djavidani 2005 JACC (n=22; sensitivity 89%, specificity 75%). CMR reads about 5% larger than cath'],
+  ['r','Mean gradient, PC (mmHg)',NOCMR,NOCMR,NOCMR,'PC-MRI underestimates mitral gradients vs Doppler; heart-rate dependent'],
+  ['r','Pressure half-time, PC (ms)',NOCMR,NOCMR,NOCMR,'Not validated against cath on CMR']],
+ mk:[],
+ echo:[['r','MVA, planimetered or PHT (cm²)','—','>1.5 (progressive)','≤1.5 (very severe ≤1.0)','aha'],['r','Pressure half-time (ms)','—','<150 (progressive)','≥150','aha'],['r','Mean gradient (mmHg)','<5','5–10','>10','eae09'],['r','PA systolic pressure (mmHg)','<30','30–50','>50','eae09']],
+ echoSrc:'aha',echoNote:'ACC/AHA 2020 Table 16 (area and PHT; ASE now defers to it for MS). Mean gradient and PA pressure: EAE/ASE 2009 Table 9, supportive only, at heart rate 60–80 in sinus rhythm.',
+ how:['Planimetry on a stack of thin cine slices through the leaflet tips in mid-diastole; take the smallest orifice.']},
+
+'ts-cut':{title:'Tricuspid stenosis',lead:'No CMR validation exists (case reports only). Use echo. CMR can show leaflet morphology, RA size and carcinoid or rheumatic involvement.',
+ cmr:[['r','Any CMR measure',NOCMR,NOCMR,NOCMR,'No CMR validation study']],mk:[],
+ echo:[['r','Mean gradient (mmHg)','—','—','≥5','eae09'],['r','Inflow time–velocity integral (cm)','—','—','>60','eae09'],['r','Pressure half-time (ms)','—','—','≥190','eae09'],['r','Valve area, continuity (cm²)','—','—','≤1.0','eae09']],
+ echoSrc:'eae09',echoNote:'EAE/ASE 2009 Table 10: findings of haemodynamically significant TS. More than mild TR makes the continuity area underestimate. Supportive: RA at least moderately enlarged, dilated IVC.',how:[]},
+
+'ps-cut':{title:'Pulmonic stenosis',lead:'CMR values are adapted from echo or anatomic; none is outcome-validated. 2D phase contrast reads below Doppler.',
+ cmr:[['r','Peak velocity, PC (m/s)','—','—','>4','SCMR 2025 Table 57 (adapted from echo); ≤4 is not graded because PC may under-read'],
+  ['r','Conduit minimal diameter (mm)','—','—','<18: obstruction likely','Martinez/Mohiaddin 1992 (n=52; anatomic, not outcome-based; calcified obstruction can be missed)']],
+ mk:[['RV mass/volume ratio (repaired TOF)','≥0.45 g/mL: higher death or VT risk (HR 4.08)','INDICATOR, Geva 2018 (n=452); mixed pressure and volume load']],
+ echo:[['r','Peak velocity (m/s)','<3','3–4','>4','eae09'],['r','Peak gradient (mmHg)','<36','36–64','>64','eae09']],
+ echoSrc:'eae09',echoNote:'EAE/ASE 2009 Table 11.',
+ how:['Through-plane PC at the level of the highest velocity (in-plane localiser first); VENC above the expected peak.']}};
+const ECHO_REF={aha:['Otto CM, et al. 2020 ACC/AHA guideline for the management of patients with valvular heart disease. Circulation 2021;143:e72–e227.','10.1161/CIR.0000000000000923'],
+ ase17:['Zoghbi WA, et al. Recommendations for noninvasive evaluation of native valvular regurgitation. J Am Soc Echocardiogr 2017;30:303–71.','10.1016/j.echo.2017.01.007'],
+ eae09:['Baumgartner H, et al. Echocardiographic assessment of valve stenosis: EAE/ASE recommendations for clinical practice. J Am Soc Echocardiogr 2009;22:1–23.','10.1016/j.echo.2008.11.029'],
+ hahn:['Hahn RT, Zamorano JL. The need for a new tricuspid regurgitation grading scheme. Eur Heart J Cardiovasc Imaging 2017;18:1342–3.','10.1093/ehjci/jex139']};
+function cutView(it){const c=CUT[it.id];
+ let h=`<div class="dhead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>${esc(it.title)}</h2><button class="fav ${isFav(it.id)?'on':''}" data-fav="${it.id}" aria-pressed="${isFav(it.id)?'true':'false'}" aria-label="Favorite: ${esc(it.title)}">${isFav(it.id)?HEART_ON:HEART}</button></div><div class="wrap">`;
+ h+=`<p class="cutlead">${esc(c.lead)}</p>`;
+ const grid=(rows,cap,echo)=>{let t=`<div class="card cutcard${echo?' echo':''}"><h3>${cap}</h3><div class="scroll"><table class="tbl cut"><thead><tr><th scope="col">Parameter</th><th scope="col">Mild</th><th scope="col">Moderate</th><th scope="col">Severe</th></tr></thead><tbody>`;
+  for(const r of rows){if(r[0]==='h')t+=`<tr class="sub"><th colspan="4" scope="colgroup">${esc(r[1])}</th></tr>`;
+   else if(r[0]==='n')t+=`<tr class="cnote"><td colspan="4">${esc(r[1])}</td></tr>`;
+   else{const na=x=>x===NOCMR?` class="nocmr"`:x==='—'?` class="dash"`:'';
+    if(r[2]===NOCMR&&r[3]===NOCMR&&r[4]===NOCMR)t+=`<tr><th scope="row">${esc(r[1])}</th><td colspan="3" class="nocmr">${NOCMR}</td></tr>`;
+    else t+=`<tr><th scope="row">${esc(r[1])}</th><td${na(r[2])}>${esc(r[2])}</td><td${na(r[3])}>${esc(r[3])}</td><td${na(r[4])} data-sev>${esc(r[4])}</td></tr>`;
+    if(!echo&&r[5])t+=`<tr class="csrc"><td colspan="4">${esc(r[5])}</td></tr>`}}
+  return t+'</tbody></table></div>'};
+ h+=grid(c.cmr,'CMR cutoffs')+'</div>';
+ if(c.mk&&c.mk.length){h+=`<div class="card cutcard"><h3>Outcome-linked CMR markers</h3><ul class="mklist">${c.mk.map(m=>`<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span><small>${esc(m[2])}</small></li>`).join('')}</ul><p class="cnote2">Each marker was derived in the population named; applied elsewhere it is outside its derivation population.</p></div>`}
+ h+=grid(c.echo,'Echo cutoffs (for comparison)',1)+`<p class="cnote2">${esc(c.echoNote)}</p></div>`;
+ const refs=[...new Set([c.echoSrc,...c.echo.filter(r=>r[0]==='r').map(r=>r[5])])].map(k=>ECHO_REF[k]);
+ h+=`<div class="card cutcard"><h3>Measuring on CMR</h3>${c.how.length?`<ul class="howl">${c.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="cnote2">CMR sources are listed under each cutoff${c.ev?'; full citations with DOIs are on the Evidence tab':''}. Echo sources:</p><ul class="howl">${refs.map(([t,d])=>`<li>${esc(t)} <a href="https://doi.org/${d}" target="_blank" rel="noopener">doi:${d}</a></li>`).join('')}</ul></div>`;
+ return h+'</div>'}
+
 function raGradeTable(it,s){const ctx=s.ctx||'gen';const row=(l,a,b)=>`<tr><th>${l}</th><td>${a}</td><td><span class="ref">${b}</span></td></tr>`;
  let h=`<div class="card"><h3>Interpretations used on this page</h3><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Rule</th><th>Source and population</th></tr></thead><tbody>`;
  h+=row('All volumes and EF','Within / above / below SCMR 2025 limits','Reference interval; statistical. EF not interpretable in AF');
@@ -1732,22 +1672,16 @@ ${EV_PAGES[it.id].bottom}</ul></div>`;
 let current=null;
 // ---------- Report: findings built from the values entered on each page ----------
 
-const INIT=JSON.stringify({av:avState,ao:aoState,ecv:ecvState,iron:ironState});
+const INIT=JSON.stringify({ao:aoState,ecv:ecvState,iron:ironState});
 function setCase(k,v){CASE[k]=v;ITEMS.forEach(i=>{if(i.methods)getState(i)[k]=v});
- for(const id in avState){if(k==='bsa'&&'bsa' in avState[id])avState[id].bsa=v}
  if(k in aoState)aoState[k]=v}
 function clearAll(){scanClose();for(const k in state)delete state[k];const o=JSON.parse(INIT);
- for(const [src,dst] of [[o.av,avState],[o.ao,aoState],[o.ecv,ecvState],[o.iron,ironState]]){if(src===o.av){for(const id in dst)Object.assign(dst[id],src[id])}else Object.assign(dst,src)}
+ for(const [src,dst] of [[o.ao,aoState],[o.ecv,ecvState],[o.iron,ironState]])Object.assign(dst,src);
  CASE.sex='';CASE.bsa=''}
 function pOut(x){if(!x.classList.contains('ok'))x.setAttribute('data-d',dirOf(x.textContent));return x.outerHTML}
 function ctxFor(id){const it=ITEMS.find(i=>i.id===id);
  if(it&&it.methods)return chamberCtx(it,getState(it));
  if(id==='ao-calc')return aoCtx();
- const st=avState[id]||{};
- if(id==='ar-calc')return st.m==='direct'?'direct aortic phase contrast':'LV stroke volume − pulmonary forward flow';
- if(id==='mr-calc')return (st.t==='s'?'secondary MR':'primary MR')+' · '+(st.m==='inflow'?'mitral inflow − aortic forward flow':'LV stroke volume − aortic forward flow');
- if(id==='tr-calc')return 'RV stroke volume − pulmonary forward flow';
- if(id==='pr-calc')return st.m==='direct'?'direct pulmonary phase contrast':'RV stroke volume − LV stroke volume';
  if(id==='ecv'){const f=ecvState.f,L=LOCAL[f]||{},lr=[];if(lrRange(f,'t1lo','t1hi'))lr.push('T1 '+L.t1lo+'–'+L.t1hi+' ms');if(lrRange(f,'ecvlo','ecvhi'))lr.push('ECV '+L.ecvlo+'–'+L.ecvhi+'%');if(lrRange(f,'t2lo','t2hi'))lr.push('T2 '+L.t2lo+'–'+L.t2hi+' ms');
   const R=(ECV_REF[f]||[])[parseInt(ecvState.seq)];
   return f+' T · '+(lr.length?'center range'+(L.lab?' ('+L.lab+')':'')+(L.n?', n='+L.n:'')+': '+lr.join(', '):'no center range')+' · '+(R&&ecvState.seq!==''?'SCMR 2025 Table 90: '+R[0]:'no sequence-matched SCMR set')}
@@ -1772,14 +1706,6 @@ function buildReport(){const out=[];
   const M=x.methods[s.method];const cx=(s.ctx&&s.ctx!=='gen')?'; context: '+s.ctx:'';
   add(name,id,(M&&M.label?M.label:s.method)+' · '+(s.sex==='f'?'female':'male')+cx,resultsHTML(x))}
  add('Aorta','ao-calc',(aoState.lvl||'')+(parseFloat(aoState.d)>0?', diameter '+aoState.d+' mm':'')+(parseFloat(aoState.age)>0?', age '+aoState.age:'')+' · '+(aoState.sex==='f'?'female':'male'),aoResults(),null,r=>Object.assign(r,{lab:r.lab.toLowerCase()}));
- add('Aortic valve: regurgitation','ar-calc','',avResults('ar-calc'));
- add('Aortic valve: stenosis','as-calc','',avResults('as-calc'));
- add('Mitral valve: regurgitation','mr-calc','',avResults('mr-calc'));
- const v0=avState['sten-calc'].v;
- for(const [v,name] of [['ms','Mitral valve: stenosis'],['ts','Tricuspid valve: stenosis'],['ps','Pulmonic valve: stenosis']]){avState['sten-calc'].v=v;add(name,'sten-calc','',avResults('sten-calc'))}
- avState['sten-calc'].v=v0;
- add('Tricuspid valve: regurgitation','tr-calc','',avResults('tr-calc'));
- add('Pulmonic valve: regurgitation','pr-calc','',avResults('pr-calc'));
  add('ECV and native T1','ecv','Field strength '+ecvState.f+' T',ecvResults(),r=>!/^(Partition|ΔR1)/.test(r.lab));
  add('Iron (T2*)','iron','',ironResults());
  return out}
@@ -1789,10 +1715,10 @@ function pillShort(r){if(!r.pills[0])return '';const d=document.createElement('d
 function vShort(r){const u=r.unit&&!/\/m²/.test(r.unit)&&r.unit.length<7?r.unit:'';return r.val+(u?(u==='%'?'':' ')+u:'')}
 const KEYG_ALL=1;const KEYG={'lv-vol':[[/EF$/],[/EDV\/BSA$/,/EDV$/],[/ESV\/BSA$/,/ESV$/],[/mass\/BSA$/,/mass$/]],'rv-vol':[[/EF$/],[/EDV\/BSA$/,/EDV$/],[/ESV\/BSA$/,/ESV$/],[/mass\/BSA$/,/mass$/]],
  'la-vol':[[/EF$/],[/max.*BSA/i,/max/i],[/LACI/]],'ra-vol':[[/EF$/],[/max.*BSA/i,/max/i],[/RACI/],[/area/i],[/strain/i]]};
-const SHORTN={'lv-vol':'LV','rv-vol':'RV','la-vol':'LA','ra-vol':'RA','ao-calc':'Ao','ar-calc':'AR','as-calc':'AS','mr-calc':'MR','tr-calc':'TR','pr-calc':'PR','ecv':'ECV','iron':'Iron'};
+const SHORTN={'lv-vol':'LV','rv-vol':'RV','la-vol':'LA','ra-vol':'RA','ao-calc':'Ao','ecv':'ECV','iron':'Iron'};
 function keyRows(g){if(g.all)return g.rows;const G=KEYG[g.open];if(!G)return g.rows.slice(0,6);const out=[];
  for(const grp of G){let hit=null;for(const re of grp){hit=g.rows.find(r=>re.test(r.lab));if(hit)break}if(hit&&!out.includes(hit))out.push(hit)}return out.length?out:g.rows.slice(0,4)}
-function sname(g){let n=SHORTN[g.open]||g.name;if(g.open==='sten-calc')n=g.name.startsWith('Mitral')?'MS':g.name.startsWith('Tricuspid')?'TS':'PS';
+function sname(g){let n=SHORTN[g.open]||g.name;
  if(g.open==='ao-calc'&&parseFloat(aoState.d)>0)n+=' ('+(aoState.lvl||'')+' '+aoState.d+' mm)';return n}
 function noteOf(html){const d=document.createElement('div');d.innerHTML=html;const n=[...d.querySelectorAll('.rnote')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter((t,i,a)=>t&&a.indexOf(t)===i);return n.join(' ')}
 function lineOf(g,only){let rs=keyRows(g);if(only)rs=rs.filter(r=>r.cls==='hi'||r.cls==='lo');if(!rs.length)return '';
@@ -1848,31 +1774,17 @@ function renderSide(){let on=null;if(current){const g=vgOf(current);on=g?(g.id||
 const SCAN_OK=/^https?:$/.test(location.protocol);
 const T=(k,id,key)=>[k,id,key];
 const CANON={
- lvedv:{l:'LV EDV',u:'mL',lo:20,hi:600,idx:1,to:[T('st','lv-vol','a'),T('av','ar-calc','edv'),T('av','mr-calc','edv'),T('st','rv-vol','lv'),T('st','la-vol','lv'),T('av','tr-calc','lvedv'),T('av','pr-calc','lvedv')],w:'LV, AR, MR, RV, LA, TR, PR'},
- lvesv:{l:'LV ESV',u:'mL',lo:5,hi:500,idx:1,to:[T('st','lv-vol','b'),T('av','ar-calc','esv')],w:'LV, AR'},
- lvsv:{l:'LV SV',u:'mL',lo:10,hi:250,idx:1,to:[T('av','ar-calc','lvsv'),T('av','mr-calc','lvsv'),T('av','pr-calc','lvsv')],w:'AR, MR, PR'},
- lvef:{l:'LV EF',u:'%',lo:5,hi:90,to:[T('av','ar-calc','ef')],w:'AR'},
+ lvedv:{l:'LV EDV',u:'mL',lo:20,hi:600,idx:1,to:[T('st','lv-vol','a'),T('st','rv-vol','lv'),T('st','la-vol','lv')],w:'LV, RV, LA'},
+ lvesv:{l:'LV ESV',u:'mL',lo:5,hi:500,idx:1,to:[T('st','lv-vol','b')],w:'LV'},
  lvmass:{l:'LV mass',u:'g',lo:20,hi:500,idx:1,to:[T('st','lv-vol','c')],w:'LV'},
- rvedv:{l:'RV EDV',u:'mL',lo:30,hi:600,idx:1,to:[T('st','rv-vol','a'),T('av','tr-calc','rvedv'),T('av','pr-calc','rvedv'),T('av','sten-calc','rvedv')],w:'RV, TR, stenosis'},
- rvesv:{l:'RV ESV',u:'mL',lo:10,hi:500,idx:1,to:[T('st','rv-vol','b'),T('av','tr-calc','rvesv'),T('av','pr-calc','rvesv')],w:'RV, TR'},
- rvsv:{l:'RV SV',u:'mL',lo:10,hi:250,idx:1,to:[T('av','tr-calc','rvsv'),T('av','pr-calc','rvsv')],w:'TR, PR'},
- rvmass:{l:'RV mass',u:'g',lo:10,hi:200,idx:1,to:[T('st','rv-vol','c'),T('av','sten-calc','rvm')],w:'RV, stenosis'},
+ rvedv:{l:'RV EDV',u:'mL',lo:30,hi:600,idx:1,to:[T('st','rv-vol','a')],w:'RV'},
+ rvesv:{l:'RV ESV',u:'mL',lo:10,hi:500,idx:1,to:[T('st','rv-vol','b')],w:'RV'},
+ rvmass:{l:'RV mass',u:'g',lo:10,hi:200,idx:1,to:[T('st','rv-vol','c')],w:'RV'},
  lamax:{l:'LA max volume',u:'mL',lo:10,hi:300,idx:1,to:[T('st','la-vol','a')],w:'LA'},
  lamin:{l:'LA min volume',u:'mL',lo:5,hi:250,idx:1,to:[T('st','la-vol','b')],w:'LA'},
  ramax:{l:'RA max volume',u:'mL',lo:10,hi:300,idx:1,to:[T('st','ra-vol','a')],w:'RA'},
  ramin:{l:'RA min volume',u:'mL',lo:5,hi:250,idx:1,to:[T('st','ra-vol','b')],w:'RA'},
  raarea:{l:'RA area',u:'cm²',lo:3,hi:60,to:[T('st','ra-vol','area')],w:'RA'},
- aofwd:{l:'Aortic forward volume',u:'mL',lo:5,hi:250,to:[T('av','ar-calc','fwd'),T('av','mr-calc','fwd')],w:'AR, MR'},
- aorev:{l:'Aortic regurgitant volume',u:'mL',lo:0,hi:200,to:[T('av','ar-calc','rev')],w:'AR'},
- pafwd:{l:'Pulmonary forward volume',u:'mL',lo:5,hi:250,to:[T('av','tr-calc','pf'),T('av','pr-calc','fwd'),T('av','ar-calc','pf')],w:'TR, PR, AR'},
- avvmax:{l:'Aortic peak velocity',u:'m/s',lo:0.3,hi:8,to:[T('av','as-calc','vmax')],w:'AS'},
- avmg:{l:'Aortic mean gradient',u:'mmHg',lo:1,hi:120,to:[T('av','as-calc','mg')],w:'AS'},
- avarea:{l:'Aortic valve area',u:'cm²',lo:0.2,hi:6,to:[T('av','as-calc','ava')],w:'AS'},
- mvarea:{l:'Mitral valve area',u:'cm²',lo:0.3,hi:8,to:[T('av','sten-calc','mva')],w:'MS'},
- mvpht:{l:'Mitral pressure half-time',u:'ms',lo:20,hi:600,to:[T('av','sten-calc','pht')],w:'MS'},
- mvmg:{l:'Mitral mean gradient',u:'mmHg',lo:0.5,hi:50,to:[T('av','sten-calc','mg')],w:'MS'},
- pvvel:{l:'Pulmonic peak velocity',u:'m/s',lo:0.3,hi:8,to:[T('av','sten-calc','pv')],w:'PS'},
- cond:{l:'Conduit minimal diameter',u:'mm',lo:5,hi:40,to:[T('av','sten-calc','cd')],w:'PS'},
  bsa:{l:'BSA',u:'m²',lo:0.5,hi:3.5,to:[],w:'all calculators'}};
 const ENT=[['ra',/\b(ra|right\s+atri\w*)\b/i],['la',/\b(la|left\s+atri\w*)\b/i],['lv',/\b(lv|left\s+ventric\w*)\b/i],['rv',/\b(rv|right\s+ventric\w*)\b/i],
  ['pa',/\b(mpa|qp)\b|pulmonary\s+(artery|forward|flow)/i],['pv',/\b(pv|pulmonic|rvot)\b|pulmonary\s+valve/i],['ao',/\b(av|aov|aortic|aorta)\b/i],['mv',/\b(mv|mitral)\b/i],['tv',/\b(tv|tricuspid)\b/i]];
@@ -1884,6 +1796,7 @@ const MET=[['bsa',/\bbsa\b|body\s*surface/i],['sex',/\b(sex|gender)\b/i],['ava',
  ['ef',/ejection\s*fraction|\bef\b/i],['mass',/\bmass\w*|myocardial\s*mass/i]];
 const MAP={lv:{edv:'lvedv',esv:'lvesv',sv:'lvsv',ef:'lvef',mass:'lvmass'},rv:{edv:'rvedv',esv:'rvesv',sv:'rvsv',mass:'rvmass'},la:{maxvol:'lamax',minvol:'lamin'},ra:{maxvol:'ramax',minvol:'ramin',area:'raarea'},
  ao:{fwd:'aofwd',sv:'aofwd',reg:'aorev',vmax:'avvmax',mg:'avmg',area:'avarea',ava:'avarea'},mv:{area:'mvarea',mva:'mvarea',pht:'mvpht',mg:'mvmg'},pv:{vmax:'pvvel',cond:'cond'},pa:{fwd:'pafwd',sv:'pafwd'}};
+for(const e in MAP)for(const m in MAP[e])if(!CANON[MAP[e][m]])delete MAP[e][m]; // valve flow fields have no calculator since eval19
 const PHI=/\b(mrn|dob|d\.o\.b|date\s+of\s+birth|medical\s+record|patient\s*(name|id)?|name\s*:|ssn|accession|encounter|dos\b)|\b\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/i;
 function unitOK(want,tok,isIdx){const t=tok.toLowerCase().replace(/\s+/g,'').replace('m^2','m²').replace(/m2$/,'m²').replace(/\/bsa$/,'/m²').replace('cm2','cm²');
  if(isIdx)return (want==='mL'&&t==='ml/m²')||(want==='g'&&t==='g/m²');
@@ -1948,13 +1861,13 @@ async function runScan(file){
 function scanClose(){if(scan&&scan.url)URL.revokeObjectURL(scan.url);scan=null}
 function scanFill(){
  if(scan.phi)return;
- const set=(k,id,key,v)=>{if(k==='st')getState(ITEMS.find(i=>i.id===id))[key]=v;else avState[id][key]=v};
+ const set=(k,id,key,v)=>{getState(ITEMS.find(i=>i.id===id))[key]=v};
  scan.wrote=[];scan.opens=[];
  for(const it of scan.items){if(!it.inc)continue;const v=parseFloat(it.v);if(!(v>=0))continue;const s=String(v);
   if(it.k==='bsa'){setCase('bsa',s);continue}
   for(const t of CANON[it.k].to){set(t[0],t[1],t[2],s);scan.wrote.push(t);if(!scan.opens.includes(t[1]))scan.opens.push(t[1])}}
- for(const id of scan.opens){const st=id==='ar-calc'||id==='as-calc'||id==='mr-calc'||id==='tr-calc'||id==='pr-calc'||id==='sten-calc'?avState[id]:null;if(st)st.example=false;else{const it=ITEMS.find(i=>i.id===id);if(it)getState(it).example=false}}}
-const SN={'lv-vol':'LV','rv-vol':'RV','la-vol':'LA','ra-vol':'RA','ar-calc':'Aortic regurgitation','as-calc':'Aortic stenosis','mr-calc':'Mitral regurgitation','tr-calc':'Tricuspid regurgitation','pr-calc':'Pulmonic regurgitation','sten-calc':'Mitral / pulmonic stenosis'};
+ for(const id of scan.opens){const it=ITEMS.find(i=>i.id===id);if(it)getState(it).example=false}}
+const SN={'lv-vol':'LV','rv-vol':'RV','la-vol':'LA','ra-vol':'RA'};
 function scanHTML(){
  if(!scan)return `<div class="card"><h3>Scan a report image</h3><p class="ref" style="margin:0 0 8px">Read measurements from a screenshot or photo of a report and fill the calculators. Everything is read on this device.</p>${SCAN_OK?'<div class="rbtns"><button class="primary" data-scan="start">Scan report image</button></div>':'<p class="ref">Scanning needs the website version of the app (it is not available in the offline single file).</p>'}</div>`;
  let h='<div class="card scan">';
@@ -1979,14 +1892,14 @@ function copyText(txt,btn,done){const o=btn.textContent;const ok=()=>{btn.textCo
 function copyResult(btn){const res=document.getElementById('results');const it=ITEMS.find(i=>i.id===current);
  if(!res||res.classList.contains('held')){const o=btn.textContent;btn.textContent='Fix highlighted values first';setTimeout(()=>{btn.textContent=o},1800);return}
  const rows=rowsOf(res.innerHTML);if(!rows.length){const o=btn.textContent;btn.textContent='Nothing to copy yet';setTimeout(()=>{btn.textContent=o},1800);return}
- const nm=current==='sten-calc'?({ms:'Mitral valve: stenosis',ts:'Tricuspid valve: stenosis',ps:'Pulmonic valve: stenosis'})[avState['sten-calc'].v]||it.title:it.title;
+ const nm=it.title;
  copyText(lineOf({name:nm,open:current,rows:rows,all:true,note:noteOf(res.innerHTML)},false).replace(/^[^\[:]*/,nm+' ')+'\n'+FOOT(),btn)}
 function resetCurrent(){const it=ITEMS.find(i=>i.id===current);if(!it)return;const o=JSON.parse(INIT);const clr=(dst,src)=>{for(const k in src)if(src[k]==='')dst[k]=''};
  if(it.methods){const st=getState(it);for(const k of ['a','b','c','lv','area','rv','str','h','w'])if(k in st)st[k]='';for(const k of Object.keys(st))if(k.startsWith('v_'))delete st[k];st.example=false}
  else if(it.kind==='aocalc'){aoState.d='';aoState.age=''}
  else if(it.kind==='ecvcalc')clr(ecvState,o.ecv);
  else if(it.kind==='iron')clr(ironState,o.iron);
- else if(it.kind==='avcalc'&&avState[current]){const b=avState[current].bsa;clr(avState[current],o.av[current]);if(b!=null)avState[current].bsa=b;avState[current].example=false}
+
  render()}
 // ---------- input sanity checks
 function rangeFor(lab,u){const L=lab.toLowerCase();
@@ -2019,7 +1932,7 @@ function validate(){let bad=0;app.querySelectorAll('.vmsg,#warnbar').forEach(x=>
 function postUI(){const res=document.getElementById('results');document.body.classList.toggle('calcpage',!!res);app.classList.toggle('calc',!!res);
  if(res){const wrap=res.parentElement;if(wrap&&wrap.classList.contains('wrap')){let p=res.previousElementSibling;while(p&&!p.classList.contains('card'))p=p.previousElementSibling;
    if(p){p.classList.add('incard');wrap.classList.add('two')}
-   if(!wrap.querySelector('.actbar')){const it=ITEMS.find(i=>i.id===current)||{};const keeps=it.methods?'Clear the values on this page (keeps population and BSA)':(it.kind==='avcalc'?'Clear the values on this page (keeps BSA)':'Clear the values on this page');
+   if(!wrap.querySelector('.actbar')){const it=ITEMS.find(i=>i.id===current)||{};const keeps=it.methods?'Clear the values on this page (keeps population and BSA)':'Clear the values on this page';
     res.insertAdjacentHTML('afterend',`<div class="actbar"><button class="btn primary" data-copyres>Copy result</button><button class="btn" data-reset aria-label="${keeps}" title="${keeps}">Clear page</button><button class="btn" data-newpt aria-label="New patient: clears every page" title="New patient: clears every page">New patient</button></div>`)};
    const ab=wrap.querySelector('.actbar');let n=ab?ab.nextElementSibling:null;
    while(n){const nx=n.nextElementSibling;if(n.classList.contains('card')&&!n.dataset.fold){const hs=[...n.querySelectorAll(':scope > h3')];if(hs.length){const d=document.createElement('details');d.className='fold';const sm=document.createElement('summary');sm.textContent=hs.map(x=>x.textContent.trim()).join(' · ');hs[0].remove();while(n.firstChild)d.appendChild(n.firstChild);d.insertBefore(sm,d.firstChild);n.appendChild(d);n.dataset.fold='1'}}n=nx}}}
@@ -2029,7 +1942,7 @@ app.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.row inp
 app.addEventListener('change',()=>validate());
 app.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('keyd'))window.__ko=e.target.open},true);
 function render(){
- if(current){const it=ITEMS.find(i=>i.id===current);app.innerHTML=it.kind==='table'?tableView(it):it.kind==='iron'?ironView(it):it.kind==='aocalc'?aoView(it):it.kind==='evidence'?evidenceView(it):it.kind==='avcalc'?avView(it):it.kind==='ecvcalc'?ecvView(it):calcView(it)}
+ if(current){const it=ITEMS.find(i=>i.id===current);app.innerHTML=it.kind==='table'?tableView(it):it.kind==='iron'?ironView(it):it.kind==='aocalc'?aoView(it):it.kind==='evidence'?evidenceView(it):it.kind==='cut'?cutView(it):it.kind==='ecvcalc'?ecvView(it):calcView(it)}
  else app.innerHTML=tab==='home'?home():tab==='fav'?favView():tab==='report'?reportView():searchView();
  if(current)app.innerHTML=vgWrap(app.innerHTML,current);
  document.body.classList.toggle('bars-on',barsOn);
@@ -2048,7 +1961,7 @@ function openItem(id){current=resolveId(id);pushRecent(current);try{history.repl
 function goBack(){current=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}render()}
 
 app.addEventListener('click',e=>{
- const vt=e.target.closest('[data-vtab]');if(vt){if(vt.dataset.vv)avState['sten-calc'].v=vt.dataset.vv;current=vt.dataset.vtab;try{history.replaceState(null,'','#'+current)}catch(x){}render();return}
+ const vt=e.target.closest('[data-vtab]');if(vt){current=vt.dataset.vtab;try{history.replaceState(null,'','#'+current)}catch(x){}render();return}
  const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
  const sec=e.target.closest('[data-sec]');if(sec){const k=sec.dataset.sec;openSecs=openSecs.includes(k)?openSecs.filter(x=>x!==k):[...openSecs,k];try{localStorage.setItem('cmr-open',JSON.stringify(openSecs))}catch(_){}render();return}
  const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
@@ -2068,7 +1981,6 @@ app.addEventListener('click',e=>{
  if(e.target.closest('[data-lrtoggle]')){lrOpen=!lrOpen;render();return}
  if(e.target.closest('[data-lropen]')){lrOpen=true;render();const c=document.getElementById('lrcard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(e.target.closest('[data-lrclear]')){delete LOCAL[ecvState.f];saveLocal();render();return}
- if(e.target.closest('[data-usech]')&&current){chamberFill(current,true);render();return}
  if(e.target.closest('[data-tipx]')){try{localStorage.setItem('cmr-tip','1')}catch(x){}render();return}
  if(e.target.closest('[data-install]')&&deferredInstall){deferredInstall.prompt();deferredInstall=null;return}
  if(e.target.closest('[data-reset]')){resetCurrent();return}
@@ -2097,7 +2009,6 @@ app.addEventListener('input',e=>{
  if(e.target.matches('[data-cbsa]')){setCase('bsa',e.target.value);document.getElementById('rbody').innerHTML=reportBody();return}
  if(e.target.dataset.ao){aoState[e.target.dataset.ao]=e.target.value;if(e.target.dataset.ao==='bsa')setCase('bsa',e.target.value);aoState.example=false;if(e.target.dataset.ao==='lvl'){render();return}setRes(aoResults());return}
  if(e.target.dataset.ecv){ecvState[e.target.dataset.ecv]=e.target.value;if(e.target.dataset.ecv==='f'){ecvState.seq='';ecvState.t1seq=''}if(e.target.tagName==='SELECT'){render();return}setRes(ecvResults());return}
- if(e.target.dataset.av){avState[current][e.target.dataset.av]=e.target.value;if(e.target.dataset.av==='bsa')setCase('bsa',e.target.value);if(e.target.tagName==='SELECT'){render();return}{const ub=app.querySelector('.usech');if(ub){const fl=chamberFill(current,false);if(fl.length)ub.innerHTML=usechText(fl);else ub.remove()}}setRes(avResults(current));return}
  if(e.target.dataset.iron){ironState[e.target.dataset.iron]=e.target.value;setRes(ironResults());return}
  const k=e.target.dataset.in;if(!k||!current)return;const it=ITEMS.find(i=>i.id===current);const s=getState(it);s[k]=e.target.value;s.example=false;
  if(k==='h'||k==='w'){const h=parseFloat(s.h),w=parseFloat(s.w);if(h>0&&w>0){s.bsa=Math.sqrt((s.imp?h*2.54:h)*(s.imp?w*0.45359237:w)/3600).toFixed(2);const b=document.getElementById('bsa-'+it.id);if(b)b.value=s.bsa}}
@@ -2112,7 +2023,7 @@ document.getElementById('nav-fav').onclick=()=>{current=null;tab='fav';goBack()}
 document.getElementById('nav-report').onclick=()=>{current=null;tab='report';goBack()};
 document.getElementById('nav-search').onclick=()=>{current=null;tab='search';goBack()};
 
-const hid=(location.hash||'').slice(1);if(ITEMS.some(i=>i.id===hid))current=resolveId(hid);
+const hid=(location.hash||'').slice(1);if(ITEMS.some(i=>i.id===(LEGACY[hid]||hid))){current=resolveId(hid);if(current!==hid)try{history.replaceState(null,'','#'+current)}catch(e){}}
 // Check-inputs highlighting (owner decision P7): inputs named in a results alert's data-bad get aria-invalid and a red outline.
 function setRes(h){document.getElementById('results').innerHTML=h;syncInvalid()}
 function syncInvalid(){const bad=new Set();document.querySelectorAll('#results [data-bad]').forEach(n=>n.dataset.bad.split(',').forEach(k=>bad.add(k)));

@@ -18,18 +18,11 @@ await cham('lv-vol','',{},{bsa:1,a:120});await rec('P6','LVEDV/BSA'); // eval4: 
 await cham('lv-vol','m',{},{a:100,b:120});await rec('P7');
 await cham('la-vol','m',{},{bsa:1,a:56.1});await rec('P8','Max LA volume/BSA');
 await cham('la-vol','m',{},{bsa:1,a:62.1});await rec('P9','Max LA volume/BSA');
-await av('ar-calc',{fwd:100,rev:32});await rec('P10','Regurgitant fraction');
-await av('ar-calc',{ef:55});await rec('P11','LVEF');
-await av('tr-calc',{rvsv:100,pf:60});await rec('P12','TR fraction');
-await av('pr-calc',{fwd:100,rev:40.1});await rec('P13','PR fraction');
-await av('as-calc',{ava:1});await rec('P14','Planimetric AVA');
-await av('as-calc',{mg:40});await rec('P15','Mean gradient (PC)');
 await H.open('iron');await p.click('[data-ironf="1.5"]');await H.fill('#ir-c',9.9);await rec('P16');
 await H.open('iron');await p.click('[data-ironf="3"]');await H.fill('#ir-c',5.4);await rec('P17');
 await H.open('iron');await H.fill('#ir-l15',8);await rec('P18');
 await H.open('ao-calc');await p.click('[data-aosex=m]');await p.selectOption('#ao-lvl','sinus');await H.fill('#ao-age',25);await H.fill('#ao-d',36.22);await rec('P19');
 await H.open('ao-calc');await p.click('[data-aosex=m]');await p.selectOption('#ao-lvl','sinus');await H.fill('#ao-age',19.9);await H.fill('#ao-d',30);await rec('P20');
-await av('tr-calc',{lecv:32});await rec('P21','Liver ECV');
 await H.open('ecv');for(const [k,v] of Object.entries({hct:0.42,mpre:1000,mpost:450,bpre:1600,bpost:300}))await H.fill('#ecv-'+k,v);await p.waitForTimeout(800);await rec('P22','ECV');
 await H.open('ecv');for(const [k,v] of Object.entries({hct:42,mpre:1000,mpost:450,bpre:1600,bpost:300}))await H.fill('#ecv-'+k,v);await p.waitForTimeout(800);await rec('P23','ECV');
 fs.mkdirSync('results',{recursive:true});fs.writeFileSync(`results/owner-cases.json`,JSON.stringify(out,null,1));
