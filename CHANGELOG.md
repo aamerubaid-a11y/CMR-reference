@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12-eval19 (build cmr-ref-f8b84f1313; branch release/2026.12-eval19; NOT deployed, awaiting owner review)
+Owner request (28 Dec 2026): replace the valve calculators with cutoff tables, CMR first, echo alongside, "No CMR grading" where none exists.
+- Each valve page (aortic, mitral, tricuspid, pulmonic) now opens on a Cutoffs tab with the same two-row layout (Cutoffs | Evidence, then Regurgitation | Stenosis). Every lesion page shows: CMR cutoffs (mild / moderate / severe, with the source under each row), outcome-linked CMR markers with the population they were derived in, echo cutoffs for comparison, and how to measure on CMR with echo source DOIs.
+- CMR thresholds and sources are exactly those the eval18 calculators used (no threshold added, changed or dropped).
+- Echo values checked against the source documents: ACC/AHA 2020 Tables 13 (AS), 15 (AR), 16 (MS), 17 (primary MR), 18 (secondary MR), 20 (TR); ASE 2017 (mild/moderate split for MR and TR; PR Table 16); EAE/ASE 2009 Tables 9–11 (MS gradient, TS, PS); Hahn & Zamorano 2017 (TR massive and torrential, labelled a proposal).
+- Removed: valve calculator inputs and code, the valve sections of the Report tab, valve flow fields in report scanning (aortic and pulmonary flows, LV/RV SV, LVEF, valve area, gradients, conduit), the "Use values from the LV/RV pages" button and the old "Valve disease grading" (Table 57) page, which the new tables supersede. Old links and saved favourites (ar-calc, sten-calc, valves …) redirect to the new pages.
+- Checks (Chromium): suite2 278/0 (eval19.js adds 75 table, marker, layout, legacy-link, report and scan checks; valve-calculator tests retired), sweep 80/0, scan_flow 5/5 (2 valve-field checks retired), OCR under CSP clean, http_console clean, sw_offline pass, sw_update eval18 → eval19 pass, axe no violations (incl. 4 cutoff pages light/dark, 390 and 1600 px), fuzz clean. The original pre-remediation suite is retired: its valve section requires calculator inputs.
+
 ## 2026.12-eval18 (build cmr-ref-04917c7d3c; deployed 28 Dec 2026 22:27 UTC at ce9e80d; rollback point 657fd74 = eval17)
 End-to-end review (technical, scientific, CMR-reader, aesthetic). All existing include/exclude decisions kept.
 - Wording: out-of-population grades now say "Applied outside the population it was derived in (…)"; the "at the owner's request" phrase is removed from public text. "Grading (draft)" section renamed "Grading thresholds and sources". Kang band labels made exact ("mild >90 to <130", "moderate 150 to <200").
