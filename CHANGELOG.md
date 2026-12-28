@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12-eval20 (build cmr-ref-71438be834; branch release/2026.12-eval20; NOT deployed)
+## 2026.12-eval20 (build cmr-ref-71438be834; deployed 28 Dec 2026 23:26 UTC at b0c4d87; rollback point dabceb4 = eval19)
 Owner request: make the valve pages concise.
 - Each CMR cutoff row now shows only the cutoffs and author-year citations; the source paragraphs under each row are removed. Supporting markers are one line each (threshold, population in brackets, citations). Each page ends with a numbered reference list with DOI links; tapping a citation scrolls to it. The "Measuring on CMR" card is dropped. Thresholds are unchanged.
 - Added DOIs found in PubMed for Kany 2025, Debl 2005, Malahfji 2020, Margonato 2026, Zhang 2025, Zhang 2026 (RACI), Bombace 2025, Villar-Calle 2025, Constant Dit Beaufils 2021, Geva 2018, Martinez 1992, Vermes 2022 and SCMR 2025.

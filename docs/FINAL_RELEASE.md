@@ -1,3 +1,7 @@
+# Deployed: 2026.12-eval20
+
+Owner approved "Deploy" on 28 Dec 2026. Merge commit b0c4d87, GitHub Pages deployment 8917041025 succeeded 23:26 UTC. Rollback point dabceb4 (eval19).
+
 # Deployed: 2026.12-eval19
 
 Owner approved "Deploy" on 28 Dec 2026. Merge commit 186fe53, GitHub Pages deployment 8916688954 succeeded 23:07 UTC. Rollback point 0896e77 (eval18).
