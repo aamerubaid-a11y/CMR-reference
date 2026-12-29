@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12-eval23 (build cmr-ref-b3c80ca4b8; branch release/2026.12-eval23; NOT deployed)
+## 2026.12-eval23 (build cmr-ref-b3c80ca4b8; deployed 29 Dec 2026 01:21 UTC at 8b6d0c6; rollback point 6554a9d = eval22)
 Fixes from the eval22 recheck audit (28 Dec 2026). Reproduced on eval22 first; new tests fail on eval22 and pass here.
 - Correcting a scanned BSA recalculates volumes that were derived from indexed values, in the review (70 mL/m² × 1.6 = 112 mL) and later on the calculator page; a value the user typed is never changed.
 - Any entered value, including an aortic age on its own, now counts as an existing case, so a scan offers "Apply as new patient".
