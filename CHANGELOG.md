@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12-eval22 (build cmr-ref-b14d593123; branch release/2026.12-eval22; NOT deployed)
+## 2026.12-eval22 (build cmr-ref-b14d593123; deployed 29 Dec 2026 00:57 UTC at 2a9cef0; rollback point e99d1b9 = eval21)
 Fixes from the eval21 recheck audit (28 Dec 2026). Reproduced on eval21 first; new tests fail on eval21 and pass here.
 - AS table: CMR severity bands are the ACC/AHA 2020 bands adopted for phase contrast (Vmax 2.0–2.9 / 3.0–3.9 / ≥4; MG <20 / 20–39 / ≥40). The Kany 2025 MRI threshold (>1.65 m/s, >4.9 mmHg) is listed separately as a proposed lower limit for detecting mild AS.
 - Scan into a case that already has values: the review offers "Apply as new patient (clears current values)" as the primary action and "Add to current patient" as the alternative, and says when the image mentions a different sex.
