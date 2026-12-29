@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12-eval23 (build cmr-ref-b3c80ca4b8; branch release/2026.12-eval23; NOT deployed)
+Fixes from the eval22 recheck audit (28 Dec 2026). Reproduced on eval22 first; new tests fail on eval22 and pass here.
+- Correcting a scanned BSA recalculates volumes that were derived from indexed values, in the review (70 mL/m² × 1.6 = 112 mL) and later on the calculator page; a value the user typed is never changed.
+- Any entered value, including an aortic age on its own, now counts as an existing case, so a scan offers "Apply as new patient".
+- Clear page on LV also clears the LV EDV copies on the RV and LA pages.
+- The scanner reads BSA only from a BSA line ("BSA", "Body surface area"), not from "LV EDV/BSA".
+- ECV input warnings are kept in report text and copies.
+- Copied reports name any page left out because of out-of-range values.
+- Checks (Chromium): suite2 314/0 (5 new in eval23.js), scan_bsa 6/0, scan_mix 3/0, scan_race 3/0, sw_scope 2/0, sweep 80/0, scan_flow 5/5, OCR under CSP clean, http_console clean, sw_offline pass, sw_update eval22 → eval23 pass, axe no violations, fuzz clean.
+
 ## 2026.12-eval22 (build cmr-ref-b14d593123; deployed 29 Dec 2026 00:57 UTC at 2a9cef0; rollback point e99d1b9 = eval21)
 Fixes from the eval21 recheck audit (28 Dec 2026). Reproduced on eval21 first; new tests fail on eval21 and pass here.
 - AS table: CMR severity bands are the ACC/AHA 2020 bands adopted for phase contrast (Vmax 2.0–2.9 / 3.0–3.9 / ≥4; MG <20 / 20–39 / ≥40). The Kany 2025 MRI threshold (>1.65 m/s, >4.9 mmHg) is listed separately as a proposed lower limit for detecting mild AS.
