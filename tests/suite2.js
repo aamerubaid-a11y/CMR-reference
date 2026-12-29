@@ -138,7 +138,7 @@ const ecvIn=async(h)=>{await H.open('ecv');for(const [k,v] of Object.entries({hc
 {await ecvIn(70);const t=await H.text();rec(1,'HCT-70','ecv','Hct 70','no ECV value','range 15–65',t.replace(/\s+/g,' ').slice(0,160),!/\b\d+\.\d %?\s*Not interpreted/.test(t)&&/must be a percentage/.test(t))}
 {await ecvIn(15);const r=R(await H.rows(),'ECV');rec(1,'HCT-15','ecv','Hct 15 (lower bound)','ECV calculated','range inclusive',r.val,/^\d+\.\d$/.test(r.val))}
 {const rep=async()=>{await p.evaluate(()=>document.getElementById('nav-report').click());await p.waitForTimeout(800);return p.evaluate(()=>{const e=document.getElementById('rtext');return e?e.getAttribute('data-all'):''})};
- await ecvIn(0.42);const a=await rep();await ecvIn(42);const b=await rep();rec(1,'HCT-report','report','Report text with Hct 0.42, then 42','0.42: ECV not calculated in report; 42: ECV 26.2','screen/report agreement',a.slice(0,120)+' || '+b.slice(0,90),/ECV —%/.test(a)&&!/(^|[^0-9])26\.\d/.test(a)&&/ECV 26\.2%/.test(b))}
+ await ecvIn(0.42);const a=await rep();await ecvIn(42);const b=await rep();rec(1,'HCT-report','report','Report text with Hct 0.42, then 42','0.42: no ECV in report (value held); 42: ECV 26.2','screen/report agreement',a.slice(0,120)+' || '+b.slice(0,90),!/(^|[^0-9])26\.\d/.test(a)&&/ECV 26\.2%/.test(b))}
 // copy carries measured inputs for table-based results and the "Check inputs" note
 {await H.open('iron');await p.click('[data-ironf="1.5"]');await H.fill('#ir-c',9.9);await p.waitForTimeout(500);const c=await clip();rec(1,'COPY-iron15','iron','Cardiac T2* 9.9 at 1.5 T, copy','copy has T2* 9.9 ms, R2* and mg/g','screen/copy agreement',c.slice(0,200),/T2\* 9\.9 ms/.test(c)&&/R2\* 101/.test(c)&&/2\.74 mg\/g/.test(c)&&/severe iron overload/.test(c))}
 {await H.open('iron');await p.click('[data-ironf="3"]');await H.fill('#ir-c',5.4);await p.waitForTimeout(500);const c=await clip();rec(1,'COPY-iron3','iron','Cardiac T2* 5.4 at 3 T, copy','copy has T2* 5.4 ms; no mg/g','screen/copy agreement',c.slice(0,200),/T2\* 5\.4 ms/.test(c)&&!/mg\/g \(/.test(c)&&/<5\.5 ms/.test(c))}
@@ -193,4 +193,5 @@ await require('./eval13')(H,rec,R,has,av);
 await require('./eval17')(H,rec,R,has,av);
 await require('./eval18')(H,rec,R,has,av);
 await require('./eval19')(H,rec,R,has,av);
+await require('./eval21')(H,rec,R,has,av);
 const f=T.filter(t=>!t.pass);console.log(BROWSER,'total',T.length,'fail',f.length);for(const t of f)console.log('FAIL',t.id,'|',t.actual.slice(0,160));console.log('pageerrors',H.errs);await H.b.close()})()

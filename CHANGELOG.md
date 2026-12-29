@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12-eval21 (build cmr-ref-8d97bb584d; branch release/2026.12-eval21; NOT deployed)
+Fixes from an independent functional audit of eval20 (28 Dec 2026). Each bug was reproduced on eval20 before fixing; tests fail on eval20 and pass here.
+- Critical: values outside the plausible range are now held back from the Report and Copy all, as on the page (all seven modules); the report lists the held pages with links.
+- Critical: a cancelled scan that finishes later can no longer fill the next scan's review (scan results are tied to the scan that started them).
+- Clearing height or weight removes the BSA they produced (a typed BSA is kept).
+- Editing LV EDV on the LV page updates the LV EDV copy on the RV and LA pages when that copy still held the old value.
+- Copy all keeps an abnormal absolute volume even when its indexed value is normal.
+- The "Compared with" line no longer carries the context-button attribute (could not reproduce a visible effect; hardened).
+- Service worker: never caches error responses; deletes only its own old caches (cmr-ref-*), not other apps' caches on the same origin.
+- Wording: AR and MR CMR bands labelled outcome-derived risk thresholds, not consensus severity definitions; AS mild limits shown as ">1.65 to <4" and ">4.9 to <40 (proposed)"; LA emptying fraction "<30% before repair: more events after repair"; TR note names the populations behind each band.
+- Checks (Chromium): suite2 300/0 (13 new in eval21.js), scan_race 3/0, sw_scope 2/0 (both fail on eval20), sweep 80/0, scan_flow 5/5, OCR under CSP clean, http_console clean, sw_offline pass, sw_update eval20 → eval21 pass, axe no violations, fuzz clean.
+
 ## 2026.12-eval20 (build cmr-ref-71438be834; deployed 28 Dec 2026 23:26 UTC at b0c4d87; rollback point dabceb4 = eval19)
 Owner request: make the valve pages concise.
 - Each CMR cutoff row now shows only the cutoffs and author-year citations; the source paragraphs under each row are removed. Supporting markers are one line each (threshold, population in brackets, citations). Each page ends with a numbered reference list with DOI links; tapping a citation scrolls to it. The "Measuring on CMR" card is dropped. Thresholds are unchanged.

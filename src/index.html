@@ -401,7 +401,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval20 (evaluation release)';
+const APP_VERSION='2026.12-eval21 (evaluation release)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -783,7 +783,7 @@ let barsOn=false;try{barsOn=localStorage.getItem('cmr-bars')==='1'}catch(e){}
 const BARBTN=()=>`<button class="tlink" data-bars aria-pressed="${barsOn}">${barsOn?'Hide':'Show'} range bars</button>`;
 function resultsHTML(it){const s=getState(it);const r=derive(it,s);const keys=keyOrder(it);
  const any=Object.keys(r).length;
- let h=`<div class="rhead"><h3>Results</h3>${BARBTN()}</div><p class="rctx" data-ctx="${esc(chamberCtx(it,s))}"><b>Compared with:</b> ${esc(chamberCtx(it,s))}</p>`;
+ let h=`<div class="rhead"><h3>Results</h3>${BARBTN()}</div><p class="rctx" data-ctxtext="${esc(chamberCtx(it,s))}"><b>Compared with:</b> ${esc(chamberCtx(it,s))}</p>`;
  if(!any) return h+`<p class="empty">Enter volumes${it.kind==='ventricle'?' or mass':''}. Add BSA for indexed values.</p>`;
  const hm=helperMismatch(it,s);if(hm)return h+`<div class="rnote alert" role="alert"><span class="ref"><b>Check inputs:</b> ${hm} No reference comparison is shown.</span></div>`;
  const warn=impossible(it,s);if(warn)h+=`<div class="rnote alert" role="alert" data-bad="a,b"><span class="ref"><b>Check inputs:</b> ${warn}</span></div>`;
@@ -1445,7 +1445,7 @@ const VREF={
  djavidani:['Djavidani 2005','Djavidani B, et al. Planimetry of mitral valve stenosis by MRI. J Am Coll Cardiol 2005.','10.1016/j.jacc.2005.03.036'],
  martinez:['Martinez 1992','Martinez JE, et al. Obstruction in extracardiac ventriculopulmonary conduits: MRI with velocity mapping. J Am Coll Cardiol 1992;20:338–44.','10.1016/0735-1097(92)90099-9']};
 const CUT={
-'ar-cut':{lead:'CMR severe AR (RF ≥32%) sits well below the echo limit (≥50%).',
+'ar-cut':{lead:'CMR bands are outcome-derived risk thresholds from the cited cohorts, not consensus severity definitions. RF ≥32% predicted events, well below the echo severe limit (≥50%).',
  cmr:[['h','Native aortic valve'],
   ['r','Regurgitant fraction (%)','<15','15 to <32','≥32',['steeds','hashimoto','myerson12','bali']],
   ['r','Regurgitant volume, direct (mL)','—','—','>40',['polte','harris']],
@@ -1461,17 +1461,17 @@ const CUT={
  echo:[['r','Regurgitant fraction (%)','<30','30–49','≥50'],['r','Regurgitant volume (mL)','<30','30–59','≥60'],['r','EROA (cm²)','<0.10','0.10–0.29','≥0.30'],['r','Vena contracta (cm)','<0.3','0.3–0.6','>0.6'],['r','Jet width (% of LVOT)','<25','25–64','≥65'],['r','Holodiastolic reversal, abdominal aorta','—','—','Present']],
  echoRefs:['aha'],ev:'av-ev'},
 'as-cut':{lead:'No CMR stenosis cutoff is outcome-validated. Phase contrast under-reads velocity and gradient, so values below the severe limit do not exclude severe AS.',
- cmr:[['r','Peak velocity, PC (m/s)','>1.65','—','≥4 (very severe ≥5)',['kany','aha']],
-  ['r','Mean gradient, PC (mmHg)','>4.9','—','≥40',['kany','aha']],
+ cmr:[['r','Peak velocity, PC (m/s)','>1.65 to <4 (proposed)','—','≥4 (very severe ≥5)',['kany','aha']],
+  ['r','Mean gradient, PC (mmHg)','>4.9 to <40 (proposed)','—','≥40',['kany','aha']],
   ['r','Planimetric AVA (cm²)','—','—','≤1.0',['scmr','debl']],
   ['r','AVA/BSA (cm²/m²)','—','—','≤0.6',['aha']],
-  ['n','CMR planimetry reads about 15% larger than TEE. Small area with low gradient: consider CT calcium score.']],
+  ['n','Mild limits are a proposed MRI threshold with outcome associations (Kany 2025); severe limits are adopted from echo. CMR planimetry reads about 15% larger than TEE. Small area with low gradient: consider CT calcium score.']],
  mk:[['LGE','Present',['musa','dweck','barone','evolved']],
   ['ECV','>27% (not graded after AVR)',['kwak','treibel']],
   ['SV/BSA','<45 mL/m² (severe AS before AVR)',['thornton']]],
  echo:[['r','Peak velocity (m/s)','2.0–2.9','3.0–3.9','≥4.0 (very severe ≥5)'],['r','Mean gradient (mmHg)','<20','20–39','≥40 (very severe ≥60)'],['r','AVA (cm²)','—','—','≤1.0'],['r','AVA/BSA (cm²/m²)','—','—','≤0.6'],['r','Low-flow, low-gradient','—','—','AVA ≤1.0, SVi <35']],
  echoRefs:['aha'],ev:'av-ev'},
-'mr-cut':{lead:'CMR severe limits differ from echo: primary MR RF >40% (echo ≥50%), secondary MR RF ≥35%.',
+'mr-cut':{lead:'CMR bands are outcome-derived thresholds from the cited cohorts, not consensus severity definitions: primary MR RF >40% (echo ≥50%); secondary MR RF ≥35% (LVEF <50% cardiomyopathy).',
  cmr:[['h','Primary MR (LV stroke volume − aortic forward flow)'],
   ['r','Regurgitant fraction (%)','<20','20–40','>40',['steeds','myerson16']],
   ['r','Regurgitant volume (mL)','—','—','>55 (mortality ≥60)',['myerson16','penicka']],
@@ -1482,7 +1482,7 @@ const CUT={
   ['r','Regurgitant fraction (%)','<20','20 to <35','≥35',['wang23']],
   ['r','Regurgitant volume (mL)',NOCMR,NOCMR,NOCMR,[]]],
  mk:[['LVEDV/BSA','≥100 mL/m² (primary MR)',['myerson16']],
-  ['LA emptying fraction','<30% (after repair)',['altes']],
+  ['LA emptying fraction','<30% before repair: more events after repair',['altes']],
   ['LGE (secondary MR)','Present: RF prognostic (ICM)',['wang23']],
   ['LGE papillary muscle or inferolateral wall','Present (MVP)',['figliozzi','constant']],
   ['Expected LVEDV fall after correction','≈ RVol ÷ LVEF (estimate)',['uretsky20']]],
@@ -1492,7 +1492,7 @@ const CUT={
 'tr-cut':{lead:'Indirect method (RV stroke volume − pulmonary forward flow). The CMR bands are outcome risk strata.',
  cmr:[['r','TR fraction (%)','<20','20 to <40 (elevated risk)','≥40 high risk; ≥50 highest',['margonato25','zhan']],
   ['r','TR volume (mL)','<35','35 to <45','≥45',['wang21','zhan']],
-  ['n','Bands assume the indirect method; 4D flow reads higher.']],
+  ['n','TRF bands: Margonato 2025 (all-comer TR); ≥50%: Zhan 2020 (functional TR). Volume bands combine Wang 2021 (isolated severe TR) and Zhan 2020 (functional TR). Indirect method only; 4D flow reads higher.']],
  mk:[['Effective RVEF (forward flow ÷ RVEDV)','≤25%',['zhangE']],
   ['Forward SV ÷ RVESV','≤0.57',['margonato26']],
   ['RVEDV/BSA','100–150 intermediate; >150 mL/m² high (severe TR)',['hinojar']],
@@ -1696,8 +1696,12 @@ function rowsOf(html){const d=document.createElement('div');d.innerHTML=html;
   return {lab:q('.rl b')?q('.rl b').textContent.trim():'',unit,normal,val:q('.rv')?q('.rv').textContent.trim():'',
    pills:pills.map(pOut),grades:pills.map(x=>x.textContent.trim()),refs:[...r.querySelectorAll('.rs .ref')].map(x=>x.textContent.trim()).filter(Boolean),
    cls:pills.length?(pills.some(x=>x.classList.contains('hi'))?'hi':pills.some(x=>x.classList.contains('lo'))?'lo':'ok'):''}}))}
-function buildReport(){const out=[];
- const add=(name,open,ctx,html,keep,map)=>{let rows=rowsOf(html);if(keep)rows=rows.filter(keep);if(map)rows=rows.map(map);if(rows.length)out.push({name,open,ctx,rows,note:noteOf(html)})};
+function viewOf(it){return it.kind==='iron'?ironView(it):it.kind==='aocalc'?aoView(it):it.kind==='ecvcalc'?ecvView(it):calcView(it)}
+function pageHeld(id){const it=ITEMS.find(i=>i.id===id);if(!it)return false;const d=document.createElement('div');try{d.innerHTML=viewOf(it)}catch(e){return false}
+ return [...d.querySelectorAll('.row input[type=number]')].some(inp=>{const v=inp.getAttribute('value');if(v==null||v===''||!isFinite(parseFloat(v)))return false;const row=inp.closest('.row');
+  const r=rangeFor(((row.querySelector('label')||{}).textContent||'').trim(),((row.querySelector('.u')||{}).textContent||'').trim());const x=parseFloat(v);return !!r&&(x<r[0]||x>r[1])})}
+function buildReport(){const out=[];out.held=[];
+ const add=(name,open,ctx,html,keep,map)=>{if(pageHeld(open)){out.held.push({name,open});return}let rows=rowsOf(html);if(keep)rows=rows.filter(keep);if(map)rows=rows.map(map);if(rows.length)out.push({name,open,ctx,rows,note:noteOf(html)})};
  const it=id=>ITEMS.find(i=>i.id===id);
  for(const [id,name] of [['lv-vol','Left ventricle'],['rv-vol','Right ventricle'],['la-vol','Left atrium'],['ra-vol','Right atrium']]){const x=it(id),s=getState(x);
   const M=x.methods[s.method];const cx=(s.ctx&&s.ctx!=='gen')?'; context: '+s.ctx:'';
@@ -1714,7 +1718,8 @@ const KEYG_ALL=1;const KEYG={'lv-vol':[[/EF$/],[/EDV\/BSA$/,/EDV$/],[/ESV\/BSA$/
  'la-vol':[[/EF$/],[/max.*BSA/i,/max/i],[/LACI/]],'ra-vol':[[/EF$/],[/max.*BSA/i,/max/i],[/RACI/],[/area/i],[/strain/i]]};
 const SHORTN={'lv-vol':'LV','rv-vol':'RV','la-vol':'LA','ra-vol':'RA','ao-calc':'Ao','ecv':'ECV','iron':'Iron'};
 function keyRows(g){if(g.all)return g.rows;const G=KEYG[g.open];if(!G)return g.rows.slice(0,6);const out=[];
- for(const grp of G){let hit=null;for(const re of grp){hit=g.rows.find(r=>re.test(r.lab));if(hit)break}if(hit&&!out.includes(hit))out.push(hit)}return out.length?out:g.rows.slice(0,4)}
+ for(const grp of G){let hit=null;for(const re of grp){hit=g.rows.find(r=>re.test(r.lab));if(hit)break}if(hit&&!out.includes(hit))out.push(hit);
+  for(const re of grp){const x=g.rows.find(r=>re.test(r.lab));if(x&&x!==hit&&!out.includes(x)&&(x.cls==='hi'||x.cls==='lo'))out.push(x)}}return out.length?out:g.rows.slice(0,4)}
 function sname(g){let n=SHORTN[g.open]||g.name;
  if(g.open==='ao-calc'&&parseFloat(aoState.d)>0)n+=' ('+(aoState.lvl||'')+' '+aoState.d+' mm)';return n}
 function noteOf(html){const d=document.createElement('div');d.innerHTML=html;const n=[...d.querySelectorAll('.rnote')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter((t,i,a)=>t&&a.indexOf(t)===i);return n.join(' ')}
@@ -1723,8 +1728,9 @@ function lineOf(g,only){let rs=keyRows(g);if(only)rs=rs.filter(r=>r.cls==='hi'||
  return sname(g)+(cx?' ['+cx+']':'')+': '+rs.map(r=>lShort(r.lab)+' '+vShort(r)+(r.grades.length?' ('+r.grades.map(gShort).join('; ')+')':'')).join('; ')+(g.note?'. '+g.note:'')+(rs.some(r=>r.grades.some(x=>/derived in/.test(x)))?'. Grades marked "derived in" were studied only in that population':'')}
 function reportText(secs,only){const L=secs.map(g=>lineOf(g,only)).filter(Boolean);return L.length?L.join('\n')+'\n'+FOOT():(only?'No abnormal values among the entered findings.':'')}
 function reportBody(){const secs=buildReport();
- if(!secs.length)return `<div class="card"><p class="empty">No findings yet. Enter measurements on any chamber, valve or mapping page.</p></div>`;
- let h='<div class="card rcompact">';
+ const hw=secs.held.length?`<div class="warnbar" role="alert"><b>Not included until corrected:</b> ${secs.held.map(g=>`<button class="tlink" data-open="${g.open}">${esc(g.name)}</button>`).join(', ')}. Values outside the plausible range are held back from the report and from copying.</div>`:'';
+ if(!secs.length)return hw+`<div class="card"><p class="empty">No findings yet. Enter measurements on any chamber or mapping page.</p></div>`;
+ let h=hw+'<div class="card rcompact">';
  for(const g of secs){const rs=keyRows(g);
   h+=`<div class="rline"><button class="rn" data-open="${g.open}" aria-label="Edit ${esc(g.name)}">${esc(sname(g))}</button><div class="rchips">${rs.map(r=>`<span class="si"><b>${esc(lShort(r.lab))}</b><span class="v">${esc(vShort(r))}</span>${pillShort(r)}</span>`).join('')}</div></div>`}
  h+='</div>';
@@ -1842,7 +1848,7 @@ function prepCanvas(bmp){let sc=1;if(bmp.width<1800)sc=1800/bmp.width;if(bmp.wid
  const tot=W*H,inv=sum/tot<110;let lo=0,hi=255,acc=0;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=tot*.01){lo=i;break}}acc=0;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>=tot*.01){hi=i;break}}
  const r=Math.max(1,hi-lo);for(let i=0;i<d.length;i+=4){let v=(d[i]-lo)*255/r;v=v<0?0:v>255?255:v;if(inv)v=255-v;d[i]=d[i+1]=d[i+2]=v}
  x.putImageData(im,0,0);return c}
-async function runScan(file){
+async function runScan(file){const me=scan;
  const prog=t=>{const e=document.getElementById('scanprog');if(e)e.textContent=t};
  scan.stage='busy';scan.msg='Preparing image…';scan.url=URL.createObjectURL(file);render();let worker=null,c=null;
  try{const bmp=await createImageBitmap(file);c=prepCanvas(bmp);if(bmp.close)bmp.close();
@@ -1851,10 +1857,10 @@ async function runScan(file){
    logger:m=>{if(m.status)prog((m.status==='recognizing text'?'Reading text… ':m.status.charAt(0).toUpperCase()+m.status.slice(1)+'… ')+(m.progress!=null&&m.status==='recognizing text'?Math.round(m.progress*100)+'%':''))}});
   await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
   const r=await worker.recognize(c);const P=parseReport(r.data.text);
-  if(!scan)return;scan.items=P.items;scan.sex=P.sex;scan.phi=P.phi;scan.stage='review'}
- catch(e){if(scan){scan.stage='err';scan.msg=(e&&e.message)||'Could not read the image.'}}
- finally{if(worker)try{await worker.terminate()}catch(x){}if(c){c.width=c.height=0}}
- render()}
+  if(!scan||scan!==me)return;scan.items=P.items;scan.sex=P.sex;scan.phi=P.phi;scan.stage='review'}
+ catch(e){if(scan&&scan===me){scan.stage='err';scan.msg=(e&&e.message)||'Could not read the image.'}}
+ finally{if(worker)try{await worker.terminate()}catch(x){}if(c){c.width=c.height=0}if(me&&me.url&&me!==scan)URL.revokeObjectURL(me.url)}
+ if(scan===me)render()}
 function scanClose(){if(scan&&scan.url)URL.revokeObjectURL(scan.url);scan=null}
 function scanFill(){
  if(scan.phi)return;
@@ -1990,7 +1996,7 @@ app.addEventListener('click',e=>{
  if(!it.methods)return;const s=getState(it);
  const m=e.target.closest('[data-method]');if(m){s.method=m.dataset.method;if(!it.methods[s.method].age)s.age='';render();return}
  const sx=e.target.closest('[data-sex]');if(sx){setCase('sex',sx.dataset.sex);render();return}
- const cx=e.target.closest('[data-ctx]');if(cx){s.ctx=cx.dataset.ctx;render();return}
+ const cx=e.target.closest('button[data-ctx]');if(cx){s.ctx=cx.dataset.ctx;render();return}
  if(e.target.closest('[data-togglebsa]')){s.showBsa=!s.showBsa;render();return}
  if(e.target.closest('[data-atrtoggle]')){s.vOpen=!s.vOpen;render();return}
 });
@@ -2008,8 +2014,10 @@ app.addEventListener('input',e=>{
  if(e.target.dataset.ao){aoState[e.target.dataset.ao]=e.target.value;if(e.target.dataset.ao==='bsa')setCase('bsa',e.target.value);aoState.example=false;if(e.target.dataset.ao==='lvl'){render();return}setRes(aoResults());return}
  if(e.target.dataset.ecv){ecvState[e.target.dataset.ecv]=e.target.value;if(e.target.dataset.ecv==='f'){ecvState.seq='';ecvState.t1seq=''}if(e.target.tagName==='SELECT'){render();return}setRes(ecvResults());return}
  if(e.target.dataset.iron){ironState[e.target.dataset.iron]=e.target.value;setRes(ironResults());return}
- const k=e.target.dataset.in;if(!k||!current)return;const it=ITEMS.find(i=>i.id===current);const s=getState(it);s[k]=e.target.value;s.example=false;
- if(k==='h'||k==='w'){const h=parseFloat(s.h),w=parseFloat(s.w);if(h>0&&w>0){s.bsa=Math.sqrt((s.imp?h*2.54:h)*(s.imp?w*0.45359237:w)/3600).toFixed(2);const b=document.getElementById('bsa-'+it.id);if(b)b.value=s.bsa}}
+ const k=e.target.dataset.in;if(!k||!current)return;const it=ITEMS.find(i=>i.id===current);const s=getState(it);const prev=s[k];s[k]=e.target.value;s.example=false;
+ if(it.id==='lv-vol'&&k==='a')for(const id of ['rv-vol','la-vol']){const o=state[id];if(o&&o.lv!==undefined&&o.lv!==''&&String(o.lv)===String(prev))o.lv=e.target.value}
+ if(k==='h'||k==='w'){const h=parseFloat(s.h),w=parseFloat(s.w);const b=document.getElementById('bsa-'+it.id);if(h>0&&w>0){s.bsa=Math.sqrt((s.imp?h*2.54:h)*(s.imp?w*0.45359237:w)/3600).toFixed(2);s.bsaHW=s.bsa;if(b)b.value=s.bsa}else if(s.bsaHW&&s.bsa===s.bsaHW){s.bsa='';s.bsaHW='';if(b)b.value=''}}
+ if(k==='bsa')s.bsaHW='';
  if(k==='bsa'||k==='h'||k==='w')setCase('bsa',s.bsa);
  if(k==='age'){render();return}
  if(k==='a')s.hA=null;if(k==='b')s.hB=null;
