@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12-eval21 (build cmr-ref-8d97bb584d; branch release/2026.12-eval21; NOT deployed)
+## 2026.12-eval21 (build cmr-ref-8d97bb584d; deployed 29 Dec 2026 00:04 UTC at 1cb12a9; rollback point 3baf3ff = eval20)
 Fixes from an independent functional audit of eval20 (28 Dec 2026). Each bug was reproduced on eval20 before fixing; tests fail on eval20 and pass here.
 - Critical: values outside the plausible range are now held back from the Report and Copy all, as on the page (all seven modules); the report lists the held pages with links.
 - Critical: a cancelled scan that finishes later can no longer fill the next scan's review (scan results are tied to the scan that started them).
