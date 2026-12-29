@@ -195,4 +195,5 @@ await require('./eval18')(H,rec,R,has,av);
 await require('./eval19')(H,rec,R,has,av);
 await require('./eval21')(H,rec,R,has,av);
 await require('./eval22')(H,rec,R,has,av);
+await require('./eval23')(H,rec,R,has,av);
 const f=T.filter(t=>!t.pass);console.log(BROWSER,'total',T.length,'fail',f.length);for(const t of f)console.log('FAIL',t.id,'|',t.actual.slice(0,160));console.log('pageerrors',H.errs);await H.b.close()})()
