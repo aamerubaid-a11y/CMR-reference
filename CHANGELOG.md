@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12-eval22 (build cmr-ref-b14d593123; branch release/2026.12-eval22; NOT deployed)
+Fixes from the eval21 recheck audit (28 Dec 2026). Reproduced on eval21 first; new tests fail on eval21 and pass here.
+- AS table: CMR severity bands are the ACC/AHA 2020 bands adopted for phase contrast (Vmax 2.0–2.9 / 3.0–3.9 / ≥4; MG <20 / 20–39 / ≥40). The Kany 2025 MRI threshold (>1.65 m/s, >4.9 mmHg) is listed separately as a proposed lower limit for detecting mild AS.
+- Scan into a case that already has values: the review offers "Apply as new patient (clears current values)" as the primary action and "Add to current patient" as the alternative, and says when the image mentions a different sex.
+- Height or weight outside 90–230 cm / 15–300 kg (35–90 in / 35–660 lb) gives no BSA and a message.
+- Scanned reports with two different BSA values (or BSA outside 0.5–3.5) hold the BSA, and indexed values are not converted with it.
+- LV EDV sync to the RV and LA pages survives deleting and retyping; an LV EDV typed on the RV or LA page is kept.
+- Indexed values keep their units (mL/m², g/m²) in the report and copies.
+- "Check inputs" warnings show on the report screen and are kept in "Abnormal only" copies even when no value is abnormal.
+- Checks (Chromium): suite2 309/0 (9 new in eval22.js), scan_mix 3/0, scan_race 3/0, sw_scope 2/0, sweep 80/0, scan_flow 5/5, OCR under CSP clean, http_console clean, sw_offline pass, sw_update eval21 → eval22 pass, axe no violations, fuzz clean.
+
 ## 2026.12-eval21 (build cmr-ref-8d97bb584d; deployed 29 Dec 2026 00:04 UTC at 1cb12a9; rollback point 3baf3ff = eval20)
 Fixes from an independent functional audit of eval20 (28 Dec 2026). Each bug was reproduced on eval20 before fixing; tests fail on eval20 and pass here.
 - Critical: values outside the plausible range are now held back from the Report and Copy all, as on the page (all seven modules); the report lists the held pages with links.

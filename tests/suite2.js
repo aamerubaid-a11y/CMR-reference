@@ -116,7 +116,7 @@ await H.ctx.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{})
 {await H.open('lv-vol');let found=false;for(let i=0;i<40&&!found;i++){await p.keyboard.press('Tab');found=await p.evaluate(()=>document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sex==='f')}
  if(found){await p.keyboard.press('Enter');await p.waitForTimeout(200)}const pr=await p.$eval('.incard [data-sex=f]',e=>e.getAttribute('aria-pressed'));rec(1,'KEYBOARD','lv-vol','Tab to "Adult female", press Enter','reachable, selected, aria-pressed=true','WCAG 2.1.1 / 4.1.2',`reached=${found} aria-pressed=${pr}`,found&&pr==='true')}
 // scan: nothing applied before confirmation (unit-level: no scan image in this environment, so check the source flow is gated)
-{const src=await p.content();rec(1,'SCAN-gate','scan','Static check of built page','scanFill only on Apply; sex never auto-applied','F11',/a==='apply'\)\{if\(scan&&!scan\.phi\)scanFill\(\)/.test(src)?'gated':'not gated',/a==='apply'\)\{if\(scan&&!scan\.phi\)scanFill\(\)/.test(src)&&!/setCase\('sex',scan\.sex\)/.test(src))}
+{const src=await p.content();rec(1,'SCAN-gate','scan','Static check of built page','scanFill only on Apply; sex never auto-applied','F11',/a==='apply'\|\|a==='applynew'\)\{if\(scan&&!scan\.phi\)\{if\(a==='applynew'\)\{const sv=scan;clearAll\(\);scan=sv\}scanFill\(\)\}/.test(src)?'gated':'not gated',/a==='apply'\|\|a==='applynew'\)\{if\(scan&&!scan\.phi\)\{if\(a==='applynew'\)\{const sv=scan;clearAll\(\);scan=sv\}scanFill\(\)\}/.test(src)&&!/setCase\('sex',scan\.sex\)/.test(src))}
 // mobile width layout
 {const m=await H.b.newPage({viewport:{width:360,height:740}});await m.goto(H.URL+'#lv-vol');await m.waitForTimeout(300);const ov=await m.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);const vis=await m.$eval('.incard [data-sex=m]',e=>{const r=e.getBoundingClientRect();return r.width>=44||r.height>=36});rec(1,'MOBILE','lv-vol','360 px viewport','no horizontal scroll; population buttons visible','layout',`overflow=${ov} visible=${vis}`,!ov&&vis);await m.close()}
 
@@ -194,4 +194,5 @@ await require('./eval17')(H,rec,R,has,av);
 await require('./eval18')(H,rec,R,has,av);
 await require('./eval19')(H,rec,R,has,av);
 await require('./eval21')(H,rec,R,has,av);
+await require('./eval22')(H,rec,R,has,av);
 const f=T.filter(t=>!t.pass);console.log(BROWSER,'total',T.length,'fail',f.length);for(const t of f)console.log('FAIL',t.id,'|',t.actual.slice(0,160));console.log('pageerrors',H.errs);await H.b.close()})()
