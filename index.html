@@ -242,6 +242,7 @@ details.notes .ref{display:block;padding:0 12px 10px}
 .tbl:not(.nums){table-layout:fixed}
 .tbl:not(.nums) thead th{white-space:normal}
 .cutlead{margin:2px 2px 14px;font-size:14.5px;line-height:1.5;color:var(--fg)}
+.rwarn{flex-basis:100%;font-size:12.5px;color:var(--warn);line-height:1.4}
 .tbl.cut{table-layout:fixed}
 .tbl.cut th[scope=col]:first-child{width:31%}
 @media (min-width:700px){.tbl.cut th[scope=col]:first-child{width:36%}.tbl.cut td{font-size:13.5px}}
@@ -435,7 +436,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 
 <script>
 (function(){
-const APP_VERSION='2026.12-eval21 (evaluation release)';
+const APP_VERSION='2026.12-eval22 (evaluation release)';
 const DATA_VERSION='SCMR 2025 reference values, JCMR 2025;27:101853';
 const REF = 'Kawel-Boehm N, Hetzel SJ, Ambale-Venkatesh B, et al. Society for Cardiovascular Magnetic Resonance reference values ("normal values") in cardiovascular magnetic resonance: 2025 update. J Cardiovasc Magn Reson 2025;27:101853.';
 const P=(m,f)=>({m,f});
@@ -1495,12 +1496,14 @@ const CUT={
  echo:[['r','Regurgitant fraction (%)','<30','30–49','≥50'],['r','Regurgitant volume (mL)','<30','30–59','≥60'],['r','EROA (cm²)','<0.10','0.10–0.29','≥0.30'],['r','Vena contracta (cm)','<0.3','0.3–0.6','>0.6'],['r','Jet width (% of LVOT)','<25','25–64','≥65'],['r','Holodiastolic reversal, abdominal aorta','—','—','Present']],
  echoRefs:['aha'],ev:'av-ev'},
 'as-cut':{lead:'No CMR stenosis cutoff is outcome-validated. Phase contrast under-reads velocity and gradient, so values below the severe limit do not exclude severe AS.',
- cmr:[['r','Peak velocity, PC (m/s)','>1.65 to <4 (proposed)','—','≥4 (very severe ≥5)',['kany','aha']],
-  ['r','Mean gradient, PC (mmHg)','>4.9 to <40 (proposed)','—','≥40',['kany','aha']],
+ cmr:[['h','Severity bands adopted from echo (phase contrast under-reads)'],
+  ['r','Peak velocity, PC (m/s)','2.0–2.9','3.0–3.9','≥4 (very severe ≥5)',['aha']],
+  ['r','Mean gradient, PC (mmHg)','<20','20–39','≥40',['aha']],
   ['r','Planimetric AVA (cm²)','—','—','≤1.0',['scmr','debl']],
   ['r','AVA/BSA (cm²/m²)','—','—','≤0.6',['aha']],
-  ['n','Mild limits are a proposed MRI threshold with outcome associations (Kany 2025); severe limits are adopted from echo. CMR planimetry reads about 15% larger than TEE. Small area with low gradient: consider CT calcium score.']],
- mk:[['LGE','Present',['musa','dweck','barone','evolved']],
+  ['n','CMR planimetry reads about 15% larger than TEE. Small area with low gradient: consider CT calcium score.']],
+ mk:[['Proposed MRI threshold for mild AS','Peak velocity >1.65 m/s or mean gradient >4.9 mmHg (lower limit for detecting AS; moderate and severe remain as above)',['kany']],
+  ['LGE','Present',['musa','dweck','barone','evolved']],
   ['ECV','>27% (not graded after AVR)',['kwak','treibel']],
   ['SV/BSA','<45 mL/m² (severe AS before AVR)',['thornton']]],
  echo:[['r','Peak velocity (m/s)','2.0–2.9','3.0–3.9','≥4.0 (very severe ≥5)'],['r','Mean gradient (mmHg)','<20','20–39','≥40 (very severe ≥60)'],['r','AVA (cm²)','—','—','≤1.0'],['r','AVA/BSA (cm²/m²)','—','—','≤0.6'],['r','Low-flow, low-gradient','—','—','AVA ≤1.0, SVi <35']],
@@ -1747,7 +1750,7 @@ function buildReport(){const out=[];out.held=[];
 function gShort(t){return t.replace(/^within typical normal range$/i,'normal').replace(/consistent with /i,'').replace(/\s+/g,' ').trim().replace(/^([A-Z])([a-z]+)(?=[\s(]|$)/,(m,x,y)=>x.toLowerCase()+y)}
 function lShort(l){if(/^(RV\/LV|RACI|LACI)/.test(l))return l.replace(/\s*\([^)]*\)/g,'');return l.replace(/\s*\([^)]*\)/g,'').replace(/^(LV|RV|LA|RA)(?=[A-Z])/,'').replace(/\b(LV|RV|LA|RA)\b ?/g,'').replace(/^Regurgitant fraction/i,'RF').replace(/^Regurgitant vol(ume)?/i,'RVol').replace(/^Peak velocity/i,'Vmax').replace(/^Planimetric /,'').replace(/^Native myocardial T1/i,'native T1').replace(/volume/i,'vol').replace(/\/BSA/,' idx').replace(/z-score, absolute/,'z abs').replace(/z-score, indexed/,'z idx').replace(/\s+/g,' ').trim()}
 function pillShort(r){if(!r.pills[0])return '';const d=document.createElement('div');d.innerHTML=r.pills[0];const el=d.firstChild;const t=gShort(el.textContent);el.textContent=t.charAt(0).toUpperCase()+t.slice(1);return el.outerHTML}
-function vShort(r){const u=r.unit&&!/\/m²/.test(r.unit)&&r.unit.length<7?r.unit:'';return r.val+(u?(u==='%'?'':' ')+u:'')}
+function vShort(r){const u=r.unit&&r.unit.length<9?r.unit:'';return r.val+(u?(u==='%'?'':' ')+u:'')}
 const KEYG_ALL=1;const KEYG={'lv-vol':[[/EF$/],[/EDV\/BSA$/,/EDV$/],[/ESV\/BSA$/,/ESV$/],[/mass\/BSA$/,/mass$/]],'rv-vol':[[/EF$/],[/EDV\/BSA$/,/EDV$/],[/ESV\/BSA$/,/ESV$/],[/mass\/BSA$/,/mass$/]],
  'la-vol':[[/EF$/],[/max.*BSA/i,/max/i],[/LACI/]],'ra-vol':[[/EF$/],[/max.*BSA/i,/max/i],[/RACI/],[/area/i],[/strain/i]]};
 const SHORTN={'lv-vol':'LV','rv-vol':'RV','la-vol':'LA','ra-vol':'RA','ao-calc':'Ao','ecv':'ECV','iron':'Iron'};
@@ -1757,16 +1760,16 @@ function keyRows(g){if(g.all)return g.rows;const G=KEYG[g.open];if(!G)return g.r
 function sname(g){let n=SHORTN[g.open]||g.name;
  if(g.open==='ao-calc'&&parseFloat(aoState.d)>0)n+=' ('+(aoState.lvl||'')+' '+aoState.d+' mm)';return n}
 function noteOf(html){const d=document.createElement('div');d.innerHTML=html;const n=[...d.querySelectorAll('.rnote')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter((t,i,a)=>t&&a.indexOf(t)===i);return n.join(' ')}
-function lineOf(g,only){let rs=keyRows(g);if(only)rs=rs.filter(r=>r.cls==='hi'||r.cls==='lo');if(!rs.length)return '';
+function lineOf(g,only){let rs=keyRows(g);if(only)rs=rs.filter(r=>r.cls==='hi'||r.cls==='lo');if(!rs.length&&!(g.note&&/Check inputs|Not calculated|not interpreted/i.test(g.note)))return '';
  const cx=ctxFor(g.open);
- return sname(g)+(cx?' ['+cx+']':'')+': '+rs.map(r=>lShort(r.lab)+' '+vShort(r)+(r.grades.length?' ('+r.grades.map(gShort).join('; ')+')':'')).join('; ')+(g.note?'. '+g.note:'')+(rs.some(r=>r.grades.some(x=>/derived in/.test(x)))?'. Grades marked "derived in" were studied only in that population':'')}
+ return sname(g)+(cx?' ['+cx+']':'')+': '+(rs.length?rs.map(r=>lShort(r.lab)+' '+vShort(r)+(r.grades.length?' ('+r.grades.map(gShort).join('; ')+')':'')).join('; ')+(g.note?'. ':''):'')+(g.note||'')+(rs.some(r=>r.grades.some(x=>/derived in/.test(x)))?'. Grades marked "derived in" were studied only in that population':'')}
 function reportText(secs,only){const L=secs.map(g=>lineOf(g,only)).filter(Boolean);return L.length?L.join('\n')+'\n'+FOOT():(only?'No abnormal values among the entered findings.':'')}
 function reportBody(){const secs=buildReport();
  const hw=secs.held.length?`<div class="warnbar" role="alert"><b>Not included until corrected:</b> ${secs.held.map(g=>`<button class="tlink" data-open="${g.open}">${esc(g.name)}</button>`).join(', ')}. Values outside the plausible range are held back from the report and from copying.</div>`:'';
  if(!secs.length)return hw+`<div class="card"><p class="empty">No findings yet. Enter measurements on any chamber or mapping page.</p></div>`;
  let h=hw+'<div class="card rcompact">';
  for(const g of secs){const rs=keyRows(g);
-  h+=`<div class="rline"><button class="rn" data-open="${g.open}" aria-label="Edit ${esc(g.name)}">${esc(sname(g))}</button><div class="rchips">${rs.map(r=>`<span class="si"><b>${esc(lShort(r.lab))}</b><span class="v">${esc(vShort(r))}</span>${pillShort(r)}</span>`).join('')}</div></div>`}
+  h+=`<div class="rline"><button class="rn" data-open="${g.open}" aria-label="Edit ${esc(g.name)}">${esc(sname(g))}</button><div class="rchips">${rs.map(r=>`<span class="si"><b>${esc(lShort(r.lab))}</b><span class="v">${esc(vShort(r))}</span>${pillShort(r)}</span>`).join('')}${g.note&&/Check inputs|Not calculated|not interpreted/i.test(g.note)?`<span class="rwarn" role="note">${esc(g.note)}</span>`:''}</div></div>`}
  h+='</div>';
  const all=reportText(secs,false),ab=reportText(secs,true);
  h+=`<div class="card"><div class="rtext" id="rtext" data-all="${esc(all)}" data-ab="${esc(ab)}">${esc(all)}</div>
@@ -1846,7 +1849,7 @@ function parseReport(text){
   if(!met){if(ent)ctx=ent;continue}
   const after=ln.slice(mm.index+mm[0].length);
   if(met==='sex'){const s=after.match(/\b(male|female|m|f)\b/i);if(s)sex=/^f/i.test(s[1])?'f':'m';continue}
-  if(met==='bsa'){const b=after.match(/[-+]?\d{1,2}(?:[.,]\d+)?/);if(b&&!val.bsa)val.bsa=parseFloat(b[0].replace(',','.'));continue}
+  if(met==='bsa'){const b=after.match(/[-+]?\d{1,2}(?:[.,]\d+)?/);if(b){const v=parseFloat(b[0].replace(',','.'));if(val.bsa==null)val.bsa=v;else if(val.bsa!==v)(conf.bsa=conf.bsa||[val.bsa]).push(v)}continue}
   const NU=/([-+]?\d{1,4}(?:[.,]\d+)?)\s*(m[lL]\s*\/\s*(?:m\s*[2²]|m\^2|bsa)|g\s*\/\s*(?:m\s*[2²]|m\^2|bsa)|m[lL]\b|g\b|%|m\/s|mmhg|cm²|cm2|cm\b|ms\b|mm\b)?/gi;
   const nums=[...after.matchAll(NU)];if(!nums.length)continue;
   const lab=ln.slice(0,mm.index+mm[0].length)+' '+after.slice(0,nums[0].index);
@@ -1861,12 +1864,12 @@ function parseReport(text){
   if(absU&&!unitOK(CANON[c].u,absU,false))badU[c]=absU;if(idxU&&!unitOK(CANON[c].u,idxU,true))badU[c]=idxU;
   if(absV!=null){if(val[c]==null){val[c]=absV;if(amb)ambig[c]=1}else if(val[c]!==absV)(conf[c]=conf[c]||[val[c]]).push(absV)}
   if(idxV!=null){if(idx[c]==null)idx[c]=idxV;else if(idx[c]!==idxV)(confI[c]=confI[c]||[idx[c]]).push(idxV)}}
- const bsa=val.bsa;const items=[];
+ const bsa=conf.bsa||!(val.bsa>=0.5&&val.bsa<=3.5)?null:val.bsa;const items=[];
  for(const k of Object.keys(CANON)){const C=CANON[k];let v=val[k],note='';
   if(v==null&&idx[k]!=null&&bsa>0){v=Math.round(idx[k]*bsa*10)/10;note='calculated: indexed value × BSA'}
   if(v==null&&idx[k]!=null&&!(bsa>0))note='indexed only; BSA not found';
   if(v==null&&!note)continue;
-  let hold='';if(badU[k])hold=`unit "${badU[k].trim()}" does not match ${C.u}; check`;else if(conf[k])hold=`different values found (${conf[k].join(', ')} ${C.u}); check`;else if(confI[k])hold=`different indexed values found (${confI[k].join(', ')}); check`;else if(ambig[k])hold='unit not read; confirm this is the absolute value';
+  let hold='';if(badU[k])hold=`unit "${badU[k].trim()}" does not match ${C.u}; check`;else if(conf[k])hold=`different values found (${conf[k].join(', ')} ${C.u}); check`;else if(confI[k])hold=`different indexed values found (${confI[k].join(', ')}); check`;else if(ambig[k])hold='unit not read; confirm this is the absolute value';else if(k==='bsa'&&!(v>=0.5&&v<=3.5))hold='BSA outside 0.5–3.5 m²; check';
   if(!hold&&val[k]!=null&&idx[k]!=null&&bsa>0&&Math.abs(val[k]-idx[k]*bsa)>0.05*val[k])hold='absolute and indexed values disagree with BSA; check';
   const out=v!=null&&(v<C.lo||v>C.hi);
   items.push({k,l:C.l,u:C.u,v:v==null?'':String(v),inc:v!=null&&!out&&!hold,note:out?'outside the usual range; check':hold||note,w:C.w})}
@@ -1920,7 +1923,8 @@ function scanHTML(){
   if(!scan.items.length)h+=`<p class="empty">No measurements were recognized. Try a sharper, straight-on image of only the measurement table.</p>`;
   else h+=scan.items.map((it,i)=>`<div class="srow"><input type="checkbox" data-si="${i}" ${it.inc?'checked':''} aria-label="Use ${esc(it.l)}"><label for="sv${i}"><b>${esc(it.l)}</b><small>fills ${esc(it.w)}${it.note?' · '+esc(it.note):''}</small></label><input id="sv${i}" type="number" inputmode="decimal" step="any" data-sv="${i}" value="${esc(it.v)}"><span class="u">${esc(it.u)}</span></div>`).join('');
   if(scan.sex)h+=`<p class="ref">The image mentions ${scan.sex==='f'?'female':'male'} sex. It is not applied: choose the reference population on each calculator.</p>`;
-  h+=`<div class="rbtns">${scan.items.length?(scan.phi?'<p class="ref">Values were not filled because possible identifiers were found.</p>':'')+'<button class="primary" data-scan="apply">Apply to calculators, discard image</button>':''}<button data-scan="cancel">Discard image</button></div>`}
+  h+=`<div class="rbtns">${scan.items.length?(scan.phi?'<p class="ref">Values were not filled because possible identifiers were found.</p>':'')+(caseHasData()?`<p class="ref alert" role="note"><b>This case already has values${(()=>{const cs=CASE.sex||((Object.values(state).find(o=>o&&(o.sex==='m'||o.sex==='f'))||{}).sex);return cs&&scan.sex&&cs!==scan.sex?' and the image mentions a different sex':''})()}.</b> Apply as a new patient unless this image is from the same patient.</p><button class="primary" data-scan="applynew">Apply as new patient (clears current values)</button><button data-scan="apply">Add to current patient</button>`:'<button class="primary" data-scan="apply">Apply to calculators, discard image</button>'):''}<button data-scan="cancel">Discard image</button></div>`}
+function caseHasData(){if(CASE.sex||CASE.bsa)return true;const r=buildReport();return r.length>0||r.held.length>0}
  return h+'</div>'}
 function copyText(txt,btn,done){const o=btn.textContent;const ok=()=>{btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=o},1600)};
  const fail=()=>{btn.textContent='Copy failed: select and copy the text manually';setTimeout(()=>{btn.textContent=o},3500)};
@@ -1958,6 +1962,8 @@ function rangeFor(lab,u){const L=lab.toLowerCase();
  if(u==='ms')return [0,3000,'Check the value in ms'];
  return null}
 let vtimer=null;
+function hwMsg(it,s){const box=document.querySelector('.bsa-calc');if(!box)return;box.querySelectorAll('.vmsg').forEach(x=>x.remove());const h=parseFloat(s.h),w=parseFloat(s.w);const hr=s.imp?[35,90,'Height is usually 35–90 in']:[90,230,'Height is usually 90–230 cm'],wr=s.imp?[35,660,'Weight is usually 35–660 lb']:[15,300,'Weight is usually 15–300 kg'];
+ for(const [v,r,id] of [[h,hr,'h-'],[w,wr,'w-']]){const inp=document.getElementById(id+it.id);if(!inp)continue;const bad=v>0&&(v<r[0]||v>r[1]);inp.classList.toggle('bad',bad);if(bad){inp.setAttribute('aria-invalid','true');inp.closest('.field').insertAdjacentHTML('afterend',`<div class="vmsg" role="alert">${r[2]}. BSA is not calculated.</div>`)}else inp.removeAttribute('aria-invalid')}}
 function validate(){let bad=0;app.querySelectorAll('.vmsg,#warnbar').forEach(x=>x.remove());
  app.querySelectorAll('.row input[type=number]').forEach(inp=>{inp.classList.remove('bad');inp.removeAttribute('aria-invalid');
   const row=inp.closest('.row');if(!row)return;const lab=((row.querySelector('label')||{}).textContent||'').trim(),u=((row.querySelector('.u')||{}).textContent||'').trim();
@@ -2005,7 +2011,7 @@ app.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
  if(e.target.closest('[data-back]')){goBack();return}
  const sc=e.target.closest('[data-scan]');if(sc){const a=sc.dataset.scan;
-  if(a==='start'){scanClose();scan={stage:'warn',ack:false}}else if(a==='cancel')scanClose();else if(a==='apply'){if(scan&&!scan.phi)scanFill();scanClose()}
+  if(a==='start'){scanClose();scan={stage:'warn',ack:false}}else if(a==='cancel')scanClose();else if(a==='apply'||a==='applynew'){if(scan&&!scan.phi){if(a==='applynew'){const sv=scan;clearAll();scan=sv}scanFill()}scanClose()}
   else if(a==='ack'){scan.ack=sc.checked}
   render();return}
  const irf=e.target.closest('[data-ironf]');if(irf){ironState.cf=irf.dataset.ironf;render();return}
@@ -2049,10 +2055,14 @@ app.addEventListener('input',e=>{
  if(e.target.dataset.ecv){ecvState[e.target.dataset.ecv]=e.target.value;if(e.target.dataset.ecv==='f'){ecvState.seq='';ecvState.t1seq=''}if(e.target.tagName==='SELECT'){render();return}setRes(ecvResults());return}
  if(e.target.dataset.iron){ironState[e.target.dataset.iron]=e.target.value;setRes(ironResults());return}
  const k=e.target.dataset.in;if(!k||!current)return;const it=ITEMS.find(i=>i.id===current);const s=getState(it);const prev=s[k];s[k]=e.target.value;s.example=false;
- if(it.id==='lv-vol'&&k==='a')for(const id of ['rv-vol','la-vol']){const o=state[id];if(o&&o.lv!==undefined&&o.lv!==''&&String(o.lv)===String(prev))o.lv=e.target.value}
- if(k==='h'||k==='w'){const h=parseFloat(s.h),w=parseFloat(s.w);const b=document.getElementById('bsa-'+it.id);if(h>0&&w>0){s.bsa=Math.sqrt((s.imp?h*2.54:h)*(s.imp?w*0.45359237:w)/3600).toFixed(2);s.bsaHW=s.bsa;if(b)b.value=s.bsa}else if(s.bsaHW&&s.bsa===s.bsaHW){s.bsa='';s.bsaHW='';if(b)b.value=''}}
+ if(it.id==='lv-vol'&&k==='a')for(const id of ['rv-vol','la-vol']){const o=state[id];if(o&&o.lv!==undefined&&(o.lvSync||(o.lv!==''&&String(o.lv)===String(prev)))){o.lv=e.target.value;o.lvSync=true}}
+ if(k==='lv'&&it.id!=='lv-vol')s.lvSync=false;
+ if(k==='h'||k==='w'){const h=parseFloat(s.h),w=parseFloat(s.w);const b=document.getElementById('bsa-'+it.id);const hr=s.imp?[35,90]:[90,230],wr=s.imp?[35,660]:[15,300];const hwOK=h>=hr[0]&&h<=hr[1]&&w>=wr[0]&&w<=wr[1];
+ if(h>0&&w>0&&!hwOK){if(s.bsaHW&&s.bsa===s.bsaHW){s.bsa='';if(b)b.value=''}s.bsaHW='';}
+ else if(h>0&&w>0){s.bsa=Math.sqrt((s.imp?h*2.54:h)*(s.imp?w*0.45359237:w)/3600).toFixed(2);s.bsaHW=s.bsa;if(b)b.value=s.bsa}else if(s.bsaHW&&s.bsa===s.bsaHW){s.bsa='';s.bsaHW='';if(b)b.value=''}}
  if(k==='bsa')s.bsaHW='';
  if(k==='bsa'||k==='h'||k==='w')setCase('bsa',s.bsa);
+ if(k==='h'||k==='w')hwMsg(it,s);
  if(k==='age'){render();return}
  if(k==='a')s.hA=null;if(k==='b')s.hB=null;
  if(k.startsWith('v_')){atrCalcUpd(it,s)}
